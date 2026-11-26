@@ -1,0 +1,63 @@
+---
+// Static SVG dot plot for the education inflation study: yearly rise in the
+// CPI education index by state, 2013 to 2025, against the general CPI for the
+// same state, with the 10% many calculators assume marked. Built at compile
+// time from src/data/eduInflation.json, no JS. Two layouts (wide and phone);
+// CSS shows one. Education is a filled dot, general prices a hollow ring, so
+// identity never rests on colour alone. Each row has a native tooltip.
+import data from '../data/eduInflation.json'
+
+const C = Object.fromEntries(data.cols.map((c: string, i: number) => [c, i]))
+const rows = data.rows.map((r: any[]) => ({ state: r[C.state], edu: r[C.edu], gen: r[C.gen] }))
+const XMAX = 11
+const pct = (v: number) => `${v.toLocaleString('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+const short: Record<string, string> = { 'Jammu & Kashmir': 'J&K', 'Himachal Pradesh': 'Himachal', 'Madhya Pradesh': 'MP', 'Andhra Pradesh': 'Andhra', 'Uttar Pradesh': 'UP', 'West Bengal': 'W Bengal', 'Chhattisgarh': 'Chhattisgarh' }
+
+const layouts = [
+  { cls: 'educ__svg--wide', W: 720, rowH: 22, m: { top: 34, right: 24, bottom: 36, left: 136 }, name: (s: string) => s, ten: 'What many calculators assume: 10%' },
+  { cls: 'educ__svg--narrow', W: 360, rowH: 20, m: { top: 34, right: 12, bottom: 32, left: 84 }, name: (s: string) => short[s] ?? s, ten: 'Calculators: 10%' },
+].map((L) => {
+  const iw = L.W - L.m.left - L.m.right
+  const H = L.m.top + rows.length * L.rowH + L.m.bottom
+  const x = (v: number) => L.m.left + (v / XMAX) * iw
+  const y = (i: number) => L.m.top + i * L.rowH + L.rowH / 2
+  return { ...L, iw, H, x, y }
+})
+const ticks = [0, 2, 4, 6, 8, 10]
+const s = data.summary
+const aria = `Dot plot of 22 states and All India. From ${s.window}, the CPI education index rose between ${pct(s.lowest[1])} a year (${s.lowest[0]}) and ${pct(s.highest[1])} a year (${s.highest[0]}); All India ${pct(s.all_india_edu)}, against ${pct(s.all_india_gen)} for prices overall. No state came close to the 10% a year many calculators assume.`
+---
+<figure class="educ">
+  <figcaption class="educ__title">How fast education costs rose each year, 2013 to 2025, by state</figcaption>
+  <ul class="educ__legend" aria-hidden="true">
+    <li class="educ__l--edu"><i></i>Education (CPI education index)</li>
+    <li class="educ__l--gen"><i></i>All prices (general CPI)</li>
+  </ul>
+  {layouts.map((L) => (
+    <svg class={`educ__svg ${L.cls}`} viewBox={`0 0 ${L.W} ${L.H}`} role="img" aria-label={aria}>
+      <g class="educ__grid">
+        {ticks.map((t) => (
+          <g>
+            <line x1={L.x(t)} x2={L.x(t)} y1={L.m.top - 6} y2={L.H - L.m.bottom} />
+            <text x={L.x(t)} y={L.H - L.m.bottom + 16} text-anchor="middle">{t}%</text>
+          </g>
+        ))}
+        <text class="educ__axis" x={L.m.left + L.iw / 2} y={L.H - 4} text-anchor="middle">Average rise a year</text>
+      </g>
+      <line class="educ__ten" x1={L.x(10)} x2={L.x(10)} y1={L.m.top - 14} y2={L.H - L.m.bottom} />
+      <text class="educ__ten-label" x={L.x(10) - 6} y={L.m.top - 18} text-anchor="end">{L.ten}</text>
+      {rows.map((r, i) => (
+        <g class={r.state === 'All India' ? 'educ__row educ__row--all' : 'educ__row'}>
+          <title>{`${r.state}: education ${pct(r.edu)} a year, all prices ${pct(r.gen)} a year`}</title>
+          <rect class="educ__hit" x="0" y={L.y(i) - L.rowH / 2} width={L.W} height={L.rowH} />
+          <text class="educ__name" x={L.m.left - 10} y={L.y(i) + 4} text-anchor="end">{L.name(r.state)}</text>
+          <line class="educ__link" x1={L.x(Math.min(r.edu, r.gen))} x2={L.x(Math.max(r.edu, r.gen))} y1={L.y(i)} y2={L.y(i)} />
+          <circle class="educ__gen" cx={L.x(r.gen)} cy={L.y(i)} r="4.5" />
+          <circle class="educ__edu" cx={L.x(r.edu)} cy={L.y(i)} r="5" />
+          <text class="educ__val" x={L.x(Math.max(r.edu, r.gen)) + 10} y={L.y(i) + 4}>{pct(r.edu)}</text>
+        </g>
+      ))}
+    </svg>
+  ))}
+  <p class="educ__src">Source: MoSPI, Consumer Price Index (base 2012=100), Education sub-group and General index, rural and urban combined. Average of each calendar year, 2013 to 2025. Analysis: Nuberry.</p>
+</figure>

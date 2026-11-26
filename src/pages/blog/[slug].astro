@@ -49,16 +49,16 @@ if (faqItems.length) jsonLd.push({
 // Dataset Search and AI answer engines can find the archived data by its DOI.
 if (blog.dataset) {
   const d = blog.dataset
-  const doiUrl = `https://doi.org/${d.doi}`
-  jsonLd[0].isBasedOn = doiUrl
+  // A DOI is added once the data is archived (Zenodo); until then the page is the dataset's home.
+  const doiUrl = d.doi ? `https://doi.org/${d.doi}` : null
+  if (doiUrl) jsonLd[0].isBasedOn = doiUrl
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: d.name,
     description: d.description,
     url,
-    sameAs: doiUrl,
-    identifier: doiUrl,
+    ...(doiUrl ? { sameAs: doiUrl, identifier: doiUrl } : {}),
     license: d.license,
     isAccessibleForFree: true,
     temporalCoverage: d.temporalCoverage,

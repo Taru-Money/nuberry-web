@@ -4,7 +4,10 @@
 // [links](url) to https:// pages or internal /paths/.
 // Research posts can also use 'sip_chart' (static SVG), 'sip_explorer' and
 // 'data_download' (React islands, hydrated only when scrolled into view).
+// The education inflation study adds 'edu_chart' (static SVG) and 'edu_picker' (island).
 import SipChart from './SipChart.astro'
+import EduChart from './EduChart.astro'
+import EduStatePicker from '../islands/EduStatePicker.jsx'
 import SipExplorer from '../islands/SipExplorer.jsx'
 import DataDownload from '../islands/DataDownload.jsx'
 interface Props { body: any[] }
@@ -59,6 +62,8 @@ for (const b of body) {
       <ol class="howto">{b.items.map((s: any) => <li><h3>{s.title}</h3><p set:html={inline(s.text)} /></li>)}</ol>
     )
     case 'sip_chart': return <SipChart />
+    case 'edu_chart': return <EduChart />
+    case 'edu_picker': return <div class="edux-wrap" id={b.id}><EduStatePicker client:visible /></div>
     case 'sip_explorer': return <div class="sipx-wrap" id={b.id}><SipExplorer client:visible /></div>
     case 'data_download': return (
       <section class="data-band" id={b.id} aria-labelledby={`${b.id}-h`}>
