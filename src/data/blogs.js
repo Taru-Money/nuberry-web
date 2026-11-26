@@ -59,8 +59,8 @@ export const blogs = [
         ['10%', '₹24.3 lakh', '₹19.4 lakh', '₹4.9 lakh'],
         ['12%', '₹29.9 lakh', '₹23.9 lakh', '₹6.0 lakh'],
       ], caption: 'Value of ₹5,000 a month for 15 years from age 1, ₹9 lakh paid in, left invested to 18. Before tax and charges.' },
-      { type: 'assume', title: 'How these are worked out', text: 'Contributions at the start of each month for 15 years, compounded monthly at the stated rate, then left invested for two more years. No partial withdrawals. Charges are left out; they are low in NPS but not zero. These rates are assumptions, not promises. Market-linked returns can be higher or lower than this, and can be negative over short periods. Try your own numbers in the [SIP calculator](/calculator/).' },
-      { type: 'paragraph', text: "Look at the last column. The ₹8 lakh line is low for anyone saving seriously. At ₹5,000 a month and 10% a year, the balance crosses ₹8 lakh in under nine years. To stay under it at 18 on the same return and timeline, you would need to keep contributions to about ₹1,600 a month. Above that, a slice of the money becomes a pension for an 18-year-old, or the whole balance moves into regular NPS." },
+      { type: 'assume', title: 'How these are worked out', text: 'Contributions at the start of each month for 15 years, compounded monthly at the monthly equivalent of the stated yearly rate, then left invested for two more years. No partial withdrawals. Charges are left out; they are low in NPS but not zero. These rates are assumptions, not promises. Market-linked returns can be higher or lower than this, and can be negative over short periods. Try your own numbers in the [SIP calculator](/calculator/).' },
+      { type: 'paragraph', text: "Look at the last column. The ₹8 lakh line is low for anyone saving seriously. At ₹5,000 a month and 10% a year, the balance crosses ₹8 lakh in under nine years. To stay under it at 18 on the same return and timeline, you would need to keep contributions to about ₹1,650 a month. Above that, a slice of the money becomes a pension for an 18-year-old, or the whole balance moves into regular NPS." },
 
       { type: 'heading', text: 'How is NPS Vatsalya taxed?' },
       { type: 'subheading', text: 'When you pay in' },
@@ -68,7 +68,7 @@ export const blogs = [
       { type: 'subheading', text: 'While it stays invested' },
       { type: 'paragraph', text: "Gains inside the NPS account are not taxed year by year. That matters for a child's account, because gains you take from a mutual fund in your child's name are clubbed with your income until 18 and taxed at your rates. The details are in our [guide to clubbing](/blog/tax-on-investments-in-childs-name-clubbing/)." },
       { type: 'subheading', text: 'When money comes out' },
-      { type: 'paragraph', text: "Partial withdrawals within the 25% limit are tax-free in both regimes. At exit, the NPS Trust's FAQ says a lump sum of up to 60% of the balance is tax-free and the amount used to buy an annuity is not taxed at that point. It does not spell out how the slice between 60% and 80% is taxed, and annuity income is taxable when it is paid. Tax rules change. Confirm how they apply to you with a tax professional before acting." },
+      { type: 'paragraph', text: "Partial withdrawals within the 25% limit are tax-free in both regimes. At exit, the NPS Trust's FAQ says a lump sum of up to 60% of the balance is tax-free and the amount used to buy an annuity is not taxed at that point. The tax exemption covers only 60%, and the 2026 Budget did not extend it, so the slice between 60% and 80% is expected to be taxed as your child's income at their slab rate. Annuity income is taxable when it is paid. Tax rules change. Confirm how they apply to you with a tax professional before acting." },
 
       { type: 'heading', text: 'NPS Vatsalya vs PPF vs mutual funds' },
       { type: 'paragraph', text: 'The three suit different jobs. The table shows where each one stands on the things that decide it.' },
@@ -89,7 +89,7 @@ export const blogs = [
       { type: 'heading', text: 'Who is NPS Vatsalya a good fit for?' },
       { type: 'bullet_list', items: [
         "**Good fit:** you file under the old regime and haven't used the ₹50,000 NPS deduction yourself; you want a slice of money for your child that stays invested for decades; you like that it is hard to dip into; or relatives want to gift into something that can't be spent early.",
-        '**Poor fit:** the money is for college fees at 17 or 18; you are on the new regime and the deduction was the main reason; you expect to put in more than about ₹1,600 a month and want it all available at 18; or you want to control exactly which shares or funds it holds.',
+        '**Poor fit:** the money is for college fees at 17 or 18; you are on the new regime and the deduction was the main reason; you expect to put in more than about ₹1,650 a month and want it all available at 18; or you want to control exactly which shares or funds it holds.',
       ]},
       { type: 'paragraph', text: 'Many parents use more than one. A small NPS Vatsalya contribution for the long run can sit next to a SIP for the goals that have a date, such as education. How to split it depends on your income, tax regime and what else you hold, so this page won\'t give you a ratio. Our [complete guide to mutual funds for your child](/blog/mutual-funds-for-your-child/) covers the SIP side, and the [Sukanya Samriddhi comparison](/blog/sukanya-samriddhi-vs-mutual-funds/) covers the option for daughters.' },
 
@@ -120,6 +120,7 @@ export const blogs = [
         { label: 'NPS Trust: NPS Vatsalya brochure (documents and how to open)', url: 'https://npstrust.org.in/sites/default/files/inline-files/NPSVatsalyaBrochureCombined.pdf' },
         { label: 'Upstox: PFRDA circular of 23 February 2026 on NPS Vatsalya asset allocation', url: 'https://upstox.com/news/personal-finance/latest-updates/nps-vatsalya-pfrda-grants-pension-funds-control-over-investments-data-access-and-allocation-flexibility/article-189881' },
         { label: 'TaxGuru: Finance Bill 2025 text on the deduction for NPS Vatsalya contributions', url: 'https://taxguru.in/?p=947649' },
+        { label: 'Economic Times via Nexdigm: Budget 2026 kept the tax-free NPS lump sum at 60% (1 February 2026)', url: 'https://www.nexdigm.com/media/in-the-news/did-nps-subscriber-get-tax-deduction-on-additional-20-contribution-from-60-to-80/' },
         { label: 'National Savings Institute: Public Provident Fund rules', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55' },
         { label: 'Paisabazaar: PPF account for minors (combined ₹1.5 lakh limit)', url: 'https://www.paisabazaar.com/saving-schemes/ppf-account-for-minors/' },
         { label: 'Outlook Money: small savings rates for October to December 2026 (PPF 7.1%)', url: 'https://www.outlookmoney.com/retirement/pension/small-savings-rates-unchanged-ppf-at-710-per-cent-nsc-at-770-per-cent' },
