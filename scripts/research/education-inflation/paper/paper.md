@@ -148,7 +148,7 @@ From 2013 to 2025, the official education price index rose 5.00 percent a year i
 
 # Data and code availability
 
-The derived data (annual rates by state and sector, and education indices rebased to 2013=100) and the analysis scripts are available at Zenodo: [DOI to be added after publication]. Scripts are also in the public repository github.com/Taru-Money/nuberry-web (scripts/research/education-inflation). The underlying indices are published by MoSPI.
+The derived data (annual rates by state and sector, and education indices rebased to 2013=100) and the analysis scripts are available at Zenodo: <https://doi.org/10.5281/zenodo.24601339>. Scripts are also in the public repository github.com/Taru-Money/nuberry-web (scripts/research/education-inflation). The underlying indices are published by MoSPI.
 
 # References
 

@@ -14,6 +14,7 @@ export const blogs = [
       text: "Nuberry opens a mutual fund folio in your child's name and runs the SIP for you, with a goal built on numbers like these. Join the waitlist and we'll tell you the day it opens.",
     },
     dataset: {
+      doi: '10.5281/zenodo.24601339',
       name: 'Education Inflation in India by State, 2013 to 2025 (CPI Education Sub-group, Derived Annual Rates)',
       description: "Average yearly change in MoSPI's Consumer Price Index (base 2012=100) for Education, for 22 states and All India, rural, urban and combined, 2013 to 2025, compared with the general index; the latest year-on-year change from the 2024=100 series; and an education index by state rebased to 2013=100.",
       license: 'https://creativecommons.org/licenses/by/4.0/',
