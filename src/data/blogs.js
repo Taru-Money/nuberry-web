@@ -179,7 +179,7 @@ export const blogs = [
       { type: 'subheading', text: 'When money comes out' },
       { type: 'paragraph', text: "Partial withdrawals within the 25% limit are tax-free in both regimes. At exit, the NPS Trust's FAQ says a lump sum of up to 60% of the balance is tax-free and the amount used to buy an annuity is not taxed at that point. The tax exemption covers only 60%, and the 2026 Budget did not extend it, so the slice between 60% and 80% is expected to be taxed as your child's income at their slab rate. Annuity income is taxable when it is paid. Tax rules change. Confirm how they apply to you with a tax professional before acting." },
 
-      { type: 'heading', text: 'NPS Vatsalya vs PPF vs mutual funds' },
+      { type: 'heading', text: 'NPS Vatsalya vs PPF (Public Provident Fund) vs mutual funds' },
       { type: 'paragraph', text: 'The three suit different jobs. The table shows where each one stands on the things that decide it.' },
       { type: 'table', text: true, headers: ['', 'NPS Vatsalya', 'PPF in your child\'s name', 'Equity mutual fund in their name'], rows: [
         ['Return', 'Market-linked, not guaranteed', '7.1% a year (Oct to Dec 2026), set every quarter', 'Market-linked, not guaranteed'],
@@ -192,6 +192,7 @@ export const blogs = [
       ], caption: 'Sources: NPS Vatsalya Scheme Guidelines 2025 (PIB, 13 January 2026); NPS Trust FAQ on NPS Vatsalya (updated 16 June 2026); National Savings Institute PPF rules; small savings rates for October to December 2026.' },
 
       { type: 'heading', text: 'NPS Vatsalya or PPF: which is better for a child?' },
+      { type: 'paragraph', text: '**Short answer:** PPF suits money you want certain and free to use at 18. NPS Vatsalya suits long-term growth, if you are comfortable with part of it staying a pension. Here is how the numbers compare.' },
       { type: 'paragraph', text: 'Run the same ₹5,000 a month for 15 years through PPF at today\'s 7.1%, and it comes to about ₹18.7 lakh by 18 if you leave it in after the deposits stop. All of it is tax-free, none of it can fall, and none of it has to buy an annuity. That beats NPS Vatsalya at 8% on what your child can actually take out (₹15.9 lakh), and loses to it at 10% or more, before any tax on the NPS side.' },
       { type: 'paragraph', text: 'PPF has its own limits. The ₹1.5 lakh a year cap covers your own PPF and your child\'s together, the rate can be cut in any quarter, and the account runs on its own 15-year clock. NPS Vatsalya has no cap and much more equity, but it decides what the money can be used for at 18. If you want certainty and freedom at 18, PPF is the simpler tool. If you want long-term growth and are comfortable with part of it staying a pension, NPS Vatsalya can do more.' },
 
@@ -637,6 +638,7 @@ export const blogs = [
 
       { type: 'heading', text: 'Frequently asked questions' },
       { type: 'faq', items: [
+        { q: 'Can a minor invest in mutual funds?', a: 'Yes. Any child under 18 can hold mutual fund units, from birth. The child owns the units in a folio in their own name, and a parent or legal guardian runs it and signs every form until the child turns 18.' },
         { q: 'Does my child need a PAN to invest in mutual funds?', a: "Not to open the folio. The guardian's PAN and KYC are used. Your child needs their own PAN and KYC when they turn 18, to change the folio's status from minor to major." },
         { q: 'Can I invest from my own bank account?', a: "Yes. Since 15 June 2023, investments in a minor's name can be paid from the parent's or guardian's account, the child's account, or a joint account. Redemptions are paid only to the child's verified account." },
         { q: 'Can grandparents invest in a mutual fund for a grandchild?', a: "They can't open a folio in the child's name unless a court has appointed them guardian. A parent opens it as guardian. The payment rules allow money from the parent or guardian's account, the child's account, or their joint account, so check with the fund house before money comes from anyone else's account." },
