@@ -1,5 +1,126 @@
 export const blogs = [
   {
+    id: 13,
+    slug: 'child-plans-vs-mutual-funds',
+    datePublished: '2026-11-30T10:00:00+05:30',
+    title: "Child insurance plans vs mutual funds: what you're actually paying for",
+    seoTitle: 'Child insurance plans vs mutual funds | Nuberry',
+    subtitle: 'A child plan bundles life cover and investing in one policy. Here is what that costs, and when a term plan plus a SIP does both jobs better.',
+    topic: 'Comparison',
+    readingTime: '8 min',
+    metaDescription: 'A child plan bundles life cover and investing. Here is what the charges, lock-ins and tax rules cost you, and when a term plan plus a SIP does better.',
+    body: [
+      { type: 'paragraph', text: "A child insurance plan does two jobs at once: it insures the parent and invests for the child. For most families, a separate term insurance plan plus a mutual fund SIP does both jobs better, because you get more cover for less money and your investment isn't eaten by charges or locked in. The child plan's one real advantage, a premium waiver if the parent dies, is something a large enough term plan already covers." },
+      { type: 'paragraph', text: "That doesn't mean every child plan is a mistake. If you already hold one, stopping it can cost you more than continuing. This page explains what you're paying for, and how to decide either way." },
+      { type: 'callout', title: "Nuberry doesn't sell insurance", text: 'We are a mutual fund distributor. This page names no insurer or plan, and it is general information, not advice on your policy.' },
+      {
+        type: 'key_facts', title: 'Key facts',
+        items: [
+          'A child plan is a life insurance policy on the parent. It comes as a ULIP (market-linked) or a traditional endowment or money-back plan (guaranteed or bonus-based).',
+          'Most traditional plans return 4 to 6% a year over the whole term.',
+          'ULIPs carry several charges. The fund management charge alone can be up to 1.35% a year, and premium allocation and mortality charges come on top.',
+          'ULIPs have a 5-year lock-in. Traditional plans pay little if you exit in the first few years.',
+          'Maturity is tax-free only within limits: up to ₹2.5 lakh of total ULIP premium a year, and ₹5 lakh for traditional policies issued from 1 April 2023.',
+          "A term plan for the parent plus a SIP in the child's name gives far higher cover and keeps the money flexible.",
+        ],
+      },
+
+      { type: 'heading', text: 'What is a child plan, really?' },
+      { type: 'paragraph', text: 'A child plan is a life insurance policy where the parent is insured and the child is the beneficiary. It is sold for a goal (college, a wedding), with payouts timed to that age. There are two kinds, and they work very differently.' },
+      { type: 'subheading', text: 'Traditional child plans (endowment or money-back)' },
+      { type: 'bullet_list', items: [
+        'You pay a fixed premium. The insurer promises a guaranteed amount, sometimes plus bonuses, at set ages.',
+        'The return is low because the insurer invests mostly in safe debt and keeps a margin. Most traditional plans have an internal rate of return of 4 to 6% a year over 20 to 30 years.',
+        'Exiting early is costly. Surrender value now starts after the first policy year if a full year\'s premium is paid, under IRDAI rules in force since 1 October 2024, but in the early years it is still well below what you paid.',
+      ]},
+      { type: 'subheading', text: 'ULIP child plans (market-linked)' },
+      { type: 'bullet_list', items: [
+        'Your premium buys units in equity or debt funds run by the insurer, after charges are taken out.',
+        "There is a 5-year lock-in. You can't withdraw before that.",
+        'Returns depend on the market, like a mutual fund, but with insurance charges deducted along the way.',
+      ]},
+      { type: 'table', caption: 'Where the money goes in a ULIP. GST applies on top of these charges. A mutual fund has one cost, its expense ratio, already reflected in the NAV.', headers: ['Charge', 'What it pays for', "How it's taken"], rows: [
+        ['Premium allocation', 'Distributor commission and set-up costs', 'A cut from each premium before it is invested, highest in the early years'],
+        ['Mortality', 'The life cover on the parent', 'Monthly, by cancelling units; rises with age and cover'],
+        ['Policy administration', 'Servicing the policy', 'Monthly, by cancelling units'],
+        ['Fund management', 'Running the fund', 'Daily from the fund value, capped at 1.35% a year'],
+        ['Premium waiver rider', 'Paying future premiums if the parent dies', 'Extra charge, often built into child plans'],
+      ]},
+
+      { type: 'heading', text: 'A worked example: ₹1 lakh a year for 15 years' },
+      { type: 'paragraph', text: 'A parent aged 30 has a 3-year-old and can set aside ₹1 lakh a year until the child turns 18. Here are two ways to use it. All returns are assumptions, not projections, and are shown at more than one rate.' },
+      { type: 'subheading', text: 'Option A: a traditional child plan' },
+      { type: 'bullet_list', items: [
+        '₹1 lakh a year goes into the policy for 15 years: ₹15 lakh paid in.',
+        'At an assumed 4 to 6% a year, the payout at 18 would be roughly ₹20.8 lakh to ₹24.7 lakh, tax-free within the limits above.',
+        'Life cover is usually around 10 times the annual premium, so about ₹10 lakh.',
+      ]},
+      { type: 'subheading', text: "Option B: a term plan for the parent, plus a SIP in the child's name" },
+      // AKSHAY: replace ₹15,000 with the real figure from 2 or 3 current term quotes (30-year-old non-smoker, ₹1 crore) before merging.
+      { type: 'bullet_list', items: [
+        'About ₹15,000 a year buys a term plan with ₹1 crore of cover (an assumption; get a real quote for your age and health).',
+        'The other ₹85,000 a year goes into an equity mutual fund SIP: ₹12.75 lakh invested.',
+        'At an assumed 8% a year, that would be about ₹24.9 lakh at 18, or about ₹23.6 lakh after tax if it is all sold at once.',
+        'At an assumed 10% a year, it would be about ₹29.7 lakh, or about ₹27.7 lakh after tax.',
+        'Life cover is ₹1 crore, 10 times more than Option A.',
+      ]},
+      { type: 'assume', title: 'How these are worked out', text: 'Premiums and SIP amounts paid once a year at the start of each year for 15 years, compounded yearly at the stated rate. Tax in Option B is long-term equity gains at 12.5% above ₹1.25 lakh, in one go; selling in parts across a few years after the child turns 18 would cut it further. These rates are assumptions, not promises. Equity funds can and do lose money.' },
+      { type: 'paragraph', text: "**What this shows:** even at a modest 8%, Option B ends up roughly level with the best case for the child plan, with ten times the life cover and no lock-in. At 10% it pulls clearly ahead. The child plan comes out ahead only if markets do badly for 15 years in a row, and that is the risk you are paying insurance charges to avoid." },
+
+      { type: 'heading', text: 'Child plan vs term plan + mutual funds, side by side' },
+      { type: 'table', headers: ['', 'Traditional child plan', 'ULIP child plan', "Term plan + SIP in child's name"], rows: [
+        ['Typical return', '4 to 6% a year', 'Market-linked, minus insurance charges', "Market-linked, minus the fund's expense ratio"],
+        ['Life cover', 'Usually about 10x the annual premium', 'Usually about 10x the annual premium', 'As much as you buy; ₹1 crore is common'],
+        ['If the parent dies', 'Insurer pays future premiums (premium waiver) and the plan continues', 'Same, if the waiver is included', 'Term plan pays the family a lump sum; the SIP can continue from it'],
+        ['Lock-in', 'Costly to exit in early years', '5 years', 'None (ELSS has 3 years)'],
+        ['Charges', 'Built into the low return, not shown', 'Premium allocation, mortality, admin, fund management, GST', 'Expense ratio only'],
+        ['Tax on maturity', 'Tax-free if total premium on policies issued from 1 Apr 2023 stays within ₹5 lakh a year', 'Tax-free if total ULIP premium stays within ₹2.5 lakh a year; otherwise taxed as capital gains', "Long-term equity gains taxed at 12.5% above ₹1.25 lakh a year; after 18, in the child's own hands"],
+        ['Flexibility', 'Fixed premium for the full term', 'Can switch funds; premium fixed', 'Pause, increase or stop the SIP any time'],
+        ['Who owns it', 'Policy is on the parent', 'Policy is on the parent', "Folio is in the child's name"],
+      ]},
+      { type: 'paragraph', text: "The premium waiver is the one feature a term plan doesn't copy directly. A term plan large enough to cover the remaining SIPs as well as the family's other needs does the same job, and usually for less." },
+
+      { type: 'heading', text: 'Already holding a child plan?' },
+      { type: 'paragraph', text: "Don't stop paying on impulse. Exiting has costs too, and the right answer depends on how far into the policy you are. You have three options." },
+      { type: 'steps', items: [
+        { title: 'Continue', text: 'This often makes sense if you are more than halfway through a traditional plan. Most of its costs are already paid, and the rest of the term earns its guaranteed rate.' },
+        { title: 'Make it paid-up', text: 'Stop paying premiums and keep a reduced sum assured until maturity. Your policy document gives the formula.' },
+        { title: 'Surrender', text: "Take the surrender value now. Under IRDAI rules in force since 1 October 2024, a special surrender value is payable once a full year's premium has been paid, but in the early years it is often well below what you've put in. For a ULIP still inside its 5-year lock-in, the money moves to a discontinued fund and is paid out only after the lock-in ends." },
+      ]},
+      { type: 'paragraph', text: "**How to decide:** ask your insurer for the current surrender value and paid-up value in writing. Compare them with what you'd have if you invested the same money elsewhere for the remaining years. Whatever you choose, buy a term plan first if you don't already have enough cover. Never cancel a policy before the new cover is active." },
+      { type: 'callout', title: 'General information, not advice', text: "Nuberry doesn't sell insurance. For a decision on a specific policy, speak to a SEBI-registered investment adviser or a licensed insurance adviser." },
+
+      // AKSHAY: voice pass. Rewrite this section in your own words; the argument is below, the opinions should be yours.
+      { type: 'heading', text: 'What most guides get wrong' },
+      { type: 'subheading', text: 'They compare returns and skip the cover' },
+      { type: 'paragraph', text: "Most comparisons put a child plan's return next to a mutual fund's and stop. The bigger gap is protection. A child plan with ₹1 lakh a year of premium usually insures the parent for about ₹10 lakh. That doesn't replace even two years of a family's income. Spending the same money as a term plan plus a SIP gets roughly ₹1 crore of cover. If the point is to protect the child's future, the cover is what matters." },
+      { type: 'subheading', text: "The name suggests the child owns it, but they don't" },
+      { type: 'paragraph', text: "A \"child plan\" is a policy on the parent. The child is the beneficiary, not the owner. A mutual fund folio opened in a minor's name belongs to the child from the first instalment." },
+      { type: 'subheading', text: 'They plan with a frightening cost target' },
+      { type: 'paragraph', text: "A target built on costs rising 10% a year can push parents towards bigger premiums than they need. Official data puts education inflation across India at about 5% a year from 2013 to 2025, and it varies by state: see [how fast education costs rose in your state](/blog/education-inflation-india-by-state/). Start from a realistic number, add a buffer you choose, then decide how much protection and how much investment you need." },
+
+      { type: 'heading', text: 'Frequently asked questions' },
+      { type: 'faq', items: [
+        { q: 'Is a child insurance plan a good investment?', a: 'As an investment, usually not. Traditional plans return 4 to 6% a year, and ULIPs carry insurance charges on top of fund costs. Its strength is the premium waiver, which a large enough term plan also covers.' },
+        { q: 'What is the premium waiver benefit?', a: 'If the insured parent dies, the insurer pays the remaining premiums and the plan continues to maturity. A term plan pays a lump sum instead, which the family can use to keep investing.' },
+        { q: 'Is the maturity amount from a child plan tax-free?', a: 'Only within limits. ULIPs issued from 1 February 2021 are tax-free at maturity if your total ULIP premium stays within ₹2.5 lakh a year. Traditional policies issued from 1 April 2023 are tax-free if your total premium stays within ₹5 lakh a year. Death benefits are generally tax-free. Tax rules change, so confirm with a tax professional.' },
+        { q: "Can I invest in a mutual fund in my child's name instead?", a: "Yes. You open a folio in your child's name, with you as guardian, and start a SIP. The child doesn't need a PAN. See our guide to mutual funds for your child." },
+        { q: 'Should I surrender my existing child plan?', a: 'Not automatically. Get the surrender and paid-up values from your insurer, compare them with the alternative, and make sure you have term cover in place before you exit anything.' },
+      ]},
+      { type: 'paragraph', text: "For how a folio in your child's name works, read [Mutual funds for your child: the complete guide](/blog/mutual-funds-for-your-child/). For the scheme parents most often compare with a mutual fund, see [Sukanya Samriddhi vs mutual funds](/blog/sukanya-samriddhi-vs-mutual-funds/), and for tax before 18, [how clubbing works](/blog/tax-on-investments-in-childs-name-clubbing/)." },
+
+      { type: 'heading', text: 'Sources' },
+      // AKSHAY: swap the HDFC Life source for an Income Tax Department or IRDAI page if you find one, and confirm the ULIP lock-in and discontinued-fund rule against current IRDAI regulations.
+      { type: 'sources', items: [
+        { label: 'HDFC Life: ULIP maturity proceeds and the ₹2.5 lakh premium limit', url: 'https://www.hdfclife.com/insurance-knowledge-centre/investment-for-future-planning/ulip-maturity-proceeds-taxed' },
+        { label: 'Business Today: tax on life insurance policies from 1 April 2023 (₹5 lakh premium limit)', url: 'https://www.businesstoday.in/personal-finance/tax/story/heres-all-you-need-to-know-about-the-taxability-of-life-insurance-policies-from-april-1-394677-2023-08-18' },
+        { label: "Business Standard: traditional plans' 4 to 6% internal rate of return", url: 'https://www.business-standard.com/finance/personal-finance/early-in-the-tenure-of-non-linked-policy-you-don-t-like-surrender-it-124041100852_1.html' },
+        { label: 'Business Today: new IRDAI surrender value rules from 1 October 2024', url: 'https://www.businesstoday.in/personal-finance/insurance/story/new-irdai-rules-life-insurance-policyholders-to-get-higher-early-exit-payouts-from-today-448264-2024-10-01' },
+        { label: 'Morningstar India: ULIP charges and the 1.35% fund management cap', url: 'https://morningstar.in/posts/28760/5-ulip-charges-you-must-know.aspx' },
+      ]},
+    ],
+  },
+  {
     id: 12,
     slug: 'education-inflation-india-by-state',
     datePublished: '2026-11-30T10:00:00+05:30',
