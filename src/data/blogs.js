@@ -2,8 +2,7 @@ export const blogs = [
   {
     id: 12,
     slug: 'education-inflation-india-by-state',
-    // Draft: planned to go live around 19 December 2026. Set the real date when it merges.
-    datePublished: '2026-12-19T12:00:00+05:30',
+    datePublished: '2026-11-30T10:00:00+05:30',
     title: 'How fast are education costs rising in your state?',
     seoTitle: 'Education inflation in India by state, 2013 to 2025 | Nuberry',
     subtitle: "We looked at 13 years of the government's official price data for 22 states. Education costs went up between 2.7% and 6.5% a year, depending on where you live.",
