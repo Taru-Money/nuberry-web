@@ -95,6 +95,7 @@ export const blogs = [
           { path: '/data/education-inflation-study/README.txt', label: 'How we worked it out', note: 'The method behind every number' },
         ],
       },
+      { type: 'callout', title: 'Cite this study', text: "Kumar, A. (2026). Education Inflation Across Indian States, 2013 to 2025: Data and Code, version 1.0. Zenodo. [doi.org/10.5281/zenodo.24601339](https://doi.org/10.5281/zenodo.24601339). The archived copy holds the same data, a README, the analysis code and extra robustness checks, under a CC BY 4.0 licence." },
 
       { type: 'heading', text: 'How we worked it out' },
       { type: 'paragraph', text: "We took MoSPI's monthly education price data for each state from 2013 to 2025, and its general price data for comparison. For each year we averaged the 12 months, then worked out the average rise per year between 2013 and 2025. \"Whole state\" means towns and villages together, the way MoSPI combines them. The last-12-months figures come from MoSPI's newer price series, which started in 2025. The full method and the code are in the download files and in our public code repository." },
