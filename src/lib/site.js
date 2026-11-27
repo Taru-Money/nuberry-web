@@ -55,6 +55,7 @@ export const SOCIAL_LINKS = [
 ]
 export const ORG_PROFILES = [
   'https://www.crunchbase.com/organization/nuberry-4525',
+  'https://maps.google.com/?cid=16643146653906727640', // Google Business Profile
 ]
 // Ads and pixel IDs carried over from taru.money. They only load on the
 // production host, so previews and local builds never fire events.

@@ -28,6 +28,29 @@
   status = 301
   force = true
 
+# Merged into the pillar guide on 30 Nov 2026 (thin posts competing with it).
+# Keep these redirects permanently.
+[[redirects]]
+  from = "/blog/500-a-month-18-years"
+  to = "/blog/mutual-funds-for-your-child/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/500-a-month-18-years/"
+  to = "/blog/mutual-funds-for-your-child/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/myths-that-delay-action"
+  to = "/blog/mutual-funds-for-your-child/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/myths-that-delay-action/"
+  to = "/blog/mutual-funds-for-your-child/"
+  status = 301
+  force = true
+
 # Old taru.money app paths that people may have bookmarked. The logged-in
 # app is not part of this site, so send them home rather than to a 404.
 [[redirects]]
