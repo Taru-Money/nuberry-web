@@ -71,7 +71,7 @@ export const blogs = [
 
       // AKSHAY: this section is where your own view goes. Rewrite it in your voice.
       { type: 'heading', text: 'What this means for your planning' },
-      { type: 'paragraph', text: "Start with your own state's number. A parent in Hyderabad and a parent in Mumbai saw very different rises over the same 12 years, so one national figure can be off for your family." },
+      { type: 'paragraph', text: "Start with your own state's number. A parent in Hyderabad and a parent in Mumbai saw very different rises over the same 12 years, so one national figure can be off for your family. But treat it as a starting point, not a prediction: states that rose fastest from 2013 to 2019 were often not the fastest from 2019 to 2025." },
       { type: 'paragraph', text: "Then think about the kind of education you are planning for. Many plans use 10% a year as a safe buffer. If your child may go for a private professional degree or study abroad, a higher number like that can make sense, because those costs are not well covered by this data. It helps to know which part of your number comes from the data and which part is a buffer you chose." },
 
       { type: 'heading', text: 'Frequently asked questions' },
