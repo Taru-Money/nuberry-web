@@ -7,6 +7,7 @@
 // The education inflation study adds 'edu_chart' (static SVG) and 'edu_picker' (island).
 import SipChart from './SipChart.astro'
 import EduChart from './EduChart.astro'
+import Icon from './Icon.astro'
 import EduStatePicker from '../islands/EduStatePicker.jsx'
 import SipExplorer from '../islands/SipExplorer.jsx'
 import DataDownload from '../islands/DataDownload.jsx'
@@ -62,6 +63,12 @@ for (const b of body) {
       <ol class="howto">{b.items.map((s: any) => <li><h3>{s.title}</h3><p set:html={inline(s.text)} /></li>)}</ol>
     )
     case 'sip_chart': return <SipChart />
+    case 'caution': return (
+      <aside class="caution" aria-label={b.title}>
+        <p class="caution__head"><Icon name="triangle-alert" />{b.title}</p>
+        <ul>{b.items.map((i: string) => <li set:html={inline(i)} />)}</ul>
+      </aside>
+    )
     case 'edu_chart': return <EduChart />
     case 'edu_picker': return <div class="edux-wrap" id={b.id}><EduStatePicker client:visible /></div>
     case 'sip_explorer': return <div class="sipx-wrap" id={b.id}><SipExplorer client:visible /></div>
