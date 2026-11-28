@@ -49,7 +49,7 @@ const aria = `Line chart of 113 SIPs of ₹1,000 a month started July 1999 to No
     <li class="sipc__l--fd"><i></i>FD, 30% slab</li>
   </ul>
   {layouts.map((L) => (
-    <svg class={`sipc__svg ${L.cls}`} viewBox={`0 0 ${L.W} ${L.H}`} role="img" aria-label={aria}>
+    <svg class={`sipc__svg ${L.cls}`} viewBox={`0 0 ${L.W} ${L.H}`} role="img" aria-label={aria} data-draw>
       <g class="sipc__grid">
         {ticks.map((t) => (
           <g>
@@ -62,13 +62,13 @@ const aria = `Line chart of 113 SIPs of ₹1,000 a month started July 1999 to No
         {L.years.map((t) => <text x={L.x(t.i)} y={L.H - L.m.bottom + 18} text-anchor="middle">{t.yr}</text>)}
         <text x={L.m.left + L.iw / 2} y={L.H - 4} text-anchor="middle" class="sipc__axis">Month the SIP started</text>
       </g>
-      {(['eq', 'ppf', 'fd'] as K[]).map((k) => <path class={`sipc__line sipc__l--${k}`} d={L.path(k)} />)}
-      <g class="sipc__note">
+      {(['eq', 'ppf', 'fd'] as K[]).map((k) => <path class={`sipc__line sipc__l--${k}`} d={L.path(k)} {...(k === 'fd' ? { 'data-draw-after': '' } : { 'data-draw-line': '' })} />)}
+      <g class="sipc__note" data-draw-after>
         <line class="sipc__leader" x1={L.dot.x} y1={L.dot.y + 6} x2={L.dot.x} y2={L.noteY - 11} />
         <circle class="sipc__dot" cx={L.dot.x} cy={L.dot.y} r="5" />
         <text x={L.dot.x} y={L.noteY} text-anchor="middle">{L.note}</text>
       </g>
-      {L.ends.map((s) => <text class="sipc__end" x={L.m.left + L.iw + 6} y={s.ly + 4}>{L.labels[s.k]}</text>)}
+      {L.ends.map((s) => <text class="sipc__end" x={L.m.left + L.iw + 6} y={s.ly + 4} data-draw-after>{L.labels[s.k]}</text>)}
       <g class="sipc__hits">
         {rows.map((r, i) => (
           <rect x={L.x(i) - L.iw / rows.length / 2} y={L.m.top} width={L.iw / rows.length} height={L.ih}>

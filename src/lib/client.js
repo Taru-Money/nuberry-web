@@ -121,7 +121,7 @@ for (const btn of document.querySelectorAll('[data-share]')) {
 // that use it mark elements with data-reveal, data-stage or data-walkthrough.
 // It is fetched as its own chunk on the reader's first scroll, touch, key or
 // pointer move, never on first paint and never for reduced motion.
-if (document.querySelector('[data-reveal], [data-reveal-self], [data-stage], [data-walkthrough]') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+if (document.querySelector('[data-reveal], [data-reveal-self], [data-stage], [data-walkthrough], [data-journey], [data-draw]') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const events = ['scroll', 'wheel', 'touchstart', 'pointermove', 'keydown']
   let started = false
   const start = () => {

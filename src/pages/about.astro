@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import WaitlistForm from '../components/WaitlistForm.astro'
@@ -51,6 +52,9 @@ const journey = [
   { label: 'Over time', title: 'A financial foundation that moves with them.', body: 'Nuberry will expand beyond a single investment toward the broader financial foundation a child needs as they grow.' },
 ]
 const pad = (i: number) => String(i + 1).padStart(2, '0')
+// Optional photograph (docs/redesign/assets/prompts/03-about-hero-gullak.md).
+const aboutImages = import.meta.glob<{ default: ImageMetadata }>('../assets/redesign/about-hero-gullak.{png,jpg,jpeg,webp}', { eager: true })
+const aboutHero = Object.values(aboutImages)[0]?.default
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
@@ -61,15 +65,15 @@ const jsonLd = [{
 }]
 ---
 <Base title="About Nuberry: Why We Exist" description={description} active="about" ownWaitlist jsonLd={jsonLd} breadcrumbs={[{ name: 'About', path: '/about/' }]}>
-  <section class="hero wrap about-hero">
-    <div class="hero__copy">
+  <section class="hero-split wrap about-hero">
+    <div class="hero-split__copy">
       <span class="eyebrow">Why Nuberry exists</span>
-      <h1 class="display">Every child should grow up with something of their own. <span class="accent">And know what to do with it.</span></h1>
-      <p class="lede">{description}</p>
+      <h1 class="hero-split__title hero-split__title--long">Every child should grow up with something of their own. <span class="hero-split__payoff">And know what to do with it.</span></h1>
+      <p class="lede hero-split__lede">{description}</p>
     </div>
-    <div class="hero__art">
-      <div class="hero__disc" aria-hidden="true"></div>
-      <Phone class="phone--short" label="Illustrative parent app card: an investment held in the child's name, managed by the parent as guardian">
+    <div class="stage stage--brand hero-split__stage about-hero__stage" data-stage="hero">
+      {aboutHero && <Picture class="stage__photo" src={aboutHero} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 480px, 92vw" formats={['avif', 'webp']} loading="eager" />}
+      <div class="stage__float"><Phone class="phone--short" label="Illustrative parent app card: an investment held in the child's name, managed by the parent as guardian">
         <div class="mock-topbar"><span class="mock-topbar__title">Aarav's investment</span></div>
         <div class="nb-card">
           <span class="nb-eyebrow">Held in the name of</span>
@@ -85,15 +89,15 @@ const jsonLd = [{
           <div class="nb-goal__track"><div class="nb-goal__fill" style="width: 62%"></div></div>
           <span class="nb-goal__progress">62% of the target invested</span>
         </section>
-      </Phone>
+      </Phone></div>
     </div>
   </section>
 
-  <section class="band band--mist reveal">
+  <section class="band band--mist">
     <div class="wrap">
       <span class="eyebrow">The gap</span>
       <h2 class="h2 about-narrow">We're building for a part of investing most products weren't designed around: <span class="accent">the child.</span></h2>
-      <div class="pair">
+      <div class="pair pair--ruled" data-reveal>
         <article class="tile">
           <span class="num-label">01 · Ownership</span>
           <h3>The money is for them. Their investment should be too.</h3>
@@ -108,14 +112,14 @@ const jsonLd = [{
     </div>
   </section>
 
-  <section class="band reveal">
+  <section class="band">
     <div class="wrap">
       <span class="eyebrow">What we're building</span>
       <h2 class="h2">An investment built around the child.</h2>
       <p class="lede">Parents build the financial foundation. Children grow into it.</p>
-      <div class="pair">
+      <div class="pair" data-reveal>
         {sides.map((s) => (
-          <div class="side">
+          <div class:list={['side', `side--${s.key}`]}>
             <span class="eyebrow eyebrow--icon"><Icon name={s.icon} />{s.eyebrow}</span>
             <h3 class="h3">{s.title}</h3>
             <p class="side__body">{s.body}</p>
@@ -128,12 +132,12 @@ const jsonLd = [{
     </div>
   </section>
 
-  <section class="band band--jamun reveal">
+  <section class="band band--jamun">
     <div class="wrap">
       <span class="eyebrow">Our investment philosophy</span>
       <h2 class="h2">What we believe an investment for a child should be.</h2>
       <p class="lede">The principles we use when deciding what Nuberry should, and shouldn't, build.</p>
-      <ol class="principles">
+      <ol class="principles" data-reveal>
         {principles.map((p, i) => (
           <li>
             <span class="principles__key"><span class="steps-3__n">{pad(i)}</span>{p.label}</span>
@@ -145,7 +149,7 @@ const jsonLd = [{
     </div>
   </section>
 
-  <section class="band reveal">
+  <section class="band">
     <div class="wrap">
       <span class="eyebrow">The person behind Nuberry</span>
       <h2 class="h2 about-narrow">It started with a simple question: how do I invest for my daughter?</h2>
@@ -159,7 +163,7 @@ const jsonLd = [{
             <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn<Icon name="arrow-up-right" /></a>
           </figcaption>
         </figure>
-        <div class="founder__story">
+        <div class="founder__story" data-reveal>
           <div>
             <span class="num-label">01 · The problem</span>
             <p>When my daughter was one, I started looking for a way to invest in mutual funds for her, and couldn't find a simple way to do it. If I was looking for this, how were other parents doing it? And why hadn't anyone built a product around children?</p>
@@ -180,12 +184,12 @@ const jsonLd = [{
     </div>
   </section>
 
-  <section class="band band--mist reveal">
+  <section class="band band--mist">
     <div class="wrap">
       <span class="eyebrow">Built for trust</span>
       <h2 class="h2 about-narrow">Built for a child's future. Built on financial infrastructure you can trust.</h2>
       <p class="lede">Nuberry is built on regulated financial infrastructure, with clarity about where your money goes, who holds it and what Nuberry does.</p>
-      <div class="tiles tiles--3">
+      <div class="tiles tiles--3 tiles--ruled" data-reveal>
         {trust.map((t, i) => (
           <article class="tile">
             <span class="num-label">{pad(i)} · {t.label}</span>
@@ -203,14 +207,15 @@ const jsonLd = [{
     </div>
   </section>
 
-  <section class="band reveal">
+  <section class="band">
     <div class="wrap">
       <span class="eyebrow">The journey ahead</span>
       <h2 class="h2">Built today. Designed for the journey ahead.</h2>
       <p class="lede">Nuberry starts with investing for a child's future, and is building toward a broader financial experience around the child as they grow.</p>
-      <ol class="tiles tiles--3 journey">
+      <ol class="journey" data-journey>
         {journey.map((t, i) => (
-          <li class="tile">
+          <li class="journey__step">
+            <span class="journey__dot" aria-hidden="true"></span>
             <span class="num-label">{pad(i)} · {t.label}</span>
             <h3>{t.title}</h3>
             <p>{t.body}</p>
@@ -220,7 +225,7 @@ const jsonLd = [{
     </div>
   </section>
 
-  <section class="band band--brand reveal" id="waitlist">
+  <section class="band band--brand" id="waitlist">
     <div class="wrap cta-band">
       <span class="eyebrow">{TAGLINE}</span>
       <h2 class="h2">We want every child to turn 18 with two things.</h2>

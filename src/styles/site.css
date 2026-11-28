@@ -237,12 +237,12 @@ a.nb-btn { text-decoration: none; }
 /* ── Home: hero (redesign) ──────────────────────────────
    Copy left, the parent app rising out of a raspberry stage on the right.
    The headline never animates (it is the LCP); the phone rises once. */
-.home-hero { display: grid; gap: var(--space-8); padding-top: var(--space-6); padding-bottom: var(--band-pad); align-items: center; }
-.home-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); min-width: 0; }
-.home-hero__title { font-family: var(--font-display); font-weight: 800; font-size: var(--site-display); line-height: 1.02; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; max-width: 13em; }
-.home-hero__payoff { display: block; }
-.home-hero__lede { max-width: 30rem; }
-.home-hero .hero__cta { margin-top: var(--space-1); }
+.hero-split { display: grid; gap: var(--space-8); padding-top: var(--space-6); padding-bottom: var(--band-pad); align-items: center; }
+.hero-split__copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); min-width: 0; }
+.hero-split__title { font-family: var(--font-display); font-weight: 800; font-size: var(--site-display); line-height: 1.02; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; max-width: 13em; }
+.hero-split__payoff { display: block; }
+.hero-split__lede { max-width: 30rem; }
+.hero-split .hero__cta { margin-top: var(--space-1); }
 
 .stage { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-xl); }
 .stage--brand { background: var(--brand); }
@@ -250,8 +250,8 @@ a.nb-btn { text-decoration: none; }
 .stage--child { background: var(--kids-surface); }
 .stage .phone { box-shadow: none; }
 
-.home-hero__stage { display: flex; justify-content: center; align-items: flex-start; height: var(--site-stage-h); padding-top: var(--space-10); }
-.home-hero__stage .phone { flex-shrink: 0; }
+.hero-split__stage { display: flex; justify-content: center; align-items: flex-start; height: var(--site-stage-h); padding-top: var(--space-10); }
+.hero-split__stage .phone { flex-shrink: 0; }
 
 /* The ARN line, designed into the first screen: jamun glass over the phone
    and the raspberry, white text (AA on the lightest and darkest mix). */
@@ -271,14 +271,14 @@ a.nb-btn { text-decoration: none; }
 /* The one authored moment: the phone rises onto its stage, then the college
    goal bar fills to the 62% it states. Transform, opacity and clip-path only. */
 @media (prefers-reduced-motion: no-preference) {
-  .home-hero__stage .phone { animation: site-rise var(--site-dur-hero) var(--site-ease-out) 120ms both; }
-  .home-hero__stage .nb-goal__fill { animation: site-fill 1100ms var(--site-ease-in-out) 700ms both; }
+  .hero-split__stage .phone { animation: site-rise var(--site-dur-hero) var(--site-ease-out) 120ms both; }
+  .hero-split__stage .nb-goal__fill { animation: site-fill 1100ms var(--site-ease-in-out) 700ms both; }
 }
 @keyframes site-rise { from { opacity: 0; transform: translateY(40px); } }
 @keyframes site-fill { from { clip-path: inset(0 100% 0 0 round var(--radius-pill)); } to { clip-path: inset(0 0 0 0 round var(--radius-pill)); } }
 
 @media (min-width: 900px) {
-  .home-hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: var(--space-14); padding-top: var(--space-10); }
+  .hero-split { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: var(--space-14); padding-top: var(--space-10); }
 }
 
 /* ── Home: why their name matters (jamun) ───────────── */
@@ -301,7 +301,7 @@ a.nb-btn { text-decoration: none; }
 .duet__col { display: grid; gap: var(--space-6); align-content: start; min-width: 0; }
 .duet__copy .h3 { margin-bottom: var(--space-5); max-width: 26rem; }
 .duet__stage { display: flex; justify-content: center; align-items: flex-start; height: 420px; padding-top: var(--space-8); }
-@media (max-width: 519px) { .home-hero .hero__cta .nb-btn { flex: 1 1 100%; } }
+@media (max-width: 519px) { .hero-split .hero__cta .nb-btn { flex: 1 1 100%; } }
 .duet__stage .phone { flex-shrink: 0; }
 @media (min-width: 900px) {
   .duet { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: var(--space-8) var(--space-8); }
@@ -541,13 +541,34 @@ a.nb-btn { text-decoration: none; }
 .post-card p { color: var(--text-muted); font-size: 15px; line-height: 1.5; flex: 1; }
 .post-card__go { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--brand-text); font-weight: 700; font-size: 14px; }
 .post-card__go .nb-icon { width: 18px; height: 18px; }
+/* Blog index (redesign): the latest article leads across the full width;
+   optional topic covers sit at the top of each card. */
+.post-card { position: relative; overflow: hidden; }
+.post-card__cover { display: block; width: calc(100% + 2 * var(--space-6)); max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-2); }
+.posts--index .post-card h2 { font-size: 22px; }
+@media (min-width: 1040px) {
+  .posts--index .post-card:first-child { grid-column: 1 / -1; padding: var(--space-10); }
+  .posts--index .post-card:first-child:has(.post-card__cover) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-10); align-content: center; }
+  .posts--index .post-card:first-child:has(.post-card__cover) > * { grid-column: 1; }
+  .posts--index .post-card:first-child h2 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.15; }
+  .posts--index .post-card:first-child p { font-size: 17px; max-width: 34rem; }
+  .posts--index .post-card:first-child .post-card__cover { grid-column: 2; grid-row: 1 / span 4; width: 100%; height: 100%; margin: 0; border-radius: var(--radius-lg); aspect-ratio: auto; }
+}
+/* Article head and cover */
+.article__cover { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; margin: 0 0 var(--space-8); border-radius: var(--radius-xl); }
 
 .article { max-width: 760px; padding-top: var(--space-8); padding-bottom: var(--band-pad); }
 .back { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--text-muted); font-weight: 600; text-decoration: none; }
 .back:hover { color: var(--text); }
 .back .nb-icon { width: 18px; height: 18px; }
 .article__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin: var(--space-6) 0 var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--border); }
-.article__title { font-size: clamp(32px, 4.6vw, 48px); }
+.article__title { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.06; letter-spacing: -0.015em; }
+.article__head .lede { max-width: 38rem; }
+.article__body > h2 { scroll-margin-top: calc(var(--header-h) + var(--space-6)); }
+.next-article { transition: border-color var(--site-dur-ui) ease, transform var(--site-dur-press) var(--site-ease-out); }
+.next-article:active { transform: scale(0.99); }
+.next-article:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) { .next-article:hover { border-color: var(--border-strong); } .next-article:hover .post-card__go .nb-icon { transform: translateX(3px); } }
 .byline { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-4); row-gap: var(--space-1); font-size: var(--type-caption-size); color: var(--text-muted); font-weight: 500; }
 .byline a { color: var(--brand-text); font-weight: 700; }
 /* 44px tap target without changing the line's look. */
@@ -576,7 +597,39 @@ a.nb-btn { text-decoration: none; }
 
 /* ── About ──────────────────────────────────────────── */
 .about-narrow { max-width: 46rem; }
-.num-label { font-size: var(--type-micro-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-text); }
+.num-label { font-size: var(--type-label-size); line-height: var(--type-label-line-height); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--brand-text); font-variant-numeric: tabular-nums; }
+
+/* About (redesign): the hero shares the home grammar; its headline is
+   longer, so it sets a step smaller. The stage holds the guardian card. */
+.hero-split__title--long { font-size: clamp(34px, 4.2vw, 56px); line-height: 1.05; max-width: 15em; }
+.about-hero__stage { height: clamp(400px, 40vw, 520px); }
+.stage__photo { position: absolute; inset: auto 0 0 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%); mask-image: linear-gradient(to bottom, transparent, #000 18%); }
+/* Statements and trust facts as ruled columns, not boxes. */
+.pair--ruled .tile, .tiles--ruled .tile { padding: var(--space-5) 0 0; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; background: transparent; }
+.pair--ruled .tile h3 { font-size: clamp(22px, 2.2vw, 26px); }
+/* What we're building: the parent and child sides on their own tinted panels,
+   the same pairing as the two apps on the home page. */
+.side.side--parents, .side.side--children { border: 0; border-radius: var(--radius-xl); padding: var(--space-8) var(--space-6); }
+.side.side--parents { background: var(--surface-subtle); }
+.side.side--children { background: var(--kids-surface); }
+.side--children .eyebrow { color: var(--on-kids-surface); }
+.side--parents .caps div, .side--children .caps div { border-top-color: color-mix(in oklch, var(--text) 14%, transparent); }
+@media (min-width: 900px) { .side.side--parents, .side.side--children { padding: var(--space-10) var(--space-8); } }
+@media (min-width: 900px) { .hero-split.about-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); } }
+/* The journey is a real sequence, so it is drawn as one: three stops on a
+   line. motion.js draws the line as the section scrolls by (--journey-drawn);
+   without it the line is simply there. */
+.journey { position: relative; list-style: none; display: grid; gap: var(--space-8); margin-top: var(--space-10); padding-left: var(--space-8); }
+.journey::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; border-radius: var(--radius-pill); background: var(--progress); transform-origin: top; transform: scaleY(var(--journey-drawn, 1)); }
+.journey__step { position: relative; display: flex; flex-direction: column; gap: var(--space-2); }
+.journey__dot { position: absolute; left: calc(-1 * var(--space-8)); top: 2px; width: 16px; height: 16px; border-radius: var(--radius-pill); background: var(--bg); border: 3px solid var(--progress); }
+.journey__step h3 { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; }
+.journey__step p { color: var(--text-muted); max-width: 24rem; }
+@media (min-width: 800px) {
+  .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); padding-left: 0; padding-top: var(--space-10); }
+  .journey::before { left: 8px; right: 8px; top: 7px; bottom: auto; width: auto; height: 2px; transform-origin: left; transform: scaleX(var(--journey-drawn, 1)); }
+  .journey__dot { left: 0; top: calc(-1 * var(--space-10)); }
+}
 .pair { display: grid; gap: var(--space-4); margin-top: var(--space-8); }
 .pair .tile h3 { font-size: 24px; }
 .pair .tile p { font-size: 16px; line-height: 1.55; }
@@ -590,7 +643,7 @@ a.nb-btn { text-decoration: none; }
 .caps dd { margin: 0; color: var(--text-muted); }
 .principles { list-style: none; display: grid; gap: var(--space-6); margin-top: var(--space-10); }
 .principles li { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-5); border-top: 1px solid var(--secondary-divider); }
-.principles__key { display: flex; align-items: baseline; gap: var(--space-3); font-size: var(--type-micro-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-secondary-accent); }
+.principles__key { display: flex; align-items: baseline; gap: var(--space-3); font-size: var(--type-label-size); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--on-secondary-accent); }
 .principles__key .steps-3__n { font-size: 28px; margin: 0; }
 .principles h3 { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; }
 .principles p { color: var(--on-secondary-muted); }
@@ -824,6 +877,13 @@ button.tc-row-toggle:focus-visible { outline: 2px solid var(--focus); outline-of
 .sipc__l--fd { color: var(--data-3); stroke: var(--data-3); }
 .sipc__line.sipc__l--fd { stroke-dasharray: 6 4; }
 .sipc__legend .sipc__l--fd i { border-top-style: dashed; }
+/* Legend labels are text colour (AA); only the swatch carries the series
+   colour. The FD label used to be #2e9c78 text at 3.4:1 on white. */
+.prose .sipc__legend li { color: var(--text); }
+.sipc__legend i { border-top-width: 3px; }
+.sipc__legend .sipc__l--eq i { border-top-color: var(--data-1); }
+.sipc__legend .sipc__l--ppf i { border-top-color: var(--data-2); }
+.sipc__legend .sipc__l--fd i { border-top-color: var(--data-3); }
 .sipc__end { fill: var(--text); stroke: none; font-size: 12px; font-weight: 700; font-family: var(--font-body); }
 .sipc__leader { stroke: var(--border-strong); stroke-width: 1; }
 .sipc__dot { fill: var(--data-1); stroke: var(--surface); stroke-width: 2; }

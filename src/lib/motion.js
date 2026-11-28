@@ -23,6 +23,8 @@ export function init() {
     stageScroll()
     walkthroughs()
     tilt()
+    journeys()
+    charts()
   })
   // Fonts or the optional photographs can shift positions after load.
   document.fonts?.ready.then(() => ScrollTrigger.refresh())
@@ -47,8 +49,11 @@ function reveals() {
 function stageScroll() {
   const hero = document.querySelector('[data-stage="hero"]')
   if (hero) {
-    gsap.to(hero.querySelector('.stage__float'), {
-      y: () => -Math.min(180, hero.offsetHeight * 0.3),
+    const float = hero.querySelector('.stage__float')
+    // Slide only as far as the phone actually runs past the stage's edge.
+    const hidden = () => Math.max(0, float.offsetTop + float.offsetHeight - hero.clientHeight)
+    if (hidden() > 0) gsap.to(float, {
+      y: () => -Math.min(180, hidden() + 24),
       ease: 'none',
       scrollTrigger: { trigger: hero, start: 'top 12%', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
     })
@@ -89,6 +94,41 @@ function walkthroughs() {
       li.addEventListener('pointerleave', () => { hovered = null })
     }
     ScrollTrigger.create({ trigger: col, start: 'top 60%', end: 'bottom 40%', onLeave: () => show(null), onLeaveBack: () => show(null) })
+  }
+}
+
+// About, "the journey ahead": the line between the three stops draws itself
+// as the section scrolls through the middle of the screen.
+function journeys() {
+  for (const el of document.querySelectorAll('[data-journey]')) {
+    if (inView(el) && el.getBoundingClientRect().bottom < window.innerHeight * 0.6) continue
+    gsap.fromTo(el, { '--journey-drawn': 0 }, {
+      '--journey-drawn': 1,
+      ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 75%', end: 'bottom 55%', scrub: 0.5 },
+    })
+  }
+}
+
+// Line charts marked data-draw draw their lines once, left to right, when
+// they first come into view (stroke-dashoffset; the end labels fade in after).
+function charts() {
+  for (const svg of document.querySelectorAll('[data-draw]')) {
+    if (svg.getClientRects().length === 0 || inView(svg)) continue
+    const lines = [...svg.querySelectorAll('[data-draw-line]')]
+    const after = svg.querySelectorAll('[data-draw-after]')
+    for (const p of lines) { const len = p.getTotalLength(); gsap.set(p, { strokeDasharray: len, strokeDashoffset: len }) }
+    gsap.set(after, { autoAlpha: 0 })
+    ScrollTrigger.create({
+      trigger: svg,
+      start: 'top 80%',
+      once: true,
+      onEnter: () => {
+        const tl = gsap.timeline()
+        tl.to(lines, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.15, clearProps: 'strokeDasharray,strokeDashoffset' })
+        tl.to(after, { autoAlpha: 1, duration: 0.4, ease }, '-=0.3')
+      },
+    })
   }
 }
 
