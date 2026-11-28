@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import WaitlistBand from '../components/WaitlistBand.astro'
@@ -37,6 +38,11 @@ const guides = [
   'mutual-funds-for-your-child',
   'sukanya-samriddhi-vs-mutual-funds',
 ].map(getBlogBySlug)
+// The hero photograph (src/assets/redesign/hero-parent-hand.webp). Without the
+// file the stage shows the phone on raspberry. Decorative: alt="", no new words.
+const redesignImages = import.meta.glob<{ default: ImageMetadata }>('../assets/redesign/*.{jpg,jpeg,png,webp}', { eager: true })
+const findImage = (name: string) => Object.entries(redesignImages).find(([path]) => path.includes(name))?.[1].default
+const heroHand = findImage('hero-parent-hand')
 const why = [
   { n: '01', t: 'Their name', d: "The investment is made in your child's name." },
   { n: '02', t: 'Their future', d: "A dedicated investment for the future you're helping them build." },
@@ -56,30 +62,36 @@ const different = [
   jsonLd={jsonLd}
   ownWaitlist
 >
-  <section class="hero wrap">
-    <div class="hero__copy">
+  <section class="hero-split wrap">
+    <div class="hero-split__copy">
       <span class="tag"><Icon name="sprout" />Mutual funds in your child's name</span>
-      <h1 class="display">Invest in mutual funds for your child's future. <span class="accent">In their name.</span></h1>
-      <p class="lede">Open a mutual fund folio in your child's name. You manage it until they turn 18.</p>
+      <h1 class="hero-split__title">Invest in mutual funds for your child's future. <span class="hero-split__payoff">In their name.</span></h1>
+      <p class="lede hero-split__lede">Open a mutual fund folio in your child's name. You manage it until they turn 18.</p>
       <div class="hero__cta">
-        <a href="#waitlist" class="nb-btn nb-btn--primary nb-btn--lg">Join the waitlist<Icon name="arrow-right" /></a>
+        <a href="#waitlist" class="nb-btn nb-btn--primary nb-btn--lg">Join the waitlist<Icon name="arrow-right" class="btn-arrow" /></a>
         <a href="/calculator/" class="nb-btn nb-btn--secondary nb-btn--lg">Try the SIP calculator</a>
       </div>
       <p class="hero__note">Going live soon. Waitlist members get access first.</p>
-      <p class="trust"><Icon name="shield-check" />AMFI-registered Mutual Fund Distributor · ARN {COMPANY.arn}</p>
     </div>
-    <div class="hero__art">
-      <div class="hero__disc" aria-hidden="true"></div>
-      <ParentHome />
+    <div class:list={['stage stage--brand hero-split__stage', heroHand && 'hero-split__stage--hand']} data-stage="hero" data-hand-fit={heroHand ? '0.4153' : undefined}>
+      <p class="trust-bar"><Icon name="shield-check" />AMFI-registered Mutual Fund Distributor · ARN {COMPANY.arn}</p>
+      <div class="stage__float">
+        {heroHand && <Picture class="hand__photo" src={heroHand} alt="" widths={[400, 640, 960]} sizes="(min-width: 900px) 480px, min(480px, 92vw)" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" />}
+        <div class="stage__screen"><ParentHome /></div>
+      </div>
     </div>
   </section>
 
-  <section class="band band--jamun reveal">
+  <section class="band band--jamun why">
     <div class="wrap">
-      <span class="eyebrow">Why their name matters</span>
-      <h2 class="h2">Give their future a place of its own.</h2>
-      <p class="lede">It's more than money set aside for their future. It's a financial start they can grow up with.</p>
-      <ol class="steps-3">
+      <div class="why__head">
+        <div>
+          <span class="eyebrow">Why their name matters</span>
+          <h2 class="h2 why__title">Give their future a place of its own.</h2>
+        </div>
+        <p class="lede">It's more than money set aside for their future. It's a financial start they can grow up with.</p>
+      </div>
+      <ol class="steps-3 why__steps" data-reveal>
         {why.map((w) => (
           <li><span class="steps-3__n">{w.n}</span><h3>{w.t}</h3><p>{w.d}</p></li>
         ))}
@@ -87,51 +99,55 @@ const different = [
     </div>
   </section>
 
-  <section class="band reveal" id="apps">
+  <section class="band" id="apps">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2 class="h2">Two apps that work together</h2>
         <p class="lede">You use one, your child uses the other.</p>
       </div>
 
-      <div class="app-row">
-        <div class="app-row__copy">
-          <span class="eyebrow eyebrow--icon"><Icon name="user-round" />Your app</span>
-          <h3 class="h3">Open the folio. Set the SIP. Stay in control.</h3>
-          <ul class="feat">
-            <li><Icon name="check" /><span><b>No PAN needed for your child.</b> Their birth certificate and your KYC is enough.</span></li>
-            <li><Icon name="target" /><span><b>Pick a goal and an amount.</b> From ₹500 a month.</span></li>
-            <li><Icon name="calendar-days" /><span><b>Pause, increase or stop any time.</b> Runs on your bank mandate.</span></li>
-            <li><Icon name="eye" /><span><b>You choose what your child sees.</b> The full amount, or only the progress.</span></li>
-          </ul>
+      <div class="duet">
+        <div class="duet__col" data-walkthrough>
+          <div class="duet__copy">
+            <span class="eyebrow eyebrow--icon"><Icon name="user-round" />Your app</span>
+            <h3 class="h3">Open the folio. Set the SIP. Stay in control.</h3>
+            <ul class="feat">
+              <li data-spot="goal"><Icon name="check" /><span><b>No PAN needed for your child.</b> Their birth certificate and your KYC is enough.</span></li>
+              <li data-spot="amount"><Icon name="target" /><span><b>Pick a goal and an amount.</b> From ₹500 a month.</span></li>
+              <li data-spot="slider"><Icon name="calendar-days" /><span><b>Pause, increase or stop any time.</b> Runs on your bank mandate.</span></li>
+              <li><Icon name="eye" /><span><b>You choose what your child sees.</b> The full amount, or only the progress.</span></li>
+            </ul>
+          </div>
+          <div class="stage stage--parent duet__stage" data-stage="settle"><div class="stage__float"><ParentGoal /></div></div>
         </div>
-        <div class="app-row__art"><ParentGoal /></div>
-      </div>
 
-      <div class="app-row app-row--flip">
-        <div class="app-row__copy">
-          <span class="eyebrow eyebrow--icon"><Icon name="coins" />Your child's app</span>
-          <h3 class="h3">They don't just see the money. They learn how it works.</h3>
-          <ul class="feat">
-            <li><Icon name="list-checks" /><span><b>Tasks you set.</b> Finishing them earns coins.</span></li>
-            <li><Icon name="book-open" /><span><b>Short lessons, not a course.</b> How investing works, why waiting helps, how to think about spending.</span></li>
-            <li><Icon name="coins" /><span><b>Coins add up.</b> Effort becomes something they can see.</span></li>
-            <li><Icon name="sprout" /><span><b>Their own view of the investment.</b> At the level of detail you've chosen.</span></li>
-          </ul>
+        <div class="duet__col" data-walkthrough>
+          <div class="duet__copy">
+            <span class="eyebrow eyebrow--icon"><Icon name="coins" />Your child's app</span>
+            <h3 class="h3">They don't just see the money. They learn how it works.</h3>
+            <ul class="feat">
+              <li data-spot="task"><Icon name="list-checks" /><span><b>Tasks you set.</b> Finishing them earns coins.</span></li>
+              <li data-spot="lesson"><Icon name="book-open" /><span><b>Short lessons, not a course.</b> How investing works, why waiting helps, how to think about spending.</span></li>
+              <li data-spot="coins"><Icon name="coins" /><span><b>Coins add up.</b> Effort becomes something they can see.</span></li>
+              <li data-spot="garden"><Icon name="sprout" /><span><b>Their own view of the investment.</b> At the level of detail you've chosen.</span></li>
+            </ul>
+          </div>
+          <div class="stage stage--child duet__stage" data-stage="settle"><div class="stage__float"><ChildToday /></div></div>
         </div>
-        <div class="app-row__art"><ChildToday /></div>
       </div>
     </div>
   </section>
 
-  <section class="band band--mist reveal">
-    <div class="wrap">
-      <span class="eyebrow">What makes Nuberry different</span>
-      <h2 class="h2">More than a folio in your child's name.</h2>
-      <p class="lede">Nuberry is built around your child: their investment, their goals, and how they learn about money.</p>
-      <ul class="tiles">
+  <section class="band band--mist">
+    <div class="wrap index-split">
+      <div class="index-split__head">
+        <span class="eyebrow">What makes Nuberry different</span>
+        <h2 class="h2">More than a folio in your child's name.</h2>
+        <p class="lede">Nuberry is built around your child: their investment, their goals, and how they learn about money.</p>
+      </div>
+      <ul class="index-list" data-reveal>
         {different.map((d) => (
-          <li class="tile">
+          <li class="index-list__item">
             <span class="tile__icon"><Icon name={d.icon} /></span>
             <h3>{d.t}</h3>
             <p>{d.d}</p>
@@ -141,23 +157,25 @@ const different = [
     </div>
   </section>
 
-  <section class="band reveal" id="clarity">
+  <section class="band" id="clarity">
     <div class="wrap clarity">
       <div class="clarity__intro">
         <h2 class="h2">Your child's money deserves clear answers</h2>
         <p class="lede">A few things worth knowing before you invest in a minor's name.</p>
-        <div class="fact">
-          <span class="tile__icon"><Icon name="lock" /></span>
-          <div>
-            <h3>Nuberry never holds your money</h3>
-            <p>Your SIP goes from your bank to the AMC. The folio sits with the AMC and its registrar, in your child's name. If Nuberry shut down tomorrow, the investments wouldn't be affected.</p>
+        <div class="facts" data-reveal>
+          <div class="fact">
+            <span class="tile__icon"><Icon name="lock" /></span>
+            <div>
+              <h3>Nuberry never holds your money</h3>
+              <p>Your SIP goes from your bank to the AMC. The folio sits with the AMC and its registrar, in your child's name. If Nuberry shut down tomorrow, the investments wouldn't be affected.</p>
+            </div>
           </div>
-        </div>
-        <div class="fact">
-          <span class="tile__icon"><Icon name="receipt-indian-rupee" /></span>
-          <div>
-            <h3>Free for parents</h3>
-            <p>No subscription and no account fee. We earn a trail commission from the fund house, paid out of the fund's expense ratio.</p>
+          <div class="fact">
+            <span class="tile__icon"><Icon name="receipt-indian-rupee" /></span>
+            <div>
+              <h3>Free for parents</h3>
+              <p>No subscription and no account fee. We earn a trail commission from the fund house, paid out of the fund's expense ratio.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -172,13 +190,13 @@ const different = [
     </div>
   </section>
 
-  <section class="band reveal" id="guides">
+  <section class="band" id="guides">
     <div class="wrap">
       <div class="section-head">
         <h2 class="h2">Guides for parents investing in a child's name</h2>
         <p class="lede">Documents, tax, and what changes at 18, checked against SEBI, AMFI and income tax rules.</p>
       </div>
-      <div class="posts">
+      <div class="posts" data-reveal>
         {guides.map((g) => (
           <a href={`/blog/${g.slug}/`} class="post-card">
             <span class="post-card__top">

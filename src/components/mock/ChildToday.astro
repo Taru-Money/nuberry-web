@@ -11,9 +11,9 @@ const plants = [
 <Phone kids label="Illustrative child app Today screen: Aarav's garden, his tasks and a note from Penny">
   <div class="mock-topbar">
     <span class="mock-topbar__title">Hi Aarav</span>
-    <span class="nb-coins"><Icon name="coins" />340</span>
+    <span class="nb-coins" data-spot-target="coins"><Icon name="coins" />340</span>
   </div>
-  <section class="nb-garden mock-garden">
+  <section class="nb-garden mock-garden" data-spot-target="garden">
     <div class="nb-garden__head">
       <div><span class="nb-garden__label">Your garden</span><span class="nb-garden__count">18 plants</span></div>
       <span class="nb-garden__chip">2 new this month</span>
@@ -32,12 +32,12 @@ const plants = [
       <span class="nb-garden__diff">₹14,400 more than went in</span>
     </div>
   </section>
-  <div class="nb-task">
+  <div class="nb-task" data-spot-target="task">
     <span class="nb-task__check" aria-checked="true"><Icon name="check" kids /></span>
     <div class="nb-task__body"><span class="nb-task__title">Make your bed</span><span class="nb-task__state">Every day</span></div>
     <span class="nb-coins"><Icon name="coins" />+10</span>
   </div>
-  <div class="nb-bubble">
+  <div class="nb-bubble" data-spot-target="lesson">
     <span class="nb-avatar nb-avatar--kids">P</span>
     <div class="nb-bubble__text"><b>Penny</b><br />Tick one off and I'll send it to your parent.</div>
   </div>

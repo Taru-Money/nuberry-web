@@ -93,6 +93,11 @@ const analyticsConfig = JSON.stringify(ANALYTICS)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Page-to-page view transitions (no SPA, no JS). The opt-in must be
+         inline: from the external stylesheet the incoming page could reveal
+         before it applied, and Chrome then skipped the transition at random.
+         The rest of the transition styling is in site.css. -->
+    <style is:inline>@view-transition{navigation:auto}</style>
     <script is:inline>
       // Set the theme before first paint. Default light; the toggle stores a choice.
       (function () {
@@ -100,6 +105,11 @@ const analyticsConfig = JSON.stringify(ANALYTICS)
           var t = localStorage.getItem('nb-theme')
           if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t
         } catch (e) {}
+        // Scripted page: lazy images may fade in. Loading screen only on the first
+        // page of a visit (view transitions cover the rest).
+        var r = document.documentElement
+        r.classList.add('js')
+        try { if (sessionStorage.getItem('nb-seen')) r.classList.add('nb-seen') } catch (e) { r.classList.add('nb-seen') }
       })()
     </script>
     <title>{title}</title>
@@ -111,6 +121,10 @@ const analyticsConfig = JSON.stringify(ANALYTICS)
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
     <link rel="preload" href={baloo800} as="font" type="font/woff2" crossorigin />
+    <!-- Prefetch (HTML only, never prerender, so no page's analytics runs
+         before it is opened) a same-site page when a link is hovered or
+         pressed, so moving between pages feels instant. Data files excluded. -->
+    <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/data/*' } }] }, eagerness: 'moderate' }] })} />
 
     <meta property="og:site_name" content={BRAND} />
     <meta property="og:title" content={ogTitle} />
@@ -195,6 +209,40 @@ const analyticsConfig = JSON.stringify(ANALYTICS)
     </script>
   </head>
   <body>
+    <div class="page-loader" aria-hidden="true">
+      <span class="page-loader__mark logo-swap">
+        <img class="logo-swap__light" src="/brand/nuberry-icon-light.svg" width="56" height="56" alt="" />
+        <img class="logo-swap__dark" src="/brand/nuberry-icon-dark.svg" width="56" height="56" alt="" />
+      </span>
+      <span class="page-loader__bar"><i></i></span>
+    </div>
+    <script is:inline>
+      // Leaves as soon as the first screen's images have decoded, or the page
+      // has loaded, and never later than 1.6s (CSS also hides it then, without JS).
+      (function () {
+        var r = document.documentElement
+        if (r.classList.contains('nb-seen')) return
+        var done = false
+        function finish() {
+          if (done) return
+          done = true
+          r.classList.add('nb-ready')
+          try { sessionStorage.setItem('nb-seen', '1') } catch (e) {}
+        }
+        setTimeout(finish, 1600)
+        document.addEventListener('DOMContentLoaded', function () {
+          var imgs = [].slice.call(document.querySelectorAll('img')).filter(function (i) {
+            return i.loading !== 'lazy' && i.getBoundingClientRect().top < innerHeight && i.closest('.page-loader') === null
+          })
+          var left = imgs.length
+          var bar = document.querySelector('.page-loader__bar i')
+          function step() { left--; if (bar) bar.style.transform = 'scaleX(' + (1 - left / Math.max(1, imgs.length)) + ')'; if (left <= 0) finish() }
+          if (!left) return finish()
+          imgs.forEach(function (i) { (i.complete ? Promise.resolve() : (i.decode ? i.decode() : Promise.resolve())).then(step, step) })
+        })
+        addEventListener('load', finish)
+      })()
+    </script>
     <a class="skip" href="#main">Skip to content</a>
     <Header active={active} />
     <main id="main">

@@ -1,0 +1,78 @@
+{
+  "source": "https://fintechx-wbs.framer.website/",
+  "captured": "2026-11-28, 1440x900, single page, home only",
+  "tokens": {
+    "spacing": {
+      "scale": [2, 4, 6, 10, 20, 30, 40, 50, 100, 200],
+      "base_unit": 10
+    },
+    "typography": {
+      "families": ["Bricolage Grotesque", "Inter Display"],
+      "scale": [
+        { "role": "hero", "size": "100px", "weight": "600", "family": "Bricolage Grotesque", "line_height": "100px", "letter_spacing": "-1.4px" },
+        { "role": "h2", "size": "48px", "weight": "600", "family": "Bricolage Grotesque", "line_height": "57.6px", "letter_spacing": "-1px" },
+        { "role": "h3", "size": "32px", "weight": "600", "family": "Bricolage Grotesque", "line_height": "38.4px" },
+        { "role": "h4", "size": "28px", "weight": "600", "family": "Bricolage Grotesque", "line_height": "33.6px" },
+        { "role": "lede", "size": "20px", "weight": "500", "family": "Inter Display", "line_height": "26px" },
+        { "role": "body", "size": "16px", "weight": "500", "family": "Inter Display" },
+        { "role": "caption", "size": "14px", "weight": "500", "family": "Inter Display" }
+      ]
+    },
+    "colors": [
+      { "role": "background", "value": "#FFFFFF" },
+      { "role": "surface-pill", "value": "#EDF1F4" },
+      { "role": "text-primary", "value": "#1D1D1D" },
+      { "role": "text-body", "value": "#4D585F" },
+      { "role": "text-faint", "value": "#BABABA" },
+      { "role": "accent-cta", "value": "#3A77E5" }
+    ],
+    "radius": ["10px", "20px", "30px", "100px", "50%"],
+    "shadows": [
+      "inset 4px 4px 8px rgba(255,255,255,0.3), inset -4px -4px 8px rgba(255,255,255,0.3), 0 8px 16px rgba(58,119,229,0.5)",
+      "inset 4px 4px 8px rgba(255,255,255,0.3), inset -4px -4px 8px rgba(255,255,255,0.3), 0 8px 16px rgba(29,29,29,0.5)",
+      "0 0 0 4px rgba(221,229,237,0.7)"
+    ],
+    "image_ratios": [
+      { "usage": "hero product screenshot", "ratio": "1.73:1" },
+      { "usage": "full-bleed photo backdrop", "ratio": "1.2:1" },
+      { "usage": "landscape strip", "ratio": "2.56:1" },
+      { "usage": "portrait in carousel card", "ratio": "0.8:1" }
+    ],
+    "grid": { "max_width": "~1060px content, 1200px footer panel", "columns": 2, "gutter": "30px" }
+  },
+  "taste": [
+    {
+      "name": "Weather, not circuitry, behind the money",
+      "trigger": "When the hero had to sit a finance dashboard in front of cautious buyers",
+      "decision": "Chose daylight sky, grass and meadow photographs as full-bleed backdrops over the dark gradient or abstract-mesh backdrops most finance and AI templates use",
+      "reason": "Because a person about to trust a product with savings reads a calm outdoor scene as low threat, and the product then appears inside something familiar rather than inside a machine",
+      "evidence": ["hero backdrop is a 1440x1200 sky photo (1.2:1)", "dashboard rises out of a grass hill at the fold", "footer panel floats over a 1.2:1 meadow photo", "white covers 87% of measured background area elsewhere"]
+    },
+    {
+      "name": "The product is the hero image",
+      "trigger": "When choosing what fills the first screen under the headline",
+      "decision": "Chose a 1060px wide screenshot of the actual dashboard, with readable figures, over an illustration, a 3D object or a stock photo of people",
+      "reason": "Because a buyer judging a money tool wants to see the screens they will use; a believable interface answers 'what do I get' before any copy does",
+      "evidence": ["hero image 1060x614 (1.73:1), role hero", "visible values such as $58,420.00 and +$1,240.50 in the capture", "three more product crops at 1.67:1 to 2.17:1 further down"]
+    },
+    {
+      "name": "One blue, everything else ink and cool grey",
+      "trigger": "When deciding how much colour the interface chrome should carry",
+      "decision": "Chose near-black #1D1D1D headings, cool grey #4D585F body and #EDF1F4 pills, and spent blue only on the primary call to action, over colour-coded sections or multi-hue gradients",
+      "reason": "Because when the photographs already carry colour, restraint in the chrome keeps the one action unmistakable",
+      "evidence": ["backgrounds: #FFFFFF 87% and #EDF1F4 7.8% of area", "text: #4D585F x83, #1D1D1D x80", "blue appears as the Get started fill and as its rgba(58,119,229,0.5) shadow tint only"]
+    },
+    {
+      "name": "Buttons you can feel, pills everywhere",
+      "trigger": "When styling the few controls on a mostly photographic page",
+      "decision": "Chose 100px pills with three-layer shadows (two white inner highlights plus a drop tinted to the button colour) over flat filled buttons",
+      "reason": "Because against busy photographs a flat button disappears; inner light and a tinted drop make it read as a physical object to press",
+      "evidence": ["radius 100px x60 (buttons, nav, tags)", "shadow inset 4px 4px 8px rgba(255,255,255,0.3) + inset -4px -4px 8px + 0 8px 16px tinted", "nav pill wrapped in a 0 0 0 4px rgba(221,229,237,0.7) ring"]
+    }
+  ],
+  "caveats": [
+    "Template site: the stats strip (10,000+ users, 4.9 rating) is placeholder social proof, not evidence",
+    "No :focus-visible rules and no prefers-reduced-motion rules were found in its stylesheets",
+    "Transitions include 'all' and a linear backdrop-filter transition"
+  ]
+}

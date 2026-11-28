@@ -12,11 +12,13 @@ const {
   text = "Join the waitlist and we'll tell you the day it opens.",
 } = Astro.props
 ---
-<section class="band band--brand reveal" id="waitlist">
-  <div class="wrap cta-band">
-    <span class="eyebrow">{TAGLINE}</span>
-    <h2 class="h2">{title}</h2>
-    <p class="lede">{text}</p>
+<section class="band band--brand" id="waitlist">
+  <div class="wrap cta-band cta-band--split">
+    <div class="cta-band__copy">
+      <span class="eyebrow">{TAGLINE}</span>
+      <h2 class="h2">{title}</h2>
+      <p class="lede">{text}</p>
+    </div>
     <WaitlistForm source={source} onBrand />
   </div>
 </section>

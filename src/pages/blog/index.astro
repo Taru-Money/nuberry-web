@@ -20,7 +20,7 @@ const jsonLd = [{
     <h1 class="display">Guides on investing in your child's name</h1>
     <p class="lede">Minor mutual fund folios, tax and clubbing, and what changes at 18. No jargon, real numbers.</p>
   </section>
-  <section class="wrap posts">
+  <section class="wrap posts posts--index" data-reveal>
     {blogs.map((b) => (
       <a href={`/blog/${b.slug}/`} class="post-card">
         <span class="post-card__top">

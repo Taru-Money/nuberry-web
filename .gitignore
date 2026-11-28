@@ -7,3 +7,9 @@ dist/
 !.env.example
 .DS_Store
 src/styles/tokens.css
+
+# Redesign screenshots (local only, never committed)
+docs/redesign/before/
+docs/redesign/after/
+.playwright-mcp/
+

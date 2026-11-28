@@ -9,6 +9,22 @@ for (const btn of document.querySelectorAll('[data-theme-toggle]')) {
   })
 }
 
+// Home hero with the hand photograph: the live app screen (284px wide at its
+// natural size) is scaled to the phone screen in the photo, whose width is
+// data-hand-fit of the photo's width (measured from the image: 466 of 1122px).
+for (const stage of document.querySelectorAll('[data-hand-fit]')) {
+  const fit = () => stage.style.setProperty('--hand-k', String((stage.clientWidth * Number(stage.dataset.handFit)) / 284))
+  fit()
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage)
+}
+
+// Lazy images fade in once decoded (site.css, "Images that load later").
+for (const img of document.querySelectorAll('img.img-fade')) {
+  const show = () => img.classList.add('is-loaded')
+  if (img.complete) show()
+  else { img.addEventListener('load', show, { once: true }); img.addEventListener('error', show, { once: true }) }
+}
+
 // Header gets a hairline once the page scrolls.
 const header = document.querySelector('.site-header')
 if (header) {
@@ -115,6 +131,22 @@ for (const btn of document.querySelectorAll('[data-share]')) {
       }
     }
   })
+}
+
+// Scroll and pointer motion (src/lib/motion.js, GSAP + ScrollTrigger). Pages
+// that use it mark elements with data-reveal, data-stage or data-walkthrough.
+// It is fetched as its own chunk on the reader's first scroll, touch, key or
+// pointer move, never on first paint and never for reduced motion.
+if (document.querySelector('[data-reveal], [data-reveal-self], [data-stage], [data-walkthrough], [data-journey], [data-draw]') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const events = ['scroll', 'wheel', 'touchstart', 'pointermove', 'keydown']
+  let started = false
+  const start = () => {
+    if (started) return
+    started = true
+    events.forEach((e) => removeEventListener(e, start))
+    import('./motion.js').then((m) => m.init()).catch(() => {})
+  }
+  events.forEach((e) => addEventListener(e, start, { once: true, passive: true }))
 }
 
 // Gentle reveal on scroll, skipped for people who prefer reduced motion.
