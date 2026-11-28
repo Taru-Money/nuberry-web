@@ -8,7 +8,6 @@ import ParentGoal from '../components/mock/ParentGoal.astro'
 import ChildToday from '../components/mock/ChildToday.astro'
 import { homeFaqs } from '../data/faqs.js'
 import { getBlogBySlug } from '../data/blogs.js'
-import { coverFor } from '../lib/covers'
 import { SITE_URL, COMPANY, TAGLINE, ORG_ID } from '../lib/site.js'
 
 const description =
@@ -39,12 +38,10 @@ const guides = [
   'mutual-funds-for-your-child',
   'sukanya-samriddhi-vs-mutual-funds',
 ].map(getBlogBySlug)
-// Optional photography (docs/redesign/assets/prompts/). A file dropped into
-// src/assets/redesign/ is picked up on the next build; without it the section
-// is complete as it is. Decorative, so alt="" and no new words on the page.
+// The hero photograph (docs/redesign/assets/prompts/01). Without the file the
+// stage shows the phone on raspberry. Decorative, so alt="" and no new words.
 const redesignImages = import.meta.glob<{ default: ImageMetadata }>('../assets/redesign/*.{jpg,jpeg,png,webp}', { eager: true })
 const findImage = (name: string) => Object.entries(redesignImages).find(([path]) => path.includes(name))?.[1].default
-const familyMoment = findImage('family-moment')
 const heroHand = findImage('hero-parent-hand')
 const why = [
   { n: '01', t: 'Their name', d: "The investment is made in your child's name." },
@@ -94,9 +91,6 @@ const different = [
         </div>
         <p class="lede">It's more than money set aside for their future. It's a financial start they can grow up with.</p>
       </div>
-      {familyMoment && (
-        <Picture class="why__photo img-fade" src={familyMoment} alt="" widths={[640, 1024, 1600, 2200]} sizes="(min-width: 1160px) 1096px, calc(100vw - 40px)" formats={['avif', 'webp']} fallbackFormat="webp" loading="lazy" decoding="async" />
-      )}
       <ol class="steps-3 why__steps" data-reveal>
         {why.map((w) => (
           <li><span class="steps-3__n">{w.n}</span><h3>{w.t}</h3><p>{w.d}</p></li>
@@ -205,7 +199,6 @@ const different = [
       <div class="posts" data-reveal>
         {guides.map((g) => (
           <a href={`/blog/${g.slug}/`} class="post-card">
-            {coverFor(g.topic) && <Picture class="post-card__cover img-fade" src={coverFor(g.topic)!} alt="" widths={[480, 800, 1200]} sizes="(min-width: 720px) 50vw, 100vw" formats={['avif', 'webp']} fallbackFormat="webp" loading="lazy" decoding="async" />}
             <span class="post-card__top">
               {g.topic && <span class="tag">{g.topic}</span>}
               <span class="post-card__read">{g.readingTime} read</span>

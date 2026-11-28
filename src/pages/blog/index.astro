@@ -1,8 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { Picture } from 'astro:assets'
 import Icon from '../../components/Icon.astro'
-import { coverFor } from '../../lib/covers'
 import { blogs } from '../../data/blogs.js'
 import { SITE_URL } from '../../lib/site.js'
 
@@ -23,9 +21,8 @@ const jsonLd = [{
     <p class="lede">Minor mutual fund folios, tax and clubbing, and what changes at 18. No jargon, real numbers.</p>
   </section>
   <section class="wrap posts posts--index" data-reveal>
-    {blogs.map((b, i) => (
+    {blogs.map((b) => (
       <a href={`/blog/${b.slug}/`} class="post-card">
-        {coverFor(b.topic) && <Picture class:list={['post-card__cover', i > 0 && 'img-fade']} src={coverFor(b.topic)!} alt="" widths={[480, 800, 1200]} sizes={i === 0 ? '(min-width: 1040px) 500px, 100vw' : '(min-width: 1040px) 360px, (min-width: 720px) 50vw, 100vw'} formats={['avif', 'webp']} fallbackFormat="webp" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />}
         <span class="post-card__top">
           {b.topic && <span class="tag">{b.topic}</span>}
           <span class="post-card__read">{b.readingTime} read</span>

@@ -53,9 +53,6 @@ const journey = [
   { label: 'Over time', title: 'A financial foundation that moves with them.', body: 'Nuberry will expand beyond a single investment toward the broader financial foundation a child needs as they grow.' },
 ]
 const pad = (i: number) => String(i + 1).padStart(2, '0')
-// Optional photograph (docs/redesign/assets/prompts/03-about-hero-gullak.md).
-const aboutImages = import.meta.glob<{ default: ImageMetadata }>('../assets/redesign/about-hero-gullak.{png,jpg,jpeg,webp}', { eager: true })
-const aboutHero = Object.values(aboutImages)[0]?.default
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
@@ -73,7 +70,6 @@ const jsonLd = [{
       <p class="lede hero-split__lede">{description}</p>
     </div>
     <div class="stage stage--brand hero-split__stage about-hero__stage" data-stage="hero">
-      {aboutHero && <Picture class="stage__photo" src={aboutHero} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 480px, 92vw" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" />}
       <div class="stage__float"><Phone class="phone--short" label="Illustrative parent app card: an investment held in the child's name, managed by the parent as guardian">
         <div class="mock-topbar"><span class="mock-topbar__title">Aarav's investment</span></div>
         <div class="nb-card">
