@@ -308,14 +308,29 @@ a.nb-btn { text-decoration: none; }
   .duet__col { grid-row: span 2; grid-template-rows: subgrid; gap: var(--space-8); }
   .duet__stage { height: 540px; padding-top: var(--space-10); }
 }
-/* As each stage scrolls into view its phone settles 32px, tied to scroll,
-   never hidden: where scroll timelines are unsupported the phone is simply there. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .duet__stage .phone { animation: site-settle-up linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-  }
+/* Stage contents sit in .stage__float, which src/lib/motion.js moves on
+   scroll (GSAP); the phone inside keeps its own CSS entrance. */
+.stage__float { display: flex; justify-content: center; will-change: transform; }
+
+/* Walkthrough: a feature lights up the part of the app it describes. On
+   hover this is pure CSS; motion.js also steps through the features as they
+   cross the middle of the screen and slides the phone to show hidden parts. */
+.feat li { transition: color var(--site-dur-ui) ease; }
+.feat .nb-icon { transition: background-color var(--site-dur-ui) ease, color var(--site-dur-ui) ease; }
+.feat li.is-active .nb-icon { background: var(--secondary); color: var(--on-secondary-accent); }
+.feat li.is-active, .feat li.is-active b { color: var(--heading); }
+[data-spot-target] { transition: outline-color var(--site-dur-ui) ease, outline-offset var(--site-dur-ui) var(--site-ease-out); outline: 3px solid transparent; outline-offset: 8px; }
+[data-spot-target].is-spot { outline-color: var(--focus); outline-offset: 3px; }
+@media (hover: hover) {
+  .duet__col:has([data-spot="goal"]:hover) [data-spot-target="goal"],
+  .duet__col:has([data-spot="amount"]:hover) [data-spot-target="amount"],
+  .duet__col:has([data-spot="slider"]:hover) [data-spot-target="slider"],
+  .duet__col:has([data-spot="task"]:hover) [data-spot-target="task"],
+  .duet__col:has([data-spot="lesson"]:hover) [data-spot-target="lesson"],
+  .duet__col:has([data-spot="coins"]:hover) [data-spot-target="coins"],
+  .duet__col:has([data-spot="garden"]:hover) [data-spot-target="garden"] { outline-color: var(--focus); outline-offset: 3px; }
+  [data-spot]:hover .nb-icon { background: var(--secondary); color: var(--on-secondary-accent); }
 }
-@keyframes site-settle-up { from { transform: translateY(32px); } to { transform: none; } }
 
 /* ── Home: what makes Nuberry different, a ruled index ─ */
 .index-split { display: grid; gap: var(--space-10); }

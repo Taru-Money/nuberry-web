@@ -117,6 +117,22 @@ for (const btn of document.querySelectorAll('[data-share]')) {
   })
 }
 
+// Scroll and pointer motion (src/lib/motion.js, GSAP + ScrollTrigger). Pages
+// that use it mark elements with data-reveal, data-stage or data-walkthrough.
+// It is fetched as its own chunk on the reader's first scroll, touch, key or
+// pointer move, never on first paint and never for reduced motion.
+if (document.querySelector('[data-reveal], [data-reveal-self], [data-stage], [data-walkthrough]') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const events = ['scroll', 'wheel', 'touchstart', 'pointermove', 'keydown']
+  let started = false
+  const start = () => {
+    if (started) return
+    started = true
+    events.forEach((e) => removeEventListener(e, start))
+    import('./motion.js').then((m) => m.init()).catch(() => {})
+  }
+  events.forEach((e) => addEventListener(e, start, { once: true, passive: true }))
+}
+
 // Gentle reveal on scroll, skipped for people who prefer reduced motion.
 const reveal = document.querySelectorAll('.reveal')
 if (reveal.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
