@@ -44,6 +44,7 @@ const guides = [
 const redesignImages = import.meta.glob<{ default: ImageMetadata }>('../assets/redesign/*.{jpg,jpeg,png,webp}', { eager: true })
 const findImage = (name: string) => Object.entries(redesignImages).find(([path]) => path.includes(name))?.[1].default
 const familyMoment = findImage('family-moment')
+const heroHand = findImage('hero-parent-hand')
 const why = [
   { n: '01', t: 'Their name', d: "The investment is made in your child's name." },
   { n: '02', t: 'Their future', d: "A dedicated investment for the future you're helping them build." },
@@ -63,20 +64,23 @@ const different = [
   jsonLd={jsonLd}
   ownWaitlist
 >
-  <section class="home-hero wrap">
-    <div class="home-hero__copy">
+  <section class="hero-split wrap">
+    <div class="hero-split__copy">
       <span class="tag"><Icon name="sprout" />Mutual funds in your child's name</span>
-      <h1 class="home-hero__title">Invest in mutual funds for your child's future. <span class="home-hero__payoff">In their name.</span></h1>
-      <p class="lede home-hero__lede">Open a mutual fund folio in your child's name. You manage it until they turn 18.</p>
+      <h1 class="hero-split__title">Invest in mutual funds for your child's future. <span class="hero-split__payoff">In their name.</span></h1>
+      <p class="lede hero-split__lede">Open a mutual fund folio in your child's name. You manage it until they turn 18.</p>
       <div class="hero__cta">
         <a href="#waitlist" class="nb-btn nb-btn--primary nb-btn--lg">Join the waitlist<Icon name="arrow-right" class="btn-arrow" /></a>
         <a href="/calculator/" class="nb-btn nb-btn--secondary nb-btn--lg">Try the SIP calculator</a>
       </div>
       <p class="hero__note">Going live soon. Waitlist members get access first.</p>
     </div>
-    <div class="stage stage--brand home-hero__stage" data-stage="hero">
+    <div class:list={['stage stage--brand hero-split__stage', heroHand && 'hero-split__stage--hand']} data-stage="hero" data-hand-fit={heroHand ? '0.4153' : undefined}>
       <p class="trust-bar"><Icon name="shield-check" />AMFI-registered Mutual Fund Distributor · ARN {COMPANY.arn}</p>
-      <div class="stage__float"><ParentHome /></div>
+      <div class="stage__float">
+        {heroHand && <Picture class="hand__photo" src={heroHand} alt="" widths={[400, 640, 960]} sizes="(min-width: 900px) 480px, min(480px, 92vw)" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />}
+        <div class="stage__screen"><ParentHome /></div>
+      </div>
     </div>
   </section>
 

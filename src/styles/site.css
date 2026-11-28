@@ -1,7 +1,9 @@
-/* Hallmark · redesign: full (home first) · theme: brand (locked Nuberry design system) · genre: editorial · signature: the parent app rising out of the raspberry stage · copy: verbatim · docs/redesign/BRIEF.md */
+/* Hallmark · redesign: full · theme: brand (locked Nuberry design system) · genre: editorial · job: join the waitlist (pre-launch) · signature: the parent app rising out of the raspberry stage · copy: verbatim · docs/redesign/BRIEF.md */
 /* Critique: words, figures and wiring are locked; layout, hierarchy, states and motion are the redesign's. */
 /* waive 9: eyebrow text is locked copy, so labels stay but are set in sentence case, untracked (proposal 9.2 in the brief) */
 /* waive 10: "Distributor · ARN" is locked compliance copy (proposal 9.4) */
+/* waive 54: eyebrow labels are locked copy; restyled, proposed to Akshay (brief 9.2) */
+/* waive 34: .site-menu__panel uses 100vw only below 960px, where phones have no classic scrollbar */
 
 /* Nuberry website layer. Every colour, radius and space comes from tokens.css
    (generated from the design system). The only values defined here are
@@ -31,7 +33,7 @@
   /* Redesign: glass, always derived from tokens */
   --site-glass-blur: 16px;
   --site-glass-saturate: 1.4;
-  --site-glass-paper: color-mix(in oklch, var(--bg) 80%, transparent);
+  --site-glass-paper: color-mix(in oklch, var(--bg) 88%, transparent);
   --site-glass-sheet: color-mix(in oklch, var(--surface) 90%, transparent);
   --site-glass-jamun: color-mix(in oklch, var(--secondary) 82%, transparent);
   --site-glass-edge: color-mix(in oklch, var(--on-secondary) 20%, transparent);
@@ -214,7 +216,7 @@ a.nb-btn { text-decoration: none; }
 .band--brand { background: var(--brand); color: var(--on-brand); }
 .band--brand h2 { color: var(--on-brand); }
 .band--brand .lede { color: var(--on-brand-muted); }
-.band--brand .eyebrow { color: var(--on-brand); letter-spacing: 0.04em; text-transform: none; font-family: var(--font-display); font-size: 18px; }
+.band--brand .eyebrow { color: var(--on-brand); letter-spacing: 0; text-transform: none; font-family: var(--font-display); font-size: 18px; }
 .section-head { margin-bottom: var(--space-8); }
 .section-head .lede, .band .h2 + .lede { margin-top: var(--space-3); }
 
@@ -252,6 +254,21 @@ a.nb-btn { text-decoration: none; }
 
 .hero-split__stage { display: flex; justify-content: center; align-items: flex-start; height: var(--site-stage-h); padding-top: var(--space-10); }
 .hero-split__stage .phone { flex-shrink: 0; }
+
+/* With the hand photograph (src/assets/redesign/hero-parent-hand.png): the
+   photo sets the stage's size, and the live app screen sits on the phone in
+   it, scaled by --hand-k (client.js; 0.62 until it runs). The photo's
+   background was corrected to exactly --brand by prepare-assets.mjs. */
+.hero-split__stage--hand { display: block; height: auto; padding: 0; }
+.hero-split__stage--hand .stage__float { position: relative; display: block; }
+.hand__photo { display: block; width: 100%; height: auto; }
+.hero-split__stage--hand .stage__screen { position: absolute; left: 29.14%; top: 11.06%; width: 284px; height: 620px; transform-origin: 0 0; transform: scale(var(--hand-k, 0.62)); }
+.hero-split__stage--hand .phone { width: 284px; padding: 0; background: transparent; border-radius: 0; box-shadow: none; animation: none; }
+.hero-split__stage--hand .phone__screen { border-radius: 36px; }
+@media (max-width: 899px) { .hero-split__stage--hand { width: 100%; max-width: 480px; margin-inline: auto; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-split__stage--hand .stage__float { animation: site-rise var(--site-dur-hero) var(--site-ease-out) 120ms backwards; }
+}
 
 /* The ARN line, designed into the first screen: jamun glass over the phone
    and the raspberry, white text (AA on the lightest and darkest mix). */
@@ -511,7 +528,7 @@ a.nb-btn { text-decoration: none; }
 .site-footer__legal { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-6); font-size: var(--type-caption-size); line-height: 1.55; color: var(--on-secondary-muted); }
 .site-footer__legal p { max-width: 52rem; }
 @media (min-width: 760px) {
-  .site-footer__grid { grid-template-columns: 1fr 1.4fr auto; align-items: start; }
+  .site-footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: start; }
   .site-footer__links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .mock-garden .nb-garden__head { align-items: flex-start; }
@@ -603,7 +620,12 @@ a.nb-btn { text-decoration: none; }
    longer, so it sets a step smaller. The stage holds the guardian card. */
 .hero-split__title--long { font-size: clamp(34px, 4.2vw, 56px); line-height: 1.05; max-width: 15em; }
 .about-hero__stage { height: clamp(400px, 40vw, 520px); }
-.stage__photo { position: absolute; inset: auto 0 0 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%); mask-image: linear-gradient(to bottom, transparent, #000 18%); }
+/* About with the gullak photograph: the photo across the top of the stage
+   (its background corrected to --brand), the guardian card rising beneath
+   and overlapping the sleeves, cropped by the stage's lower edge. */
+.about-hero__stage:has(.stage__photo) { display: block; height: auto; padding: 0; }
+.stage__photo { display: block; position: relative; z-index: -1; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom, var(--bg) 72%, transparent); mask-image: linear-gradient(to bottom, var(--bg) 72%, transparent); }
+.about-hero__stage:has(.stage__photo) .stage__float { height: 360px; margin-top: calc(-1 * var(--space-14)); }
 /* Statements and trust facts as ruled columns, not boxes. */
 .pair--ruled .tile, .tiles--ruled .tile { padding: var(--space-5) 0 0; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; background: transparent; }
 .pair--ruled .tile h3 { font-size: clamp(22px, 2.2vw, 26px); }
@@ -909,7 +931,7 @@ button.tc-row-toggle:focus-visible { outline: 2px solid var(--focus); outline-of
 .sipx__bar-top small, .sipx__real { color: var(--text-muted); font-size: var(--type-caption-size); }
 .sipx__val { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--heading); font-variant-numeric: tabular-nums; }
 .sipx__track { display: block; height: 10px; margin: var(--space-1) 0; border-radius: var(--radius-pill); background: var(--surface-subtle); overflow: hidden; }
-.sipx__track i { display: block; height: 100%; border-radius: var(--radius-pill); transition: width 0.25s ease; }
+.sipx__track i { display: block; width: 100%; height: 100%; border-radius: var(--radius-pill); transition: clip-path var(--site-dur-ui) var(--site-ease-out); }
 .sipx__bar--eq .sipx__track i { background: var(--data-1); }
 .sipx__bar--ppf .sipx__track i { background: var(--data-2); }
 .sipx__bar--fd .sipx__track i { background: repeating-linear-gradient(135deg, var(--data-3) 0 6px, transparent 6px 9px); }

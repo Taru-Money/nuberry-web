@@ -136,7 +136,7 @@ export default function SipExplorer() {
                 <span><b>{o.name}</b> <small>{o.note}</small></span>
                 <b className="sipx__val">{inr(o.value)}</b>
               </div>
-              <span className="sipx__track"><i style={{ width: `${(o.value / r.max) * 100}%` }} /></span>
+              <span className="sipx__track"><i style={{ clipPath: `inset(0 ${100 - (o.value / r.max) * 100}% 0 0 round 999px)` }} /></span>
               <small className="sipx__real">
                 {o.value >= r.real
                   ? `After inflation: ${(o.value / r.real).toFixed(2)} times what was put in`

@@ -9,6 +9,15 @@ for (const btn of document.querySelectorAll('[data-theme-toggle]')) {
   })
 }
 
+// Home hero with the hand photograph: the live app screen (284px wide at its
+// natural size) is scaled to the phone screen in the photo, whose width is
+// data-hand-fit of the photo's width (measured by prepare-assets.mjs).
+for (const stage of document.querySelectorAll('[data-hand-fit]')) {
+  const fit = () => stage.style.setProperty('--hand-k', String((stage.clientWidth * Number(stage.dataset.handFit)) / 284))
+  fit()
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage)
+}
+
 // Header gets a hairline once the page scrolls.
 const header = document.querySelector('.site-header')
 if (header) {
