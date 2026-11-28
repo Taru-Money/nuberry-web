@@ -925,3 +925,45 @@ button.tc-row-toggle:focus-visible { outline: 2px solid var(--focus); outline-of
 .prose .data-dl__files li + li { margin-top: 0; }
 .data-dl__files a { font-weight: 700; }
 .data-dl__files small { display: block; color: var(--text-muted); font-size: var(--type-caption-size); }
+
+/* ── Calculators (redesign) ─────────────────────────────
+   The maths and every label stay; the controls answer the hand. A step
+   lights its border while one of its fields has focus; slider thumbs grow
+   slightly under the finger; choices change colour on the site's timing. */
+.ask { transition: border-color var(--site-dur-ui) ease; }
+.ask:focus-within { border-color: var(--border-strong); }
+.seg button, .tc-pill { transition: background-color var(--site-dur-ui) ease, border-color var(--site-dur-ui) ease, color var(--site-dur-ui) ease, transform var(--site-dur-press) var(--site-ease-out); }
+.seg button:active, .tc-pill:active { transform: scale(0.97); }
+@media (hover: hover) {
+  .seg button:not([aria-pressed="true"]):hover, .tc-pill:not(.tc-pill--active):hover { border-color: var(--text); }
+  .value-box:hover, .tc-value-box:hover { border-color: var(--text); }
+}
+.value-box, .tc-value-box { transition: border-color var(--site-dur-ui) ease; }
+.calc-range::-webkit-slider-thumb, .tc-slider::-webkit-slider-thumb { transition: transform var(--site-dur-press) var(--site-ease-out); }
+.calc-range:active::-webkit-slider-thumb, .tc-slider:active::-webkit-slider-thumb { transform: scale(1.15); }
+.calc-range::-moz-range-thumb, .tc-slider::-moz-range-thumb { transition: transform var(--site-dur-press) var(--site-ease-out); }
+.calc-range:active::-moz-range-thumb, .tc-slider:active::-moz-range-thumb { transform: scale(1.15); }
+.calc__result, .tc-corpus-card { border: 1px solid var(--brand-divider); }
+.calc__big, .tc-corpus__big { letter-spacing: -0.01em; }
+.tc-row-toggle, .tc-expl__toggle { transition: color var(--site-dur-ui) ease; }
+.tool-tabs a { transition: background-color var(--site-dur-ui) ease, color var(--site-dur-ui) ease; }
+@media (hover: hover) { .tool-tabs a:not([aria-current="page"]):hover { background: var(--surface); } }
+
+/* ── Reading pages: legal, editorial policy, grievances ──
+   A 68ch measure, each section opened by a hairline, the date set as meta. */
+.legal .prose { max-width: 68ch; }
+.legal .prose h2 { padding-top: var(--space-8); margin-top: var(--space-10); border-top: 1px solid var(--border); font-size: clamp(22px, 2.2vw, 28px); }
+.legal .prose h2:first-of-type { margin-top: var(--space-8); }
+.legal .prose > p:first-child:has(time), .legal .prose > p:first-child em:only-child { font-size: var(--type-caption-size); color: var(--text-muted); }
+.prose a { text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color var(--site-dur-ui) ease; }
+@media (hover: hover) { .prose a:hover { text-decoration-thickness: 2px; } }
+.page-head .display { letter-spacing: -0.015em; }
+
+/* ── 404 ─────────────────────────────────────────────── */
+.notfound { display: grid; gap: var(--space-8); align-items: center; padding-bottom: var(--band-pad); }
+.notfound__copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.notfound__photo { display: none; }
+@media (min-width: 900px) {
+  .notfound:has(.notfound__photo) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--space-14); }
+  .notfound__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-xl); }
+}

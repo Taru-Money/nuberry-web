@@ -1,16 +1,23 @@
 ---
 import Base from '../layouts/Base.astro'
+import { Picture } from 'astro:assets'
 import Icon from '../components/Icon.astro'
+// Optional photograph (docs/redesign/assets/prompts/11-not-found-paper-boat.md).
+const boatFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/redesign/not-found-paper-boat.{jpg,jpeg,png,webp}', { eager: true })
+const boat = Object.values(boatFiles)[0]?.default
 ---
 <Base title="Page not found | Nuberry" description="This page does not exist. Find the Nuberry homepage, the child SIP calculator and our guides for parents here." noindex>
   <section class="wrap page-head notfound">
+    <div class="notfound__copy">
     <span class="eyebrow">404</span>
     <h1 class="display">This page doesn't exist.</h1>
     <p class="lede">The link may be old, or the page may have moved. These are the places most people are looking for.</p>
     <div class="hero__cta">
-      <a href="/" class="nb-btn nb-btn--primary nb-btn--lg">Go to the homepage<Icon name="arrow-right" /></a>
+      <a href="/" class="nb-btn nb-btn--primary nb-btn--lg">Go to the homepage<Icon name="arrow-right" class="btn-arrow" /></a>
       <a href="/calculator/" class="nb-btn nb-btn--secondary nb-btn--lg">SIP calculator</a>
       <a href="/blog/" class="nb-btn nb-btn--secondary nb-btn--lg">Read the guides</a>
     </div>
+    </div>
+    {boat && <Picture class="notfound__photo" src={boat} alt="" widths={[480, 800]} sizes="40vw" formats={['avif', 'webp']} />}
   </section>
 </Base>
