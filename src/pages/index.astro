@@ -8,6 +8,7 @@ import ParentGoal from '../components/mock/ParentGoal.astro'
 import ChildToday from '../components/mock/ChildToday.astro'
 import { homeFaqs } from '../data/faqs.js'
 import { getBlogBySlug } from '../data/blogs.js'
+import { coverFor } from '../lib/covers'
 import { SITE_URL, COMPANY, TAGLINE, ORG_ID } from '../lib/site.js'
 
 const description =
@@ -78,7 +79,7 @@ const different = [
     <div class:list={['stage stage--brand hero-split__stage', heroHand && 'hero-split__stage--hand']} data-stage="hero" data-hand-fit={heroHand ? '0.4153' : undefined}>
       <p class="trust-bar"><Icon name="shield-check" />AMFI-registered Mutual Fund Distributor · ARN {COMPANY.arn}</p>
       <div class="stage__float">
-        {heroHand && <Picture class="hand__photo" src={heroHand} alt="" widths={[400, 640, 960]} sizes="(min-width: 900px) 480px, min(480px, 92vw)" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />}
+        {heroHand && <Picture class="hand__photo" src={heroHand} alt="" widths={[400, 640, 960]} sizes="(min-width: 900px) 480px, min(480px, 92vw)" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" />}
         <div class="stage__screen"><ParentHome /></div>
       </div>
     </div>
@@ -94,7 +95,7 @@ const different = [
         <p class="lede">It's more than money set aside for their future. It's a financial start they can grow up with.</p>
       </div>
       {familyMoment && (
-        <Picture class="why__photo" src={familyMoment} alt="" widths={[640, 1024, 1600, 2200]} sizes="(min-width: 1160px) 1096px, calc(100vw - 40px)" formats={['avif', 'webp']} loading="lazy" decoding="async" />
+        <Picture class="why__photo img-fade" src={familyMoment} alt="" widths={[640, 1024, 1600, 2200]} sizes="(min-width: 1160px) 1096px, calc(100vw - 40px)" formats={['avif', 'webp']} fallbackFormat="webp" loading="lazy" decoding="async" />
       )}
       <ol class="steps-3 why__steps" data-reveal>
         {why.map((w) => (
@@ -204,6 +205,7 @@ const different = [
       <div class="posts" data-reveal>
         {guides.map((g) => (
           <a href={`/blog/${g.slug}/`} class="post-card">
+            {coverFor(g.topic) && <Picture class="post-card__cover img-fade" src={coverFor(g.topic)!} alt="" widths={[480, 800, 1200]} sizes="(min-width: 720px) 50vw, 100vw" formats={['avif', 'webp']} fallbackFormat="webp" loading="lazy" decoding="async" />}
             <span class="post-card__top">
               {g.topic && <span class="tag">{g.topic}</span>}
               <span class="post-card__read">{g.readingTime} read</span>

@@ -18,6 +18,6 @@ const boat = Object.values(boatFiles)[0]?.default
       <a href="/blog/" class="nb-btn nb-btn--secondary nb-btn--lg">Read the guides</a>
     </div>
     </div>
-    {boat && <Picture class="notfound__photo" src={boat} alt="" widths={[480, 800]} sizes="40vw" formats={['avif', 'webp']} />}
+    {boat && <Picture class="notfound__photo" src={boat} alt="" widths={[480, 800]} sizes="40vw" formats={['avif', 'webp']} fallbackFormat="webp" />}
   </section>
 </Base>

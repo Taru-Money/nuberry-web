@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets'
+import founderPhoto from '../assets/redesign/akshay-kumar.webp'
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import WaitlistForm from '../components/WaitlistForm.astro'
@@ -72,7 +73,7 @@ const jsonLd = [{
       <p class="lede hero-split__lede">{description}</p>
     </div>
     <div class="stage stage--brand hero-split__stage about-hero__stage" data-stage="hero">
-      {aboutHero && <Picture class="stage__photo" src={aboutHero} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 480px, 92vw" formats={['avif', 'webp']} loading="eager" />}
+      {aboutHero && <Picture class="stage__photo" src={aboutHero} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 480px, 92vw" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" />}
       <div class="stage__float"><Phone class="phone--short" label="Illustrative parent app card: an investment held in the child's name, managed by the parent as guardian">
         <div class="mock-topbar"><span class="mock-topbar__title">Aarav's investment</span></div>
         <div class="nb-card">
@@ -155,7 +156,7 @@ const jsonLd = [{
       <h2 class="h2 about-narrow">It started with a simple question: how do I invest for my daughter?</h2>
       <div class="founder">
         <figure class="founder__card">
-          <img class="founder__photo" src={FOUNDER.photo} width="640" height="800" alt={`${FOUNDER.name}, ${FOUNDER.role} of Nuberry`} loading="lazy" />
+          <Picture class="founder__photo img-fade" src={founderPhoto} widths={[340, 680]} sizes="340px" formats={['avif', 'webp']} fallbackFormat="webp" alt={`${FOUNDER.name}, ${FOUNDER.role} of Nuberry`} loading="lazy" decoding="async" />
           <figcaption>
             <b>{FOUNDER.name}</b>
             <span>{FOUNDER.role}</span>

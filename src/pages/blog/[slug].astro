@@ -96,7 +96,7 @@ const cta = blog.waitlist || { title: 'The hardest part is starting', text: "Joi
         <button type="button" class="nb-btn nb-btn--text" data-share><Icon name="share-2" /><span>Share</span></button>
       </div>
     </header>
-    {cover && <Picture class="article__cover" src={cover} alt="" widths={[640, 1024, 1520]} sizes="(min-width: 800px) 760px, 100vw" formats={['avif', 'webp']} loading="eager" />}
+    {cover && <Picture class="article__cover" src={cover} alt="" widths={[640, 1024, 1520]} sizes="(min-width: 800px) 760px, 100vw" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" />}
     <div class="prose article__body">
       <BlogBody body={blog.body} />
     </div>

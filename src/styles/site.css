@@ -85,6 +85,8 @@ input, textarea { caret-color: var(--primary); }
 @keyframes site-vt-out { to { opacity: 0; } }
 @keyframes site-vt-in { from { opacity: 0; transform: translateY(6px); } }
 img, svg { display: block; max-width: 100%; }
+/* Astro wraps optimised images in <picture>; let the <img> be the layout item. */
+picture { display: contents; }
 a { color: var(--brand-text); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
 h1, h2, h3, h4 { margin: 0; color: var(--heading); text-wrap: balance; }
@@ -307,8 +309,19 @@ a.nb-btn { text-decoration: none; }
 .why .steps-3__n { font-size: clamp(40px, 4vw, 56px); margin-bottom: var(--space-4); }
 @media (min-width: 900px) {
   .why__head { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-14); }
-  .why__photo { aspect-ratio: 21 / 9; }
   .why__steps { margin-top: var(--space-14); }
+}
+/* With the family photograph: a spread. The photo on the left at about
+   square (both faces stay in the crop), the statement and the three points
+   stacked on the right as numbered rows. Source order is unchanged. */
+@media (min-width: 900px) {
+  .why .wrap:has(.why__photo) { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); grid-template-areas: "photo head" "photo steps"; grid-template-rows: auto 1fr; column-gap: var(--space-14); align-items: start; }
+  .why .wrap:has(.why__photo) .why__head { grid-area: head; grid-template-columns: 1fr; gap: var(--space-4); }
+  .why .wrap:has(.why__photo) .why__photo { grid-area: photo; margin: 0; aspect-ratio: 1 / 1; object-position: 50% 50%; }
+  .why .wrap:has(.why__photo) .why__steps { grid-area: steps; grid-template-columns: 1fr; gap: 0; margin-top: var(--space-8); }
+  .why .wrap:has(.why__photo) .why__steps li { display: grid; grid-template-columns: 72px 1fr; column-gap: var(--space-4); align-items: baseline; padding: var(--space-4) 0; }
+  .why .wrap:has(.why__photo) .why__steps .steps-3__n { grid-row: 1 / span 2; margin: 0; font-size: 40px; }
+  .why .wrap:has(.why__photo) .why__steps h3 { margin-bottom: var(--space-1); }
 }
 
 /* ── Home: two apps, side by side ───────────────────────
@@ -565,11 +578,15 @@ a.nb-btn { text-decoration: none; }
 .posts--index .post-card h2 { font-size: 22px; }
 @media (min-width: 1040px) {
   .posts--index .post-card:first-child { grid-column: 1 / -1; padding: var(--space-10); }
-  .posts--index .post-card:first-child:has(.post-card__cover) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-10); align-content: center; }
+  .posts--index .post-card:first-child:has(.post-card__cover) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr repeat(4, auto) 1fr; column-gap: var(--space-10); }
   .posts--index .post-card:first-child:has(.post-card__cover) > * { grid-column: 1; }
+  .posts--index .post-card:first-child:has(.post-card__cover) > .post-card__top { grid-row: 2; }
+  .posts--index .post-card:first-child:has(.post-card__cover) > h2 { grid-row: 3; }
+  .posts--index .post-card:first-child:has(.post-card__cover) > p { grid-row: 4; }
+  .posts--index .post-card:first-child:has(.post-card__cover) > .post-card__go { grid-row: 5; }
   .posts--index .post-card:first-child h2 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.15; }
   .posts--index .post-card:first-child p { font-size: 17px; max-width: 34rem; }
-  .posts--index .post-card:first-child .post-card__cover { grid-column: 2; grid-row: 1 / span 4; width: 100%; height: 100%; margin: 0; border-radius: var(--radius-lg); aspect-ratio: auto; }
+  .posts--index .post-card:first-child .post-card__cover { grid-column: 2; grid-row: 1 / -1; width: 100%; height: auto; margin: 0; border-radius: var(--radius-lg); aspect-ratio: 4 / 3; }
 }
 /* Article head and cover */
 .article__cover { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; margin: 0 0 var(--space-8); border-radius: var(--radius-xl); }
@@ -988,4 +1005,67 @@ button.tc-row-toggle:focus-visible { outline: 2px solid var(--focus); outline-of
 @media (min-width: 900px) {
   .notfound:has(.notfound__photo) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--space-14); }
   .notfound__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-xl); }
+}
+
+/* ── Loading screen (first page of a visit) ─────────────
+   Paper, the Nuberry mark breathing once, and a raspberry line that fills
+   as the first screen's images decode. It leaves on .nb-ready (Base.astro)
+   and, with or without JavaScript, never stays past 1.6s. Not shown on
+   later pages of the same visit, where view transitions take over. */
+.page-loader { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: var(--space-6); background: var(--bg); pointer-events: none; animation: site-loader-out 300ms ease-out 1600ms forwards; }
+.page-loader__mark img { width: 56px; height: 56px; }
+.page-loader__bar { display: block; width: 120px; height: 3px; overflow: hidden; border-radius: var(--radius-pill); background: var(--surface-subtle); }
+.page-loader__bar i { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--brand); transform: scaleX(0.08); transform-origin: left; transition: transform 400ms var(--site-ease-out); }
+.nb-seen .page-loader { display: none; }
+.nb-ready .page-loader { animation: site-loader-out 280ms ease-out forwards; }
+@keyframes site-loader-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: no-preference) {
+  .page-loader__mark { animation: site-breathe 1200ms var(--site-ease-in-out) infinite alternate; }
+}
+@keyframes site-breathe { from { transform: scale(0.94); opacity: 0.85; } to { transform: scale(1); opacity: 1; } }
+
+/* ── Images that load later fade in over a tint ─────────
+   Only lazy images below the first screen; the hero image never waits. */
+.img-fade { background: var(--surface-subtle); }
+.js .img-fade { opacity: 0; transition: opacity 600ms var(--site-ease-out); }
+.js .img-fade.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js .img-fade { transition: none; } }
+
+/* ── Article cards (redesign, second pass) ──────────────
+   The cover runs flush to the card's edges and is clipped by its radius;
+   topic and reading time sit on the photo as glass chips (glass only over
+   imagery); the title warms to raspberry on hover while the photo eases in
+   by 4% over 700ms; "Read" sits on a hairline row with its arrow at the far
+   edge. Borders, never shadows. Same card on home, blog and author pages. */
+.post-card { border-radius: var(--radius-xl); isolation: isolate; gap: var(--space-3); }
+.post-card h2, .post-card h3, .post-card__title { transition: color var(--site-dur-ui) ease; }
+.post-card:has(.post-card__cover) { padding-top: 0; }
+.post-card .post-card__cover { order: -1; flex-shrink: 0; width: calc(100% + 2 * var(--space-6)); margin: 0 calc(-1 * var(--space-6)) var(--space-2); aspect-ratio: 16 / 10; border-radius: 0; transition: transform 700ms var(--site-ease-out), opacity 600ms var(--site-ease-out); }
+.post-card:has(.post-card__cover) .post-card__top { position: absolute; z-index: 1; top: var(--space-4); left: var(--space-4); right: var(--space-4); pointer-events: none; }
+.post-card:has(.post-card__cover) .post-card__top .tag,
+.post-card:has(.post-card__cover) .post-card__read { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--space-3); border: 1px solid color-mix(in oklch, var(--text) 10%, transparent); border-radius: var(--radius-pill); background: var(--bg); color: var(--text); font-size: var(--type-caption-size); font-weight: 600; }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .post-card:has(.post-card__cover) .post-card__top .tag,
+  .post-card:has(.post-card__cover) .post-card__read { background: var(--site-glass-paper); -webkit-backdrop-filter: blur(var(--site-glass-blur)) saturate(var(--site-glass-saturate)); backdrop-filter: blur(var(--site-glass-blur)) saturate(var(--site-glass-saturate)); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .post-card:has(.post-card__cover) .post-card__top .tag,
+  .post-card:has(.post-card__cover) .post-card__read { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.post-card .post-card__go { margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--border); justify-content: space-between; width: 100%; }
+@media (hover: hover) {
+  .post-card:hover h2, .post-card:hover h3, .post-card:hover .post-card__title { color: var(--brand-text); }
+  .post-card:hover .post-card__cover { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .post-card .post-card__cover { transition: none; } .post-card:hover .post-card__cover { transform: none; } }
+
+/* The lead card on the blog index keeps its text column and an inset photo. */
+@media (min-width: 1040px) {
+  .posts--index .post-card:first-child:has(.post-card__cover) { padding-top: var(--space-10); }
+  .posts--index .post-card:first-child:has(.post-card__cover) .post-card__top { position: static; pointer-events: auto; }
+  .posts--index .post-card:first-child:has(.post-card__cover) .post-card__top .tag { background: var(--surface-subtle); border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: var(--type-label-size); min-height: 32px; }
+  .posts--index .post-card:first-child:has(.post-card__cover) .post-card__read { background: transparent; border: 0; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--text-muted); font-weight: 500; }
+  .posts--index .post-card:first-child .post-card__cover { order: 0; margin: 0; border-radius: var(--radius-lg); }
+  .posts--index .post-card:first-child:hover .post-card__cover { transform: none; }
+  .posts--index .post-card:first-child .post-card__go { border-top: 0; padding-top: 0; justify-content: flex-start; width: auto; }
 }

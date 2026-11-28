@@ -8,7 +8,10 @@
 // - On the hero hand, replaces the chroma green screen with the phone's dark
 //   glass (so no green can ever fringe the live screen laid over it) and
 //   prints the screen rectangle as percentages for site.css / index.astro.
-// Astro then converts every file to AVIF and WebP at the widths each page asks for.
+// Sources are stored as WebP; Astro serves AVIF first, WebP as the fallback,
+// at the widths each page asks for. The founder photo is copied from
+// public/brand (which JSON-LD keeps pointing at) so pages can serve it optimised.
+import { copyFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { readdirSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -20,17 +23,17 @@ const GLASS = [0x24, 0x12, 0x2f] // --device-frame (jamun ink)
 mkdirSync(join(OUT, 'covers'), { recursive: true })
 
 const slots = [
-  [/Green-Screen Smartphone/i, 'hero-parent-hand.png', 'hand'],
-  [/Child Holding Terracotta/i, 'about-hero-gullak.png', 'pink'],
-  [/Mother and Son/i, 'family-moment.jpg'],
-  [/Origami Boat/i, 'not-found-paper-boat.jpg'],
-  [/Sketchbook, Pencil/i, 'covers/cover-complete-guide.jpg'],
-  [/Terracotta Piggy Banks on Cloth/i, 'covers/cover-comparison.jpg'],
-  [/Magnifying Glass/i, 'covers/cover-research.jpg'],
-  [/Fountain Pen/i, 'covers/cover-tax.jpg'],
-  [/Wooden Block Tower/i, 'covers/cover-how-it-works.jpg'],
-  [/Hourglass/i, 'covers/cover-the-numbers.jpg'],
-  [/Sneakers/i, 'covers/cover-getting-started.jpg'],
+  [/Green-Screen Smartphone/i, 'hero-parent-hand.webp', 'hand'],
+  [/Child Holding Terracotta/i, 'about-hero-gullak.webp', 'pink'],
+  [/Mother and Son/i, 'family-moment.webp'],
+  [/Origami Boat/i, 'not-found-paper-boat.webp'],
+  [/Sketchbook, Pencil/i, 'covers/cover-complete-guide.webp'],
+  [/Terracotta Piggy Banks on Cloth/i, 'covers/cover-comparison.webp'],
+  [/Magnifying Glass/i, 'covers/cover-research.webp'],
+  [/Fountain Pen/i, 'covers/cover-tax.webp'],
+  [/Wooden Block Tower/i, 'covers/cover-how-it-works.webp'],
+  [/Hourglass/i, 'covers/cover-the-numbers.webp'],
+  [/Sneakers/i, 'covers/cover-getting-started.webp'],
 ]
 
 const files = readdirSync(SRC)
@@ -39,7 +42,7 @@ for (const [re, out, mode] of slots) {
   if (!file) { console.log(`missing source for ${out}`); continue }
   const img = sharp(join(SRC, file))
   if (!mode) {
-    await img.jpeg({ quality: 90, mozjpeg: true }).toFile(join(OUT, out))
+    await img.webp({ quality: 88, effort: 6 }).toFile(join(OUT, out))
     console.log(`${out}  <-  ${file}`)
     continue
   }
@@ -65,10 +68,14 @@ for (const [re, out, mode] of slots) {
       }
     }
   }
-  await sharp(data, { raw: info }).png({ compressionLevel: 9 }).toFile(join(OUT, out))
+  // Near-lossless keeps the corrected raspberry exact enough to sit flush on the stage.
+  await sharp(data, { raw: info }).webp({ nearLossless: true, quality: 85, effort: 6 }).toFile(join(OUT, out))
   console.log(`${out}  <-  ${file}  (background #${bg.map((v) => v.toString(16).padStart(2, '0')).join('')} -> #d6336c)`)
   if (mode === 'hand') {
     const pct = (v, total) => +(v / total * 100).toFixed(2)
     console.log(`  screen: left ${pct(minX, info.width)}%  top ${pct(minY, info.height)}%  width ${pct(maxX - minX + 1, info.width)}%  height ${pct(maxY - minY + 1, info.height)}%  (${maxX - minX + 1} x ${maxY - minY + 1} of ${info.width} x ${info.height})`)
   }
 }
+
+await sharp('public/brand/akshay-kumar.jpg').webp({ quality: 88, effort: 6 }).toFile(join(OUT, 'akshay-kumar.webp'))
+console.log('akshay-kumar.webp  <-  public/brand/akshay-kumar.jpg (the public file is unchanged)')

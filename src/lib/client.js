@@ -18,6 +18,13 @@ for (const stage of document.querySelectorAll('[data-hand-fit]')) {
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage)
 }
 
+// Lazy images fade in once decoded (site.css, "Images that load later").
+for (const img of document.querySelectorAll('img.img-fade')) {
+  const show = () => img.classList.add('is-loaded')
+  if (img.complete) show()
+  else { img.addEventListener('load', show, { once: true }); img.addEventListener('error', show, { once: true }) }
+}
+
 // Header gets a hairline once the page scrolls.
 const header = document.querySelector('.site-header')
 if (header) {
