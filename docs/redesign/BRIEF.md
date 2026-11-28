@@ -2,11 +2,21 @@
 
 Branch `redesign/ui-ux`, cut from `main` at `e441d6a`. A proposal for Akshay, prepared for Hardik. UI and UX only: every word, figure, URL, compliance line and behaviour stays as it is on `main`.
 
+## Decisions made after this brief was written
+
+These came from Hardik and Akshay during the work and override the sections below where they differ. The full account is in `docs/redesign/REPORT.md`.
+
+- **GSAP ScrollTrigger (Hardik).** The brief ruled out a heavy animation runtime and asked before any dependency over 5 KB. Hardik asked for GSAP scroll animation, so `gsap@3.15.1` is in, loaded as its own chunk only after the reader's first scroll, touch, key or pointer move, never for reduced motion. About 46 KB gzipped, after interaction. GSAP's licence is GreenSock's standard no-charge licence (free for commercial use), not MIT.
+- **Smooth page changes (Hardik).** Clicking between pages, and between the two calculators, felt like a refresh. Cross-document view transitions (CSS, no JavaScript) and hover prefetch fix it without making the site a SPA.
+- **Images (Akshay).** Eleven AI images were generated and placed; Akshay preferred the site without them. Only the home hero keeps one: a parent's hand holding the phone, with the live app screen laid on the photo. The founder's real photo stays.
+- **Loading screen (Hardik).** A short branded loader on the first page of a visit, capped at 1.6s and hidden without JavaScript; later pages use the view transitions.
+- **Akshay liked** the motion and the side-by-side two-app showcase; both stay as built.
+
 ## 1. Direction: held in their name
 
 The site sells one idea: a mutual fund folio that sits in the child's name, which the parent runs until 18 and the child learns from. The redesign makes that idea visible instead of describing it.
 
-- **The product is the hero.** The parent's app, held up on a raspberry stage, is the first thing a parent sees. Raspberry is the brand's hero surface (`CLAUDE.md`, brand rules); today it only appears in the closing band and inside the phone. Later, an AI-generated photograph of a parent's hand holds that phone (prompts in `docs/redesign/assets/prompts/`).
+- **The product is the hero.** The parent's app, held up on a raspberry stage, is the first thing a parent sees. Raspberry is the brand's hero surface (`CLAUDE.md`, brand rules); today it only appears in the closing band and inside the phone. In the build, a parent's hand holds that phone (the one photograph kept; see the decisions above).
 - **Facts designed in, not bolted on.** The ARN line moves onto the hero stage as a jamun glass bar, the way Mercury sets its regulatory line inside the first screen. The two trust facts ("Nuberry never holds your money", "Free for parents") become a ruled list beside the FAQ rather than two more cards.
 - **Two apps, side by side.** The parent app and the child's app sit next to each other on two tinted stages (lavender for the parent, mint for the child, both existing tokens), so "two apps that work together" is something you see at a glance instead of two long alternating rows.
 - **Calm by subtraction.** Fewer boxes: the four identical feature cards become a ruled two-by-two index; tracked capital eyebrows become plain sentence-case labels; the decorative lavender disc behind the hero phone goes. Hierarchy comes from type scale and whitespace.
@@ -171,9 +181,4 @@ Refused: `design-taste-frontend` (`leonxlnx/taste-skill`). Its front matter regi
 
 ## 13. Image assets
 
-The page needs no images to work. Two optional assets would lift it; each has its own prompt file in `docs/redesign/assets/prompts/`:
-
-- `01-hero-parent-hand.md`: a parent's hand holding a phone on the raspberry stage (the app screen stays live HTML, composited over a green screen).
-- `02-family-moment.md`: a parent and child at home, for the jamun band.
-
-Both images are decorative (`alt=""`) because the phone already carries its own description, so no new words are added to the page.
+Eleven images were generated from prompts and placed during the work; Akshay preferred the site without them, so only the home hero photograph remains (`src/assets/redesign/hero-parent-hand.webp`, decorative, `alt=""`). The prompt files, the preparation script and the other images were removed from the repository at Hardik's request.

@@ -258,10 +258,10 @@ a.nb-btn { text-decoration: none; }
 .hero-split__stage { display: flex; justify-content: center; align-items: flex-start; height: var(--site-stage-h); padding-top: var(--space-10); }
 .hero-split__stage .phone { flex-shrink: 0; }
 
-/* With the hand photograph (src/assets/redesign/hero-parent-hand.png): the
+/* With the hand photograph (src/assets/redesign/hero-parent-hand.webp): the
    photo sets the stage's size, and the live app screen sits on the phone in
-   it, scaled by --hand-k (client.js; 0.62 until it runs). The photo's
-   background was corrected to exactly --brand by prepare-assets.mjs. */
+   it (screen at 29.14% / 11.06%, 41.53% wide), scaled by --hand-k (client.js;
+   0.62 until it runs). The photo's background is exactly --brand. */
 .hero-split__stage--hand { display: block; height: auto; padding: 0; }
 .hero-split__stage--hand .stage__float { position: relative; display: block; }
 .hand__photo { display: block; width: 100%; height: auto; }

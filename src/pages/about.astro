@@ -1,6 +1,4 @@
 ---
-import { Picture } from 'astro:assets'
-import founderPhoto from '../assets/redesign/akshay-kumar.webp'
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import WaitlistForm from '../components/WaitlistForm.astro'
@@ -152,7 +150,7 @@ const jsonLd = [{
       <h2 class="h2 about-narrow">It started with a simple question: how do I invest for my daughter?</h2>
       <div class="founder">
         <figure class="founder__card">
-          <Picture class="founder__photo img-fade" src={founderPhoto} widths={[340, 680]} sizes="340px" formats={['avif', 'webp']} fallbackFormat="webp" alt={`${FOUNDER.name}, ${FOUNDER.role} of Nuberry`} loading="lazy" decoding="async" />
+          <img class="founder__photo" src={FOUNDER.photo} width="640" height="800" alt={`${FOUNDER.name}, ${FOUNDER.role} of Nuberry`} loading="lazy" />
           <figcaption>
             <b>{FOUNDER.name}</b>
             <span>{FOUNDER.role}</span>

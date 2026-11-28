@@ -38,8 +38,8 @@ const guides = [
   'mutual-funds-for-your-child',
   'sukanya-samriddhi-vs-mutual-funds',
 ].map(getBlogBySlug)
-// The hero photograph (docs/redesign/assets/prompts/01). Without the file the
-// stage shows the phone on raspberry. Decorative, so alt="" and no new words.
+// The hero photograph (src/assets/redesign/hero-parent-hand.webp). Without the
+// file the stage shows the phone on raspberry. Decorative: alt="", no new words.
 const redesignImages = import.meta.glob<{ default: ImageMetadata }>('../assets/redesign/*.{jpg,jpeg,png,webp}', { eager: true })
 const findImage = (name: string) => Object.entries(redesignImages).find(([path]) => path.includes(name))?.[1].default
 const heroHand = findImage('hero-parent-hand')

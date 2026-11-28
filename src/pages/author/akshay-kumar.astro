@@ -1,6 +1,4 @@
 ---
-import { Picture } from 'astro:assets'
-import founderPhoto from '../../assets/redesign/akshay-kumar.webp'
 import Base from '../../layouts/Base.astro'
 import Icon from '../../components/Icon.astro'
 import { blogs } from '../../data/blogs.js'
@@ -35,7 +33,7 @@ const jsonLd = [{
   breadcrumbs={[{ name: FOUNDER.name, path: FOUNDER.path }]}
 >
   <section class="wrap page-head author">
-    <Picture class="author__photo" src={founderPhoto} widths={[200, 400]} sizes="200px" formats={['avif', 'webp']} fallbackFormat="webp" alt={`${FOUNDER.name}, ${FOUNDER.role} of Nuberry`} loading="eager" />
+    <img class="author__photo" src={FOUNDER.photo} width="640" height="800" alt={`${FOUNDER.name}, ${FOUNDER.role} of Nuberry`} />
     <div>
       <span class="eyebrow">Author</span>
       <h1 class="display">{FOUNDER.name}</h1>

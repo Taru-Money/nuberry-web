@@ -13,5 +13,3 @@ docs/redesign/before/
 docs/redesign/after/
 .playwright-mcp/
 
-# Raw AI-generated originals (large PNGs); prepared WebP copies live in src/assets/redesign
-docs/redesign/redesign/
