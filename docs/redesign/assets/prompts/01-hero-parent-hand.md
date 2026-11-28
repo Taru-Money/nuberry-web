@@ -8,7 +8,7 @@ The stage colour is `--brand` (#D6336C), which is the same in light and dark the
 
 ## Deliver
 
-- File: `hero-parent-hand.png`, put it in `src/assets/redesign/` (the page picks it up on the next build; no code change needed).
+- File: `hero-parent-hand.png`, put it in `src/assets/redesign/`. Once it lands I measure the green screen and fit the live app screen to it (one small CSS change), then it ships.
 - Size: 1600 x 2000 px (4:5, portrait), sRGB, PNG. A JPEG at quality 92 is fine too.
 - Make three or four candidates and keep the one with the most natural hand and the cleanest green.
 
