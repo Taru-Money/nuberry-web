@@ -93,6 +93,11 @@ const analyticsConfig = JSON.stringify(ANALYTICS)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Page-to-page view transitions (no SPA, no JS). The opt-in must be
+         inline: from the external stylesheet the incoming page could reveal
+         before it applied, and Chrome then skipped the transition at random.
+         The rest of the transition styling is in site.css. -->
+    <style is:inline>@view-transition{navigation:auto}</style>
     <script is:inline>
       // Set the theme before first paint. Default light; the toggle stores a choice.
       (function () {
@@ -111,6 +116,10 @@ const analyticsConfig = JSON.stringify(ANALYTICS)
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
     <link rel="preload" href={baloo800} as="font" type="font/woff2" crossorigin />
+    <!-- Prefetch (HTML only, never prerender, so no page's analytics runs
+         before it is opened) a same-site page when a link is hovered or
+         pressed, so moving between pages feels instant. Data files excluded. -->
+    <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/data/*' } }] }, eagerness: 'moderate' }] })} />
 
     <meta property="og:site_name" content={BRAND} />
     <meta property="og:title" content={ogTitle} />

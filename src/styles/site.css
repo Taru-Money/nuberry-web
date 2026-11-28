@@ -1,7 +1,13 @@
+/* Hallmark · redesign: full (home first) · theme: brand (locked Nuberry design system) · genre: editorial · signature: the parent app rising out of the raspberry stage · copy: verbatim · docs/redesign/BRIEF.md */
+/* Critique: words, figures and wiring are locked; layout, hierarchy, states and motion are the redesign's. */
+/* waive 9: eyebrow text is locked copy, so labels stay but are set in sentence case, untracked (proposal 9.2 in the brief) */
+/* waive 10: "Distributor · ARN" is locked compliance copy (proposal 9.4) */
+
 /* Nuberry website layer. Every colour, radius and space comes from tokens.css
    (generated from the design system). The only values defined here are
    site-level additions the app system doesn't need: page width, the
-   marketing type scale above 32px, and the phone frame. */
+   marketing type scale above 32px, the phone frame, and (redesign) motion
+   timing, glass and stage sizes. Colours are always token mixes. */
 
 :root {
   --wrap-max: 1160px;
@@ -13,13 +19,34 @@
   --site-h3: clamp(22px, 2.4vw, 28px);
   --site-lede: clamp(17px, 1.4vw, 19px);
   --header-h: 72px;
+
+  /* Redesign: motion (Emil Kowalski's curves; see BRIEF.md section 5) */
+  --site-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --site-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --site-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --site-dur-press: 160ms;
+  --site-dur-ui: 220ms;
+  --site-dur-hero: 900ms;
+
+  /* Redesign: glass, always derived from tokens */
+  --site-glass-blur: 16px;
+  --site-glass-saturate: 1.4;
+  --site-glass-paper: color-mix(in oklch, var(--bg) 80%, transparent);
+  --site-glass-sheet: color-mix(in oklch, var(--surface) 90%, transparent);
+  --site-glass-jamun: color-mix(in oklch, var(--secondary) 82%, transparent);
+  --site-glass-edge: color-mix(in oklch, var(--on-secondary) 20%, transparent);
+
+  /* Redesign: type and layout */
+  --site-display: clamp(40px, 5vw, 68px);
+  --site-measure: 65ch;
+  --site-stage-h: clamp(420px, 46vw, 580px);
 }
 @media (min-width: 900px) {
   :root { --gutter: var(--space-8); --band-pad: calc(var(--space-14) * 1.75); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--space-4)); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--space-4)); overflow-x: clip; scrollbar-color: var(--border-strong) var(--bg); accent-color: var(--primary); }
 body {
   margin: 0;
   background: var(--bg);
@@ -27,10 +54,34 @@ body {
   font-family: var(--font-body);
   font-size: var(--type-body-size);
   line-height: var(--type-body-line-height);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
+p, li, dd { text-wrap: pretty; }
+input, textarea { caret-color: var(--primary); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Page to page without the blank flash. Every page is still its own HTML
+   document (no SPA, no JS): the browser's cross-document view transition
+   crossfades the content while the header, and on the calculators the page
+   head and tool tabs, stay put; the active tool tab slides to its new place.
+   Browsers without support, and readers who ask for less motion, get an
+   ordinary navigation. */
+/* The @view-transition opt-in itself is inline in Base.astro's head. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+.site-header { view-transition-name: site-header; }
+.page-head:has(.tool-tabs) { view-transition-name: tool-head; }
+.tool-tabs { view-transition-name: tool-tabs; }
+.tool-tabs a[aria-current="page"] { view-transition-name: tool-tab-current; }
+::view-transition-old(root) { animation: site-vt-out 140ms ease-out both; }
+::view-transition-new(root) { animation: site-vt-in 240ms var(--site-ease-out) both; }
+::view-transition-group(site-header), ::view-transition-group(tool-head), ::view-transition-group(tool-tabs) { animation-duration: 0s; }
+::view-transition-group(tool-tab-current) { animation-duration: 280ms; animation-timing-function: var(--site-ease-out); }
+@keyframes site-vt-out { to { opacity: 0; } }
+@keyframes site-vt-in { from { opacity: 0; transform: translateY(6px); } }
 img, svg { display: block; max-width: 100%; }
 a { color: var(--brand-text); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
@@ -49,27 +100,62 @@ ul, ol { margin: 0; padding: 0; }
 .h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--site-h3); line-height: 1.15; }
 .lede { font-size: var(--site-lede); line-height: 1.5; color: var(--text-muted); max-width: 40rem; }
 .accent { color: var(--brand-text); }
-.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); font-size: var(--type-micro-size); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-text); }
-.eyebrow .nb-icon { width: 16px; height: 16px; }
+/* Labels above headings: the words are locked copy, so they stay, set as a
+   quiet sentence-case label in the body face rather than tracked capitals. */
+.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); font-size: var(--type-label-size); line-height: var(--type-label-line-height); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--brand-text); }
+.eyebrow .nb-icon { width: 18px; height: 18px; }
 .tag { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--surface-subtle); color: var(--text); font-size: var(--type-label-size); font-weight: 600; }
 .tag .nb-icon { width: 16px; height: 16px; color: var(--brand-text); }
 .nb-btn--lg { min-height: 52px; padding: 0 var(--space-6); font-size: 16px; }
 a.nb-btn { text-decoration: none; }
-.nb-btn--secondary:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
-.nb-btn--primary:hover { filter: brightness(1.06); }
+/* Press and hover. Buttons answer a press at once (0.97, 160ms); hover only
+   changes colour, and only on devices that can hover. */
+.nb-btn, .nb-iconbtn { transition: transform var(--site-dur-press) var(--site-ease-out), box-shadow var(--site-dur-ui) ease, background-color var(--site-dur-ui) ease, filter var(--site-dur-ui) ease; }
+.nb-btn:active:not(:disabled), .nb-iconbtn:active { transform: scale(0.97); }
+.nb-btn .btn-arrow { transition: transform var(--site-dur-ui) var(--site-ease-out); }
+.nb-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+@media (hover: hover) {
+  .nb-btn--secondary:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
+  .nb-btn--primary:hover, .nb-btn--action:hover { filter: brightness(1.08); }
+  .nb-btn:hover .btn-arrow { transform: translateX(3px); }
+  .nb-iconbtn:hover { background: var(--surface-subtle); }
+}
 .nb-acc[open] summary .nb-icon { transform: rotate(180deg); }
 .nb-acc summary { color: var(--heading); }
+.nb-acc summary .nb-icon { transition: transform var(--site-dur-ui) var(--site-ease-out); }
+.nb-acc { transition: border-color var(--site-dur-ui) ease; }
+@media (hover: hover) { .nb-acc:hover { border-color: var(--border-strong); } }
+/* Opening a question: the answer settles in (opacity and 4px), it never
+   animates height, so nothing below it jumps twice. */
+@media (prefers-reduced-motion: no-preference) {
+  .nb-acc[open] .nb-acc__body { animation: site-settle var(--site-dur-ui) var(--site-ease-out); }
+}
+@keyframes site-settle { from { opacity: 0; transform: translateY(-4px); } }
 
 /* ── Header ─────────────────────────────────────────── */
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color var(--site-dur-ui) ease, background-color var(--site-dur-ui) ease; }
 .site-header.is-scrolled { border-bottom-color: var(--border); }
+/* Glass once the page moves under it: paper at 80% over a 16px blur, a 1px
+   border instead of a shadow, solid paper wherever blur is unsupported or the
+   reader asks for less transparency. Header text keeps AA over raspberry,
+   jamun and photographs because the paper dominates the mix. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .site-header.is-scrolled {
+    background: var(--site-glass-paper);
+    -webkit-backdrop-filter: blur(var(--site-glass-blur)) saturate(var(--site-glass-saturate));
+    backdrop-filter: blur(var(--site-glass-blur)) saturate(var(--site-glass-saturate));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header.is-scrolled { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .site-header__inner { display: flex; align-items: center; gap: var(--space-4); min-height: var(--header-h); }
 .site-header__logo { display: inline-flex; flex-shrink: 0; align-items: center; min-height: 44px; padding: var(--space-1) 0; }
 .site-header__logo img { height: auto; }
 .logo--lockup { display: none !important; }
 .site-nav { display: none; gap: var(--space-1); margin-left: var(--space-6); }
-.site-nav__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-md); color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; }
-.site-nav__link:hover { background: var(--surface-subtle); }
+.site-nav__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-md); color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color var(--site-dur-ui) ease, color var(--site-dur-ui) ease; }
+@media (hover: hover) { .site-nav__link:hover { background: var(--surface-subtle); } }
 .site-nav__link[aria-current="page"] { color: var(--brand-text); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
 .site-header__end { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
 .site-header__cta { display: none; }
@@ -83,7 +169,24 @@ a.nb-btn { text-decoration: none; }
 .site-menu__close { display: none; }
 .site-menu[open] .site-menu__open { display: none; }
 .site-menu[open] .site-menu__close { display: block; }
-.site-menu__panel { position: absolute; right: 0; top: calc(100% + var(--space-2)); width: min(300px, calc(100vw - 2 * var(--gutter))); display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.site-menu__panel { position: absolute; right: 0; top: calc(100% + var(--space-2)); width: min(300px, calc(100vw - 2 * var(--gutter))); display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); transform-origin: top right; }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .site-menu__panel {
+    background: var(--site-glass-sheet);
+    -webkit-backdrop-filter: blur(var(--site-glass-blur)) saturate(var(--site-glass-saturate));
+    backdrop-filter: blur(var(--site-glass-blur)) saturate(var(--site-glass-saturate));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-menu__panel { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* The sheet opens from the menu button (top right), on the Vaul drawer curve. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu[open] .site-menu__panel { transition: opacity var(--site-dur-ui) var(--site-ease-drawer), transform var(--site-dur-ui) var(--site-ease-drawer); }
+  @starting-style {
+    .site-menu[open] .site-menu__panel { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  }
+}
 .site-menu__panel a:not(.nb-btn) { display: flex; align-items: center; min-height: 48px; padding: 0 var(--space-3); border-radius: var(--radius-md); color: var(--text); font-weight: 600; text-decoration: none; }
 .site-menu__panel a:not(.nb-btn):hover, .site-menu__panel a[aria-current="page"] { background: var(--surface-subtle); }
 .site-menu__panel .nb-btn { margin-top: var(--space-2); }
@@ -131,6 +234,102 @@ a.nb-btn { text-decoration: none; }
   .hero { grid-template-columns: 1.15fr 0.85fr; padding-top: var(--space-14); }
 }
 
+/* ── Home: hero (redesign) ──────────────────────────────
+   Copy left, the parent app rising out of a raspberry stage on the right.
+   The headline never animates (it is the LCP); the phone rises once. */
+.home-hero { display: grid; gap: var(--space-8); padding-top: var(--space-6); padding-bottom: var(--band-pad); align-items: center; }
+.home-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); min-width: 0; }
+.home-hero__title { font-family: var(--font-display); font-weight: 800; font-size: var(--site-display); line-height: 1.02; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; max-width: 13em; }
+.home-hero__payoff { display: block; }
+.home-hero__lede { max-width: 30rem; }
+.home-hero .hero__cta { margin-top: var(--space-1); }
+
+.stage { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-xl); }
+.stage--brand { background: var(--brand); }
+.stage--parent { background: var(--surface-subtle); }
+.stage--child { background: var(--kids-surface); }
+.stage .phone { box-shadow: none; }
+
+.home-hero__stage { display: flex; justify-content: center; align-items: flex-start; height: var(--site-stage-h); padding-top: var(--space-10); }
+.home-hero__stage .phone { flex-shrink: 0; }
+
+/* The ARN line, designed into the first screen: jamun glass over the phone
+   and the raspberry, white text (AA on the lightest and darkest mix). */
+.trust-bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 56px; padding: var(--space-3) var(--space-5); border-top: 1px solid var(--site-glass-edge); background: var(--secondary); color: var(--on-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line-height); font-weight: 600; text-align: center; text-wrap: balance; }
+.trust-bar .nb-icon { width: 18px; height: 18px; color: var(--on-secondary-accent); }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .trust-bar {
+    background: var(--site-glass-jamun);
+    -webkit-backdrop-filter: blur(var(--site-glass-blur)) saturate(var(--site-glass-saturate));
+    backdrop-filter: blur(var(--site-glass-blur)) saturate(var(--site-glass-saturate));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .trust-bar { background: var(--secondary); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* The one authored moment: the phone rises onto its stage, then the college
+   goal bar fills to the 62% it states. Transform, opacity and clip-path only. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero__stage .phone { animation: site-rise var(--site-dur-hero) var(--site-ease-out) 120ms both; }
+  .home-hero__stage .nb-goal__fill { animation: site-fill 1100ms var(--site-ease-in-out) 700ms both; }
+}
+@keyframes site-rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes site-fill { from { clip-path: inset(0 100% 0 0 round var(--radius-pill)); } to { clip-path: inset(0 0 0 0 round var(--radius-pill)); } }
+
+@media (min-width: 900px) {
+  .home-hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: var(--space-14); padding-top: var(--space-10); }
+}
+
+/* ── Home: why their name matters (jamun) ───────────── */
+.why__head { display: grid; gap: var(--space-4); align-items: end; }
+.why__head .lede { max-width: 28rem; }
+.why__title { max-width: 14em; }
+.why__photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-top: var(--space-10); border-radius: var(--radius-xl); background: var(--secondary-divider); }
+.why__steps { margin-top: var(--space-10); }
+.why .steps-3__n { font-size: clamp(40px, 4vw, 56px); margin-bottom: var(--space-4); }
+@media (min-width: 900px) {
+  .why__head { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-14); }
+  .why__photo { aspect-ratio: 21 / 9; }
+  .why__steps { margin-top: var(--space-14); }
+}
+
+/* ── Home: two apps, side by side ───────────────────────
+   Each app on its own stage: lavender for the parent, mint for the child.
+   Subgrid keeps both stages on one line however long the lists run. */
+.duet { display: grid; gap: var(--space-14); }
+.duet__col { display: grid; gap: var(--space-6); align-content: start; min-width: 0; }
+.duet__copy .h3 { margin-bottom: var(--space-5); max-width: 26rem; }
+.duet__stage { display: flex; justify-content: center; align-items: flex-start; height: 420px; padding-top: var(--space-8); }
+@media (max-width: 519px) { .home-hero .hero__cta .nb-btn { flex: 1 1 100%; } }
+.duet__stage .phone { flex-shrink: 0; }
+@media (min-width: 900px) {
+  .duet { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: var(--space-8) var(--space-8); }
+  .duet__col { grid-row: span 2; grid-template-rows: subgrid; gap: var(--space-8); }
+  .duet__stage { height: 540px; padding-top: var(--space-10); }
+}
+/* As each stage scrolls into view its phone settles 32px, tied to scroll,
+   never hidden: where scroll timelines are unsupported the phone is simply there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .duet__stage .phone { animation: site-settle-up linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  }
+}
+@keyframes site-settle-up { from { transform: translateY(32px); } to { transform: none; } }
+
+/* ── Home: what makes Nuberry different, a ruled index ─ */
+.index-split { display: grid; gap: var(--space-10); }
+.index-list { list-style: none; display: grid; gap: var(--space-8) var(--space-8); }
+.index-list__item { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--border-strong); }
+.index-list__item h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.2; }
+.index-list__item p { color: var(--text-muted); max-width: 30rem; }
+.index-list__item .tile__icon { margin-bottom: var(--space-1); }
+@media (min-width: 640px) { .index-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .index-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-14); align-items: start; }
+  .index-split__head { position: sticky; top: calc(var(--header-h) + var(--space-8)); }
+}
+
 /* ── Steps (jamun band) ─────────────────────────────── */
 .steps-3 { list-style: none; display: grid; gap: var(--space-6); margin-top: var(--space-10); counter-reset: s; }
 .steps-3 li { padding-top: var(--space-5); border-top: 1px solid var(--secondary-divider); }
@@ -168,6 +367,11 @@ a.nb-btn { text-decoration: none; }
 .clarity__intro { display: flex; flex-direction: column; gap: var(--space-5); }
 .clarity__intro .lede { margin-top: calc(-1 * var(--space-2)); }
 .fact { display: flex; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); }
+/* Home: the two trust facts as a ruled list, not two more cards. */
+.facts { display: flex; flex-direction: column; margin-top: var(--space-2); }
+.facts .fact { padding: var(--space-5) 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
+.facts .fact:last-child { border-bottom: 1px solid var(--border); }
+.facts .fact .tile__icon { background: var(--secondary); color: var(--on-secondary-accent); }
 .fact h3 { font-family: var(--font-display); font-size: var(--type-heading-size); font-weight: 700; line-height: 1.2; margin-bottom: var(--space-1); }
 .fact p { color: var(--text-muted); font-size: var(--type-body-s-size); line-height: var(--type-body-s-line-height); }
 .faq { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -177,6 +381,15 @@ a.nb-btn { text-decoration: none; }
 /* ── Waitlist ───────────────────────────────────────── */
 .cta-band { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .cta-band .lede { margin: var(--space-3) auto var(--space-6); }
+/* The shared waitlist band: statement left, the email box right on wide
+   screens; one left-aligned column on phones. */
+.cta-band--split { text-align: left; display: grid; gap: var(--space-6); align-items: end; }
+.cta-band--split .lede { margin: var(--space-3) 0 0; }
+.cta-band--split .h2 { max-width: 14em; }
+.cta-band--split .waitlist { max-width: none; }
+@media (min-width: 900px) {
+  .cta-band--split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-14); }
+}
 .waitlist { width: 100%; max-width: 480px; }
 .waitlist__form { display: flex; flex-direction: column; gap: var(--space-3); }
 .waitlist__form .nb-input { min-height: 52px; font-size: 16px; }
@@ -184,6 +397,16 @@ a.nb-btn { text-decoration: none; }
 .waitlist__msg { margin-top: var(--space-3); font-weight: 600; font-size: 15px; }
 .waitlist__msg[data-state="error"] { color: var(--negative); }
 .waitlist__msg[data-state="ok"] { color: var(--positive); }
+/* States. client.js hides the form after a successful sign-up; the display
+   rule above used to override [hidden], so the form stayed on screen. */
+.waitlist__form[hidden] { display: none; }
+.waitlist:has(.waitlist__msg[data-state="error"]:not([hidden])) .nb-input { border-color: var(--negative); }
+.waitlist--on-brand:has(.waitlist__msg[data-state="error"]:not([hidden])) .nb-input { border-color: transparent; box-shadow: inset 0 0 0 2px var(--secondary); }
+.waitlist__msg[data-state="ok"] { font-size: 17px; }
+.waitlist--on-brand .waitlist__msg[data-state="ok"] { display: flex; align-items: center; min-height: 52px; margin-top: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--secondary); color: var(--on-secondary); }
+@media (prefers-reduced-motion: no-preference) {
+  .waitlist__msg:not([hidden]) { animation: site-settle var(--site-dur-ui) var(--site-ease-out); }
+}
 .waitlist--on-brand .nb-input { border-color: transparent; }
 .waitlist--on-brand .waitlist__msg[data-state] { color: var(--on-brand); }
 .waitlist--on-brand .nb-btn:focus-visible { outline-color: var(--focus-on-brand); }
@@ -287,8 +510,16 @@ a.nb-btn { text-decoration: none; }
 .posts { display: grid; gap: var(--space-4); padding-bottom: var(--band-pad); }
 @media (min-width: 720px) { .posts { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1040px) { .posts { grid-template-columns: repeat(3, 1fr); } }
-.post-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text); text-decoration: none; transition: border-color 0.15s; }
-.post-card:hover { border-color: var(--border-strong); }
+.post-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text); text-decoration: none; transition: border-color var(--site-dur-ui) ease, transform var(--site-dur-press) var(--site-ease-out); }
+.post-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.post-card:active { transform: scale(0.99); }
+.post-card__go .nb-icon { transition: transform var(--site-dur-ui) var(--site-ease-out); }
+@media (hover: hover) {
+  .post-card:hover { border-color: var(--border-strong); }
+  .post-card:hover .post-card__go .nb-icon { transform: translateX(3px); }
+}
+.text-link .nb-icon { transition: transform var(--site-dur-ui) var(--site-ease-out); }
+@media (hover: hover) { .text-link[href]:hover .nb-icon { transform: translateX(3px); } }
 .post-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .post-card__read { font-size: var(--type-caption-size); color: var(--text-muted); font-weight: 500; }
 .post-card h2, .post-card h3, .post-card__title { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; }
