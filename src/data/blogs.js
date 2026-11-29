@@ -1,5 +1,123 @@
 export const blogs = [
   {
+    id: 14,
+    slug: 'ppf-account-for-minor',
+    datePublished: '2026-11-30T10:00:00+05:30',
+    title: "PPF for your child: how a minor's account works, and how it compares with mutual funds",
+    seoTitle: 'PPF account for a minor: rules, limits and vs mutual funds | Nuberry',
+    subtitle: "Who can open one, the ₹1.5 lakh limit you share with your own PPF, when the money can come out, what changes at 18, and where a mutual fund fits instead. Checked against the PPF Scheme, 2019 and the October to December 2026 rate.",
+    topic: 'Comparison',
+    readingTime: '9 min',
+    metaDescription: "PPF for a minor explained: who can open it, the shared ₹1.5 lakh limit, loans and withdrawals, the 2024 rule on irregular accounts, and how it compares with mutual funds.",
+    waitlist: {
+      title: 'Doing the mutual fund half in their name?',
+      text: "Nuberry opens a minor folio in your child's name and runs the SIP for you, and gives your child a view of it they can follow as they grow up. Join the waitlist and we'll tell you the day it opens.",
+    },
+    body: [
+      { type: 'paragraph', text: "A PPF account in your child's name is one of the safest places to keep money for them. The government sets the rate, the balance can't fall, and the interest is tax-free. The catch is the rules around it: a deposit limit you share with your own PPF, a 15-year clock that rarely lines up with your child's 18th birthday, and limits on when the money can come out." },
+      { type: 'paragraph', text: "This page covers those rules as they stand today, and where a mutual fund in your child's name does a different job. A disclosure first: Nuberry distributes mutual funds and earns a commission from fund houses on them. We don't offer PPF and earn nothing on it." },
+      {
+        type: 'key_facts', title: 'Key facts',
+        items: [
+          '**Rate:** 7.1% a year for October to December 2026. It has been 7.1% since April 2020, and the government can change it every quarter.',
+          '**Who opens it:** a parent or legal guardian, on behalf of a child of any age under 18. Only one PPF account per child, whichever guardian opens it.',
+          "**Deposits:** ₹500 to ₹1.5 lakh a financial year, in multiples of ₹50. The ₹1.5 lakh counts your own PPF and the account you opened for your child together.",
+          '**Lock-in:** the account matures 15 years after the end of the financial year you open it in. Loans are possible from the 3rd to the 6th year, partial withdrawals from the 7th.',
+          '**At 18:** your child applies to change the account from minor to major and runs it from then on. The account carries on to maturity.',
+          '**Tax:** interest and maturity are tax-free. Your deposits count for the Section 123 deduction (earlier 80C), in the old tax regime only.',
+        ],
+      },
+
+      { type: 'heading', text: 'Who can open a PPF account for a child?' },
+      { type: 'paragraph', text: "A parent, or a legal guardian, can open one on the child's behalf at a post office or an authorised bank. The child can be any age under 18. The guardian runs the account until the child turns 18." },
+      { type: 'paragraph', text: "The PPF Scheme, 2019 allows **only one account per child**, opened by any one guardian. Joint accounts are not allowed. That rule matters more than it used to: since October 2024, a second account for the same child, for example one opened by each parent, is treated as irregular and earns far less (more on that below)." },
+      { type: 'subheading', text: 'What you usually need' },
+      { type: 'bullet_list', items: [
+        "The account opening form (Form 1) and the first deposit of at least ₹500.",
+        "Your child's proof of age, usually a birth certificate, and their Aadhaar if they have one.",
+        "Your own KYC (PAN and Aadhaar) and photographs, as the guardian.",
+        'A nominee. Banks and post offices may ask for slightly different papers, so check with the one you use.',
+      ]},
+
+      { type: 'heading', text: 'How much can you put in?' },
+      { type: 'paragraph', text: "Between ₹500 and ₹1.5 lakh in a financial year. The ₹1.5 lakh is not per account. The scheme says the limit for an individual **includes** their own PPF and the account they opened on behalf of a minor. So if you already put ₹1.5 lakh a year into your own PPF, you can't add more for your child through an account you opened." },
+      { type: 'paragraph', text: "In a two-parent family, this is why it often helps for the parent who uses less of their own PPF limit to be the guardian on the child's account. Miss the ₹500 minimum in a year and the account becomes discontinued. You can revive it by paying ₹50 for each missed year plus the missed deposits." },
+      { type: 'paragraph', text: "Interest is worked out each month on the lowest balance between the 5th and the end of the month, and added once a year in March. So deposits made by the 5th earn interest for that month. A single yearly deposit made by 5 April earns the most." },
+
+      { type: 'heading', text: 'When can the money come out?' },
+      { type: 'paragraph', text: "PPF is built to stay put. Here is what the scheme allows, counted from the end of the financial year in which the account was opened." },
+      { type: 'steps', items: [
+        { title: 'Years 3 to 6: a loan', text: 'Up to 25% of the balance at the end of the second year before the one you apply in. It is repaid within 36 months, at 1% above the PPF rate. On a child\'s account, the guardian applies with a certificate that the loan is for the child\'s benefit.' },
+        { title: 'From year 7: one partial withdrawal a year', text: 'Up to 50% of the balance at the end of the fourth year before, or of the previous year, whichever is lower. On a child\'s account, the guardian applies with a certificate that the money is for the child\'s benefit.' },
+        { title: 'After 5 years: early closure, for set reasons only', text: "For the treatment of a serious illness, for the account holder's higher education with proof of admission, or on a change of residency. The whole account then earns 1% less interest than it otherwise would, from the start." },
+        { title: 'At 15 years: maturity', text: 'The whole balance can be taken out, or the account extended in blocks of five years, with or without fresh deposits.' },
+      ]},
+
+      { type: 'heading', text: "Will it mature when your child turns 18?" },
+      { type: 'paragraph', text: "Usually not, and this catches many parents out. The account matures after 15 full financial years from the end of the year you open it in. Open it in, say, November 2026, and it matures on 1 April 2042, whatever your child's age." },
+      { type: 'bullet_list', items: [
+        '**Opened in the first two years of life:** it usually matures while your child is still a minor, around 16 or 17. You can then close it as guardian or extend it in five-year blocks.',
+        '**Opened around age 2 or 3:** maturity lands close to the 18th birthday.',
+        '**Opened later:** maturity comes after 18, and from 18 your child decides what happens to it.',
+      ]},
+      { type: 'paragraph', text: "If the money is meant for college at 18, check the maturity date before you open the account, not after. If it matures a little late, partial withdrawals from the 7th year and early closure for higher education are the routes in, both with the limits above." },
+
+      { type: 'heading', text: 'What changes when your child turns 18?' },
+      { type: 'paragraph', text: "The account stays the same account. Your child applies to the bank or post office to change its status from minor to major, with their own KYC and signature, and runs it from then on. Deposits they make after that count against their own ₹1.5 lakh limit. The 15-year clock does not restart for a regular account." },
+      { type: 'paragraph', text: "A mutual fund folio in their name goes through a similar change, with a few extra steps: SIPs stop at 18 and the folio is frozen until the change is done. More on that in [The day your child turns 18](/blog/the-day-your-child-turns-18/)." },
+
+      { type: 'heading', text: "How is a child's PPF taxed?" },
+      { type: 'paragraph', text: "The interest and the maturity amount are tax-free. That also means clubbing, which adds income from investments in a child's name to a parent's income until 18, has nothing to tax here. Gains on a mutual fund in your child's name are clubbed, as our [guide to clubbing](/blog/tax-on-investments-in-childs-name-clubbing/) explains." },
+      { type: 'paragraph', text: "Your deposits into your child's PPF count towards the Section 123 deduction of the Income-tax Act, 2025 (the old 80C), within the same ₹1.5 lakh. That deduction exists only in the old regime. The new regime, now the default, has none. Tax rules change. Confirm how they apply to you with a tax professional before acting." },
+
+      { type: 'heading', text: 'What could ₹5,000 a month add up to?' },
+      { type: 'paragraph', text: "Say you put in ₹60,000 a year, by 5 April each year, for 15 years: ₹9 lakh in all. At 7.1% throughout, the account would hold about ₹16.3 lakh at the end, all tax-free. If the rate drifts down to 6.5%, it would be about ₹15.5 lakh." },
+      { type: 'assume', title: 'How these are worked out', text: "One deposit at the start of each financial year, interest added yearly at a constant rate, nothing taken out. The real rate is reset every quarter and applies to the whole balance, so the actual figure will differ. PPF has paid 8.7% (2015-16), 7.9% (2019) and 7.1% (since April 2020). These are assumptions, not promises." },
+
+      { type: 'heading', text: 'PPF vs a mutual fund in your child\'s name' },
+      { type: 'paragraph', text: 'The two do different jobs. The table shows where each stands on the things that decide it.' },
+      { type: 'table', text: true, headers: ['', "PPF in your child's name", "Equity mutual fund in their name"], rows: [
+        ['Return', '7.1% a year (Oct to Dec 2026), reset every quarter', 'Market-linked. No fixed rate, and can be negative'],
+        ['Can it fall in value?', 'No', 'Yes'],
+        ['How much', '₹500 to ₹1.5 lakh a year, shared with your own PPF', 'Usually from ₹100 to ₹500 a month, no maximum'],
+        ['Money out', 'Loan in years 3 to 6, partial withdrawal from year 7, closure early only for set reasons', 'Any time (ELSS: after 3 years)'],
+        ['When it ends', '15 years after the year of opening, then extend or close', 'No end date'],
+        ['Deduction on deposits', 'Within ₹1.5 lakh under Section 123, old regime only', 'None (except ELSS, old regime)'],
+        ['Tax on the return', 'None', "Capital gains tax. Clubbed with a parent's income until 18"],
+        ['At 18', 'Child changes it to major and runs it', 'Child changes the folio from minor to major'],
+      ], caption: 'Sources: Public Provident Fund Scheme, 2019; Ministry of Finance rates for October to December 2026.' },
+      { type: 'paragraph', text: "Over long stretches the history has favoured equity, but not by a fixed margin. In our [18-year SIP study](/blog/sip-from-birth-to-18-what-the-data-shows/), a Nifty 50 SIP ended ahead of PPF after costs and tax in all 113 start months since July 1999. In the unluckiest one it finished only about ₹20,000 ahead on ₹2.16 lakh put in. After inflation, the median equity result bought 1.76 times what went in, and PPF 1.15 times. Past performance is not an indication of future returns." },
+      { type: 'paragraph', text: "That is why many parents use both. PPF holds the part of the goal that must be there, at a known size, whatever markets do. A SIP in the child's name holds the part that has time to ride out bad years and needs to stay flexible. How to split it depends on your income, your tax regime and what else you hold, so this page won't give you a ratio. If you have a daughter under 10, [Sukanya Samriddhi](/blog/sukanya-samriddhi-vs-mutual-funds/) pays more than PPF and is worth a look too. For a pension-style option, see [NPS Vatsalya](/blog/nps-vatsalya-for-your-child/)." },
+
+      { type: 'heading', text: 'What most guides get wrong' },
+      { type: 'subheading', text: '"Minor PPF accounts now earn only 4%"' },
+      { type: 'paragraph', text: "Many reports from 2024 said this, and it isn't what the rule says. The Ministry of Finance's guidelines from 1 October 2024 apply to **irregular** accounts: ones opened against the scheme's rules, such as a second account for the same child, opened by the other parent or a grandparent. Those earn the post office savings rate (4%) until the child turns 18, and their 15 years count from then. A regular account, the only one for that child, earns the normal PPF rate. If your child has two, speak to your bank or post office about which one is the regular account." },
+      { type: 'subheading', text: '"Open one for your child and double your PPF limit"' },
+      { type: 'paragraph', text: "A child's account opened by you shares your ₹1.5 lakh. It adds room to the family's total only when it is opened by a parent who isn't already using their own full limit." },
+      { type: 'subheading', text: '"It will be ready when they turn 18"' },
+      { type: 'paragraph', text: "Only if you open it at the right time. Fifteen years from the end of the year of opening rarely matches an 18th birthday. Work the date out first, as above." },
+
+      { type: 'heading', text: 'Frequently asked questions' },
+      { type: 'faq', items: [
+        { q: 'Can I open a PPF account for my minor child?', a: "Yes. A parent or legal guardian can open one PPF account on behalf of each child under 18, at a post office or an authorised bank, with at least ₹500. Only one account is allowed per child, whichever guardian opens it." },
+        { q: 'Is the ₹1.5 lakh PPF limit separate for my child\'s account?', a: "No. The ₹1.5 lakh a year limit includes your own PPF and the account you opened on behalf of your child. The other parent's own limit is separate." },
+        { q: 'What is the PPF interest rate for a minor account?', a: "The same as any PPF account: 7.1% a year for October to December 2026, reset every quarter. Only irregular accounts, such as a second account for the same child, earn the 4% post office savings rate until the child turns 18." },
+        { q: "What happens to my child's PPF account when they turn 18?", a: "Your child applies to change the account's status from minor to major, with their own KYC, and runs it from then on. The account continues to its maturity date; the 15 years do not restart." },
+        { q: 'Can I take money out of my child\'s PPF before it matures?', a: "A loan is possible from the 3rd to the 6th financial year and one partial withdrawal a year from the 7th, for the child's benefit. Early closure is allowed after 5 years for serious illness, higher education or a change of residency, at 1% less interest." },
+        { q: 'PPF or mutual fund: which is better for my child?', a: "They do different jobs. PPF is tax-free, can't fall and has a fixed lock-in, but its rate is set by the government and can change. An equity mutual fund can return more or less, is taxed, and can be redeemed any time. Many parents use both. See the comparison table on this page." },
+      ]},
+
+      { type: 'heading', text: 'Sources' },
+      { type: 'sources', items: [
+        { label: 'India Post: Public Provident Fund Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Public%20Provident%20Fund%20Scheme%202019%20English.pdf' },
+        { label: 'SBI: Public Provident Fund FAQ (loans and withdrawals)', url: 'https://sbi.bank.in/web/faq-s/faq-public-provident-fund' },
+        { label: 'Outlook Money: small savings rates for October to December 2026 (PPF 7.1%, post office savings 4%)', url: 'https://www.outlookmoney.com/retirement/pension/small-savings-rates-unchanged-ppf-at-710-per-cent-nsc-at-770-per-cent' },
+        { label: 'Business Today: Ministry of Finance guidelines on irregular PPF accounts for minors, from 1 October 2024', url: 'https://www.businesstoday.in/personal-finance/news/story/ppf-rule-change-from-oct-1-these-accounts-for-minors-can-invite-penalty-do-you-have-any-445440-2024-09-11' },
+        { label: 'Section 123, Income-tax Act, 2025 and Schedule XV (deductions, earlier 80C)', url: 'https://easevalue.com/income-tax-act-2025/section-123' },
+      ]},
+    ],
+  },
+  {
     id: 13,
     slug: 'child-plans-vs-mutual-funds',
     datePublished: '2026-11-30T10:00:00+05:30',
