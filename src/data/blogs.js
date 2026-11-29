@@ -870,6 +870,16 @@ export const blogs = [
       { type: 'paragraph', text: 'To unfreeze it, your child, now an adult, needs a PAN, their own KYC and a bank account in their own name. They then submit a change of status form (often called the MAM form) with a cancelled cheque, a nomination form and fresh SIP mandates if they want to continue. Fund houses send a notice before the birthday, but start on the PAN and KYC a few months ahead. More on that day in [The day your child turns 18](/blog/the-day-your-child-turns-18/).' },
       { type: 'paragraph', text: 'After this, the money is fully theirs. You no longer have any say in what they do with it. For most parents that is the point, but it is worth deciding early how and when you will talk to your child about it.' },
 
+      { type: 'heading', text: 'How does a mutual fund compare with other options for your child?' },
+      { type: 'paragraph', text: "A mutual fund in your child's name is one option among several. Each of these pages puts one of them next to a mutual fund, with today's rules:" },
+      { type: 'bullet_list', items: [
+        "[Sukanya Samriddhi vs mutual funds](/blog/sukanya-samriddhi-vs-mutual-funds/): for daughters under 10, a tax-free government rate, with most of the money locked until 21.",
+        "[PPF for your child](/blog/ppf-account-for-minor/): a tax-free government rate for a child of any age, with a 15-year lock-in and a deposit limit you share with your own PPF.",
+        "[NPS Vatsalya for your child](/blog/nps-vatsalya-for-your-child/): a market-linked pension account, with rules on what can come out at 18.",
+        "[Child insurance plans vs mutual funds](/blog/child-plans-vs-mutual-funds/): what a child plan's charges and lock-in cost you, and when a term plan plus a SIP does both jobs better.",
+      ]},
+      { type: 'paragraph', text: "If you are saving for college, start with [how fast education costs rose in your state](/blog/education-inflation-india-by-state/)." },
+
       { type: 'heading', text: 'What most guides get wrong' },
       { type: 'subheading', text: "\"Invest in your child's name to save tax\"" },
       { type: 'paragraph', text: "Not while they're a minor. Clubbing puts the gains straight back into your return, so there is no tax saving before 18. Worse, if you redeem during those years, the child's gains share your single ₹1.25 lakh equity exemption with your own investments. The tax case only starts at 18, when your child files in their own name with their own exemption every year. A corpus built over 16 years can often be withdrawn gradually after 18 with much less tax than if it sat in your name. That is a real benefit, but it is a reason to plan the exit, not a reason to invest." },
@@ -942,7 +952,7 @@ export const blogs = [
         ['Tax on deposits', 'Deduction up to ₹1.5 lakh, old regime only, shared with EPF, PPF and others', 'None, except ELSS in the old regime'],
         ['Tax on the return', 'None', 'Capital gains tax. Clubbed with a parent until 18'],
         ['Who runs it', 'Guardian until 18, then her', 'Guardian until 18, then her'],
-      ], caption: 'Sources: Sukanya Samriddhi Account Scheme, 2019; National Savings Institute rate history to September 2026; Ministry of Finance announcement of 30 September 2026 for October to December 2026.' },
+      ], caption: 'Sources: Sukanya Samriddhi Account Scheme, 2019; National Savings Institute SSY rate history, to October to December 2026.' },
 
       { type: 'heading', text: 'What could ₹5,000 a month add up to in each?' },
       { type: 'paragraph', text: 'Say your daughter is 1. You put ₹5,000 a month into each for 15 years, which is ₹9 lakh paid in. SSY then stops taking deposits and keeps earning until it matures when she is 22. To compare fairly, the mutual fund SIP also stops after 15 years and the money stays invested for the same 21 years.' },
@@ -1001,8 +1011,7 @@ export const blogs = [
       { type: 'heading', text: 'Sources' },
       { type: 'sources', items: [
         { label: 'India Post: Sukanya Samriddhi Account Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf' },
-        { label: 'National Savings Institute (Ministry of Finance): SSY interest rate since inception, to September 2026', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=179' },
-        { label: 'Upstox: SSY rate kept at 8.2% for October to December 2026 (announced 30 September 2026)', url: 'https://upstox.com/news/personal-finance/investing/sukanya-samriddhi-yojana-ssy-account-interest-rate-october-december-2026/article-201150/' },
+        { label: 'National Savings Institute (Ministry of Finance): SSY interest rate since inception, including October to December 2026', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=179' },
         { label: 'Section 123, Income-tax Act, 2025 and Schedule XV (deductions, earlier 80C)', url: 'https://easevalue.com/income-tax-act-2025/section-123' },
         { label: 'ClearTax: Sukanya Samriddhi Yojana rules and tax benefits', url: 'https://cleartax.in/s/sukanya-samriddhi-yojana' },
         { label: 'SEBI: Investment in units of mutual funds in the name of minor through guardian (12 May 2023)', url: 'https://www.sebi.gov.in/legal/circulars/may-2023/investment-in-units-of-mutual-funds-in-the-name-of-minor-through-guardian_71148.html' },
