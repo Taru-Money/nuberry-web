@@ -41,16 +41,16 @@ export const blogs = [
 
       { type: 'heading', text: 'How much can you put in?' },
       { type: 'paragraph', text: "Between ₹500 and ₹1.5 lakh in a financial year. The ₹1.5 lakh is not per account. The scheme says the limit for an individual **includes** their own PPF and the account they opened on behalf of a minor. So if you already put ₹1.5 lakh a year into your own PPF, you can't add more for your child through an account you opened." },
-      { type: 'paragraph', text: "In a two-parent family, this is why it often helps for the parent who uses less of their own PPF limit to be the guardian on the child's account. Miss the ₹500 minimum in a year and the account becomes discontinued. You can revive it by paying ₹50 for each missed year plus the missed deposits." },
+      { type: 'paragraph', text: "In a two-parent family, this is why it often helps for the parent who uses less of their own PPF limit to be the guardian on the child's account. Miss the ₹500 minimum in a year and the account becomes discontinued: no loans or withdrawals until you revive it, by paying a ₹50 fee along with ₹500 for each year missed." },
       { type: 'paragraph', text: "Interest is worked out each month on the lowest balance between the 5th and the end of the month, and added once a year in March. So deposits made by the 5th earn interest for that month. A single yearly deposit made by 5 April earns the most." },
 
       { type: 'heading', text: 'When can the money come out?' },
       { type: 'paragraph', text: "PPF is built to stay put. Here is what the scheme allows, counted from the end of the financial year in which the account was opened." },
       { type: 'steps', items: [
-        { title: 'Years 3 to 6: a loan', text: 'Up to 25% of the balance at the end of the second year before the one you apply in. It is repaid within 36 months, at 1% above the PPF rate. On a child\'s account, the guardian applies with a certificate that the loan is for the child\'s benefit.' },
-        { title: 'From year 7: one partial withdrawal a year', text: 'Up to 50% of the balance at the end of the fourth year before, or of the previous year, whichever is lower. On a child\'s account, the guardian applies with a certificate that the money is for the child\'s benefit.' },
-        { title: 'After 5 years: early closure, for set reasons only', text: "For the treatment of a serious illness, for the account holder's higher education with proof of admission, or on a change of residency. The whole account then earns 1% less interest than it otherwise would, from the start." },
-        { title: 'At 15 years: maturity', text: 'The whole balance can be taken out, or the account extended in blocks of five years, with or without fresh deposits.' },
+        { title: 'Years 3 to 6: a loan', text: 'Up to 25% of the balance at the end of the second year before the one you apply in, one loan at a time. Repay it within 36 months and the interest is 1% a year; after that it is 6%. On a child\'s account, the guardian applies with a certificate that the money is for the child\'s use and welfare.' },
+        { title: 'From year 7: one partial withdrawal a year', text: 'Up to 50% of the balance at the end of the fourth year before, or of the previous year, whichever is lower, once any loan is repaid. On a child\'s account, the guardian applies with the same certificate.' },
+        { title: 'After 5 years: early closure, for set reasons only', text: "For the treatment of a life-threatening illness of the account holder or close family, for the account holder's higher education, or on a change of residency. The guardian can apply on a child's behalf. The account then earns 1% less interest than was credited, from the day it was opened (or, for an extended account, from the start of the current five-year block)." },
+        { title: 'At 15 years: maturity', text: 'The whole balance can be taken out. Or the account can be kept going in blocks of five years: with fresh deposits only if you apply to extend within a year of maturity, or without deposits, earning interest, with one withdrawal a year.' },
       ]},
 
       { type: 'heading', text: "Will it mature when your child turns 18?" },
@@ -60,10 +60,11 @@ export const blogs = [
         '**Opened around age 2 or 3:** maturity lands close to the 18th birthday.',
         '**Opened later:** maturity comes after 18, and from 18 your child decides what happens to it.',
       ]},
+      { type: 'callout', title: 'An example', text: "Meera puts ₹1.5 lakh a year into her own PPF. Her husband Arjun puts in ₹50,000. Their daughter was born in October 2025. If Arjun opens her PPF in November 2026, he can put up to ₹1 lakh a year into it; Meera can't add anything, because her limit is full. That account matures on 1 April 2042, when their daughter is about 16 and a half. If Arjun waits and opens it in April 2028, when she is two and a half, it matures on 1 April 2044, a few months after she turns 18." },
       { type: 'paragraph', text: "If the money is meant for college at 18, check the maturity date before you open the account, not after. If it matures a little late, partial withdrawals from the 7th year and early closure for higher education are the routes in, both with the limits above." },
 
       { type: 'heading', text: 'What changes when your child turns 18?' },
-      { type: 'paragraph', text: "The account stays the same account. Your child applies to the bank or post office to change its status from minor to major, with their own KYC and signature, and runs it from then on. Deposits they make after that count against their own ₹1.5 lakh limit. The 15-year clock does not restart for a regular account." },
+      { type: 'paragraph', text: "The account stays the same account. The account opening form says it is run by the guardian until the child attains majority, and by the child after that. In practice, your child applies to the bank or post office to change its status from minor to major, with their own KYC and signature. Deposits they make after that count against their own ₹1.5 lakh limit. The 15-year clock does not restart for a regular account." },
       { type: 'paragraph', text: "A mutual fund folio in their name goes through a similar change, with a few extra steps: SIPs stop at 18 and the folio is frozen until the change is done. More on that in [The day your child turns 18](/blog/the-day-your-child-turns-18/)." },
 
       { type: 'heading', text: "How is a child's PPF taxed?" },
@@ -103,13 +104,14 @@ export const blogs = [
         { q: 'Is the ₹1.5 lakh PPF limit separate for my child\'s account?', a: "No. The ₹1.5 lakh a year limit includes your own PPF and the account you opened on behalf of your child. The other parent's own limit is separate." },
         { q: 'What is the PPF interest rate for a minor account?', a: "The same as any PPF account: 7.1% a year for October to December 2026, reset every quarter. Only irregular accounts, such as a second account for the same child, earn the 4% post office savings rate until the child turns 18." },
         { q: "What happens to my child's PPF account when they turn 18?", a: "Your child applies to change the account's status from minor to major, with their own KYC, and runs it from then on. The account continues to its maturity date; the 15 years do not restart." },
-        { q: 'Can I take money out of my child\'s PPF before it matures?', a: "A loan is possible from the 3rd to the 6th financial year and one partial withdrawal a year from the 7th, for the child's benefit. Early closure is allowed after 5 years for serious illness, higher education or a change of residency, at 1% less interest." },
+        { q: 'Can I take money out of my child\'s PPF before it matures?', a: "A loan is possible from the 3rd to the 6th financial year and one partial withdrawal a year from the 7th, for the child's benefit. Early closure is allowed after 5 years for a life-threatening illness, higher education or a change of residency, at 1% less interest." },
         { q: 'PPF or mutual fund: which is better for my child?', a: "They do different jobs. PPF is tax-free, can't fall and has a fixed lock-in, but its rate is set by the government and can change. An equity mutual fund can return more or less, is taxed, and can be redeemed any time. Many parents use both. See the comparison table on this page." },
       ]},
 
       { type: 'heading', text: 'Sources' },
       { type: 'sources', items: [
-        { label: 'India Post: Public Provident Fund Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Public%20Provident%20Fund%20Scheme%202019%20English.pdf' },
+        { label: 'India Post: Public Provident Fund Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf' },
+        { label: 'India Post: SB Order 22/2023, amendment to premature closure interest (in force 9 November 2023)', url: 'https://www.indiapost.gov.in/documents/posb/SB22_2023ECE_9187.pdf' },
         { label: 'SBI: Public Provident Fund FAQ (loans and withdrawals)', url: 'https://sbi.bank.in/web/faq-s/faq-public-provident-fund' },
         { label: 'Outlook Money: small savings rates for October to December 2026 (PPF 7.1%, post office savings 4%)', url: 'https://www.outlookmoney.com/retirement/pension/small-savings-rates-unchanged-ppf-at-710-per-cent-nsc-at-770-per-cent' },
         { label: 'Business Today: Ministry of Finance guidelines on irregular PPF accounts for minors, from 1 October 2024', url: 'https://www.businesstoday.in/personal-finance/news/story/ppf-rule-change-from-oct-1-these-accounts-for-minors-can-invite-penalty-do-you-have-any-445440-2024-09-11' },
