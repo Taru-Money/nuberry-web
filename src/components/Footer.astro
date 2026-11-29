@@ -25,7 +25,7 @@ const socialPaths = {
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
       <a href="/eula/">EULA</a>
-      <a href={`mailto:${CONTACT_EMAIL}`}>Contact: {CONTACT_EMAIL}</a>
+      <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
     </nav>
     <ul class="site-footer__social" aria-label="Nuberry on social media">
       {SOCIAL_LINKS.map((s) => (
@@ -45,6 +45,7 @@ const socialPaths = {
     <p>
       Nuberry is a brand of {COMPANY.legalName}, an AMFI-registered mutual fund distributor.
       ARN: {COMPANY.arn}. CIN: {COMPANY.cin}. Registered office: {COMPANY.address}.
+      Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
     </p>
     <p>{RISK_DISCLAIMER} Nuberry does not guarantee returns.</p>
     <p>App screens are illustrative. Figures are examples, not returns or projections.</p>
