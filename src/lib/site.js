@@ -15,7 +15,7 @@ export const COMPANY = {
 
 // Public contact inbox shown in the footer and on the editorial policy.
 // The privacy policy's grievance contact uses the same inbox.
-export const CONTACT_EMAIL = 'akshay@nuberry.in'
+export const CONTACT_EMAIL = 'contact@nuberry.in'
 
 // Waitlist API (the existing Render backend). Its CORS allow-list must
 // include https://nuberry.in and https://www.nuberry.in, or every form fails.
