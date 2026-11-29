@@ -56,16 +56,16 @@ export const blogs = [
         'Life cover is usually around 10 times the annual premium, so about ₹10 lakh.',
       ]},
       { type: 'subheading', text: "Option B: a term plan for the parent, plus a SIP in the child's name" },
-      // AKSHAY: replace ₹15,000 with the real figure from 2 or 3 current term quotes (30-year-old non-smoker, ₹1 crore) before merging.
+      // Term premium: 8 online quotes, Nov 2026, 30-year-old non-smoker, ₹1 crore cover to age 45. Year-2-onwards prices ran ₹7,540 to ₹10,013, middle about ₹7,980.
       { type: 'bullet_list', items: [
-        'About ₹15,000 a year buys a term plan with ₹1 crore of cover (an assumption; get a real quote for your age and health).',
-        'The other ₹85,000 a year goes into an equity mutual fund SIP: ₹12.75 lakh invested.',
-        'At an assumed 8% a year, that would be about ₹24.9 lakh at 18, or about ₹23.6 lakh after tax if it is all sold at once.',
-        'At an assumed 10% a year, it would be about ₹29.7 lakh, or about ₹27.7 lakh after tax.',
+        'About ₹8,000 a year buys a term plan with ₹1 crore of cover until age 45 (the middle of online quotes for a 30-year-old non-smoker in November 2026; get a real quote for your age and health).',
+        'The other ₹92,000 a year goes into an equity mutual fund SIP: ₹13.8 lakh invested.',
+        'At an assumed 8% a year, that would be about ₹27.0 lakh at 18, or about ₹25.5 lakh after tax if it is all sold at once.',
+        'At an assumed 10% a year, it would be about ₹32.2 lakh, or about ₹30.0 lakh after tax.',
         'Life cover is ₹1 crore, 10 times more than Option A.',
       ]},
       { type: 'assume', title: 'How these are worked out', text: 'Premiums and SIP amounts paid once a year at the start of each year for 15 years, compounded yearly at the stated rate. Tax in Option B is long-term equity gains at 12.5% above ₹1.25 lakh, in one go; selling in parts across a few years after the child turns 18 would cut it further. These rates are assumptions, not promises. Equity funds can and do lose money.' },
-      { type: 'paragraph', text: "**What this shows:** even at a modest 8%, Option B ends up roughly level with the best case for the child plan, with ten times the life cover and no lock-in. At 10% it pulls clearly ahead. The child plan comes out ahead only if markets do badly for 15 years in a row, and that is the risk you are paying insurance charges to avoid." },
+      { type: 'paragraph', text: "**What this shows:** even at a modest 8%, Option B ends up slightly ahead of the child plan's best case, by about ₹0.8 lakh after tax, with ten times the life cover and no lock-in. At 10% the gap is over ₹5 lakh. The child plan comes out ahead only if markets do badly for 15 years in a row, and that is the risk you are paying insurance charges to avoid." },
 
       { type: 'heading', text: 'Child plan vs term plan + mutual funds, side by side' },
       { type: 'table', headers: ['', 'Traditional child plan', 'ULIP child plan', "Term plan + SIP in child's name"], rows: [
