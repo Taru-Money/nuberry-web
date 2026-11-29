@@ -1000,7 +1000,7 @@ export const blogs = [
 
       { type: 'heading', text: 'Sources' },
       { type: 'sources', items: [
-        { label: 'India Post: Sukanya Samriddhi Account Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf' },
+        { label: 'India Post: Sukanya Samriddhi Account Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf' },
         { label: 'National Savings Institute (Ministry of Finance): SSY interest rate since inception, to September 2026', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=179' },
         { label: 'Upstox: SSY rate kept at 8.2% for October to December 2026 (announced 30 September 2026)', url: 'https://upstox.com/news/personal-finance/investing/sukanya-samriddhi-yojana-ssy-account-interest-rate-october-december-2026/article-201150/' },
         { label: 'Section 123, Income-tax Act, 2025 and Schedule XV (deductions, earlier 80C)', url: 'https://easevalue.com/income-tax-act-2025/section-123' },
