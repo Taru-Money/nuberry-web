@@ -536,9 +536,8 @@ button.tc-row-toggle:focus-visible { outline: 2px solid var(--focus); outline-of
 .author__posts { padding-bottom: var(--band-pad); }
 .author__posts .h3 { margin-bottom: var(--space-5); }
 .author__posts .posts { padding-bottom: 0; }
-/* Home page guides: two cards side by side on wide screens. */
+/* Home page guides: the pillar and the two studies, three across on wide screens. */
 #guides .posts { padding-bottom: 0; }
-@media (min-width: 1040px) { #guides .posts { grid-template-columns: repeat(2, 1fr); } }
 .section-more { margin-top: var(--space-6); }
 @media (min-width: 720px) {
   .author { grid-template-columns: 200px 1fr; }
