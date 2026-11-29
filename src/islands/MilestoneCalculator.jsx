@@ -72,7 +72,7 @@ function Range({ min, max, step, value, onChange, label }) {
 }
 
 export default function MilestoneCalculator() {
-  const [mode, setMode] = useState('fv')
+  const [mode, setMode] = useState('sip')
   const [age, setAge] = useState(4)
   const [amount, setAmount] = useState(5000)
   const [target, setTarget] = useState(2500000)
@@ -128,8 +128,8 @@ export default function MilestoneCalculator() {
           <div className="ask__body">
             <h2 className="ask__q">What do you want to work out?</h2>
             <div className="seg" role="group" aria-label="Choose what to calculate">
-              <button type="button" aria-pressed={mode === 'fv'} onClick={() => setMode('fv')}>What will it be worth?</button>
               <button type="button" aria-pressed={mode === 'sip'} onClick={() => setMode('sip')}>How much should I invest?</button>
+              <button type="button" aria-pressed={mode === 'fv'} onClick={() => setMode('fv')}>What will it be worth?</button>
             </div>
           </div>
         </div>
