@@ -110,11 +110,12 @@ export const blogs = [
       { type: 'paragraph', text: "For how a folio in your child's name works, read [Mutual funds for your child: the complete guide](/blog/mutual-funds-for-your-child/). For the scheme parents most often compare with a mutual fund, see [Sukanya Samriddhi vs mutual funds](/blog/sukanya-samriddhi-vs-mutual-funds/), and for tax before 18, [how clubbing works](/blog/tax-on-investments-in-childs-name-clubbing/)." },
 
       { type: 'heading', text: 'Sources' },
-      // AKSHAY: swap the HDFC Life source for an Income Tax Department or IRDAI page if you find one, and confirm the ULIP lock-in and discontinued-fund rule against current IRDAI regulations.
+      // ULIP lock-in and discontinued-fund rule checked 29 Nov 2026 against Axis Max Life, HDFC Life and Canara HSBC Life explainers; all three agree.
       { type: 'sources', items: [
-        { label: 'HDFC Life: ULIP maturity proceeds and the ₹2.5 lakh premium limit', url: 'https://www.hdfclife.com/insurance-knowledge-centre/investment-for-future-planning/ulip-maturity-proceeds-taxed' },
+        { label: 'Income Tax Department: CBDT Circular 2 of 2022 on the ₹2.5 lakh ULIP premium limit (section 10(10D))', url: 'https://www.incometaxindia.gov.in/documents/20117/6507196/Circular-2-2022.pdf/6cf1f962-b169-d11b-b497-f010205c5f68?t=1762868627258' },
         { label: 'Business Today: tax on life insurance policies from 1 April 2023 (₹5 lakh premium limit)', url: 'https://www.businesstoday.in/personal-finance/tax/story/heres-all-you-need-to-know-about-the-taxability-of-life-insurance-policies-from-april-1-394677-2023-08-18' },
         { label: "Business Standard: traditional plans' 4 to 6% internal rate of return", url: 'https://www.business-standard.com/finance/personal-finance/early-in-the-tenure-of-non-linked-policy-you-don-t-like-surrender-it-124041100852_1.html' },
+        { label: 'Axis Max Life: what happens if you stop paying ULIP premiums (discontinued policy fund and the 5-year lock-in)', url: 'https://www.axismaxlife.com/blog/investments/what-happens-if-i-stop-paying-my-ulip-premium' },
         { label: 'Business Today: new IRDAI surrender value rules from 1 October 2024', url: 'https://www.businesstoday.in/personal-finance/insurance/story/new-irdai-rules-life-insurance-policyholders-to-get-higher-early-exit-payouts-from-today-448264-2024-10-01' },
         { label: 'Morningstar India: ULIP charges and the 1.35% fund management cap', url: 'https://morningstar.in/posts/28760/5-ulip-charges-you-must-know.aspx' },
       ]},
