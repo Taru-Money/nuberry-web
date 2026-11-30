@@ -88,6 +88,8 @@ The 18-year SIP study's numbers come from `src/data/sip18.json` (per ₹1,000 a 
 
 ## Analytics
 
+**Currently off.** `ANALYTICS.enabled` is `false` in `src/lib/site.js` (decided 29 Nov 2026, to revisit at launch), so none of the three load anywhere. Flip it to `true` to restore everything below.
+
 Google Ads, GA4 and the Meta pixel load only when `location.hostname` is `nuberry.in`, so local builds and Netlify previews never fire events. Calls are queued at once, but the vendor scripts are fetched only on the first interaction (pointer, key, scroll, touch) or 3.5s after `load`, whichever comes first, so they never compete with the page. IDs live in `ANALYTICS` in `src/lib/site.js`; GA4 is skipped while `ga4Id` is null.
 
 GA4 events (send them through `window.nbTrack(name, params)`, never call `gtag` directly):

@@ -15,7 +15,7 @@ export const COMPANY = {
 
 // Public contact inbox shown in the footer and on the editorial policy.
 // The privacy policy's grievance contact uses the same inbox.
-export const CONTACT_EMAIL = 'akshay@nuberry.in'
+export const CONTACT_EMAIL = 'contact@nuberry.in'
 
 // Waitlist API (the existing Render backend). Its CORS allow-list must
 // include https://nuberry.in and https://www.nuberry.in, or every form fails.
@@ -42,9 +42,7 @@ export const EDITORIAL_POLICY_PATH = '/editorial-policy/'
 
 // AMFI's distributor search. Visitors enter ARN 367667 to see our registration.
 export const AMFI_REGISTRATION_URL = 'https://www.amfiindia.com/locate-distributor'
-// Disclosures page removed 6 Nov 2026 for a rewrite. Set to '/disclosures/'
-// again when src/pages/disclosures.astro is back; About links to it when set.
-export const DISCLOSURES_URL = null
+export const DISCLOSURES_URL = '/disclosures/'
 export const GRIEVANCE_PATH = '/grievance/'
 export const SEBI_SCORES_URL = 'https://scores.sebi.gov.in/'
 export const SMART_ODR_URL = 'https://smartodr.in/'
@@ -55,10 +53,17 @@ export const SOCIAL_LINKS = [
 ]
 export const ORG_PROFILES = [
   'https://www.crunchbase.com/organization/nuberry-4525',
+  'https://maps.google.com/?cid=16643146653906727640', // Google Business Profile
+  'https://x.com/nuberry_in',
+  'https://wellfound.com/company/nuberry_in',
+  'https://www.pinterest.com/nuberryin/',
 ]
 // Ads and pixel IDs carried over from taru.money. They only load on the
 // production host, so previews and local builds never fire events.
 export const ANALYTICS = {
+  // Off until launch (decided 29 Nov 2026): no GA4, Google Ads or Meta pixel loads anywhere.
+  // Set to true to turn all three back on; the IDs below are kept for that.
+  enabled: false,
   productionHosts: ['nuberry.in', 'www.nuberry.in'],
   googleAdsId: 'AW-18172166013',
   googleAdsLeadConversion: 'AW-18172166013/aC8FCKyqn7YcEP3-lNlD',

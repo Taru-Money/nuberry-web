@@ -1,0 +1,44 @@
+---
+// Static SVG bar chart for the education inflation study: how much education
+// costs went up each year from 2013 to 2025, by state, whole state (rural and
+// urban together). One bar per state, fastest at the top, All India marked in a
+// second colour and in bold. Built at compile time from src/data/eduInflation.json,
+// no JS. Two layouts (wide and phone); CSS shows one.
+import data from '../data/eduInflation.json'
+
+const C = Object.fromEntries(data.cols.map((c: string, i: number) => [c, i]))
+const rows = data.rows.map((r: any[]) => ({ state: r[C.state], edu: r[C.edu] }))
+const XMAX = 7
+const pct = (v: number) => `${v.toLocaleString('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+const short: Record<string, string> = { 'Jammu & Kashmir': 'J&K', 'Himachal Pradesh': 'Himachal', 'Madhya Pradesh': 'Madhya Pr.', 'Andhra Pradesh': 'Andhra Pr.', 'Uttar Pradesh': 'Uttar Pr.', 'West Bengal': 'W. Bengal' }
+
+const layouts = [
+  { cls: 'educ__svg--wide', W: 720, rowH: 24, bar: 14, m: { top: 8, right: 56, bottom: 8, left: 140 }, name: (s: string) => s },
+  { cls: 'educ__svg--narrow', W: 360, rowH: 22, bar: 13, m: { top: 8, right: 48, bottom: 8, left: 84 }, name: (s: string) => short[s] ?? s },
+].map((L) => {
+  const iw = L.W - L.m.left - L.m.right
+  const H = L.m.top + rows.length * L.rowH + L.m.bottom
+  const x = (v: number) => (v / XMAX) * iw
+  const y = (i: number) => L.m.top + i * L.rowH
+  return { ...L, iw, H, x, y }
+})
+const s = data.summary
+const aria = `Bar chart of 22 states and All India. From ${s.window}, education costs went up between ${pct(s.lowest[1])} a year (${s.lowest[0]}) and ${pct(s.highest[1])} a year (${s.highest[0]}). All India: ${pct(s.all_india_edu)} a year.`
+---
+<figure class="educ">
+  <figcaption class="educ__title">How much education costs went up each year, 2013 to 2025</figcaption>
+  <p class="educ__sub">Average rise per year, whole state. All India first, then states from fastest to slowest.</p>
+  {layouts.map((L) => (
+    <svg class={`educ__svg ${L.cls}`} viewBox={`0 0 ${L.W} ${L.H}`} role="img" aria-label={aria}>
+      {rows.map((r, i) => (
+        <g class={r.state === 'All India' ? 'educ__row educ__row--all' : 'educ__row'}>
+          <title>{`${r.state}: ${pct(r.edu)} a year`}</title>
+          <text class="educ__name" x={L.m.left - 10} y={L.y(i) + L.rowH / 2 + 4} text-anchor="end">{L.name(r.state)}</text>
+          <rect class="educ__bar" x={L.m.left} y={L.y(i) + (L.rowH - L.bar) / 2} width={L.x(r.edu)} height={L.bar} rx="3" />
+          <text class="educ__val" x={L.m.left + L.x(r.edu) + 6} y={L.y(i) + L.rowH / 2 + 4}>{pct(r.edu)}</text>
+        </g>
+      ))}
+    </svg>
+  ))}
+  <p class="educ__src">Source: Ministry of Statistics (MoSPI), Consumer Price Index for education. Analysis: Nuberry.</p>
+</figure>

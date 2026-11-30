@@ -32,10 +32,12 @@ const jsonLd = [
     })),
   },
 ]
-// The long guides, linked from the homepage so search engines (and parents) find them.
+// The pillar guide and our two original studies, linked from the homepage so search engines,
+// AI tools and reporters see the research first.
 const guides = [
   'mutual-funds-for-your-child',
-  'sukanya-samriddhi-vs-mutual-funds',
+  'education-inflation-india-by-state',
+  'sip-from-birth-to-18-what-the-data-shows',
 ].map(getBlogBySlug)
 const why = [
   { n: '01', t: 'Their name', d: "The investment is made in your child's name." },
@@ -157,7 +159,7 @@ const different = [
           <span class="tile__icon"><Icon name="receipt-indian-rupee" /></span>
           <div>
             <h3>Free for parents</h3>
-            <p>No subscription and no account fee. We earn a trail commission from the fund house, paid out of the fund's expense ratio.</p>
+            <p>No subscription and no account fee. We earn a trail commission from the fund house, paid out of the fund's expense ratio. <a href="/disclosures/">How we are paid</a></p>
           </div>
         </div>
       </div>
@@ -175,8 +177,8 @@ const different = [
   <section class="band reveal" id="guides">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2">Guides for parents investing in a child's name</h2>
-        <p class="lede">Documents, tax, and what changes at 18, checked against SEBI, AMFI and income tax rules.</p>
+        <h2 class="h2">Guides and research for parents investing in a child's name</h2>
+        <p class="lede">Documents, tax and what changes at 18, checked against SEBI, AMFI and income tax rules. Plus our own studies, built on official data.</p>
       </div>
       <div class="posts">
         {guides.map((g) => (
@@ -187,11 +189,11 @@ const different = [
             </span>
             <h3>{g.title}</h3>
             <p>{g.subtitle}</p>
-            <span class="post-card__go">Read the guide<Icon name="arrow-right" /></span>
+            <span class="post-card__go">{g.topic === 'Research' ? 'Read the study' : 'Read the guide'}<Icon name="arrow-right" /></span>
           </a>
         ))}
       </div>
-      <p class="section-more"><a class="text-link" href="/blog/">All guides<Icon name="arrow-right" /></a></p>
+      <p class="section-more"><a class="text-link" href="/blog/">All guides and studies<Icon name="arrow-right" /></a></p>
     </div>
   </section>
 

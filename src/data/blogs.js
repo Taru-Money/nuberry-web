@@ -1,5 +1,356 @@
 export const blogs = [
   {
+    id: 14,
+    slug: 'ppf-account-for-minor',
+    datePublished: '2026-11-30T10:00:00+05:30',
+    title: "PPF for your child: how a minor's account works, and how it compares with mutual funds",
+    seoTitle: 'PPF account for a minor: rules, limits and vs mutual funds | Nuberry',
+    subtitle: "Who can open one, the ₹1.5 lakh limit you share with your own PPF, when the money can come out, what changes at 18, and where a mutual fund fits instead. Checked against the PPF Scheme, 2019 and the October to December 2026 rate.",
+    topic: 'Comparison',
+    readingTime: '9 min',
+    metaDescription: "PPF for a minor explained: who can open it, the shared ₹1.5 lakh limit, loans and withdrawals, the 2024 rule on irregular accounts, and how it compares with mutual funds.",
+    waitlist: {
+      title: 'Doing the mutual fund half in their name?',
+      text: "Nuberry opens a minor folio in your child's name and runs the SIP for you, and gives your child a view of it they can follow as they grow up. Join the waitlist and we'll tell you the day it opens.",
+    },
+    body: [
+      { type: 'paragraph', text: "A PPF account in your child's name is one of the safest places to keep money for them. The government sets the rate, the balance can't fall, and the interest is tax-free. The catch is the rules around it: a deposit limit you share with your own PPF, a 15-year clock that rarely lines up with your child's 18th birthday, and limits on when the money can come out." },
+      { type: 'paragraph', text: "This page covers those rules as they stand today, and where a mutual fund in your child's name does a different job. A disclosure first: Nuberry distributes mutual funds and earns a commission from fund houses on them. We don't offer PPF and earn nothing on it." },
+      {
+        type: 'key_facts', title: 'Key facts',
+        items: [
+          '**Rate:** 7.1% a year for October to December 2026. It has been 7.1% since April 2020 ([National Savings Institute](https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178)), and the government can change it every quarter.',
+          '**Who opens it:** a parent or legal guardian, on behalf of a child of any age under 18. Only one PPF account per child, whichever guardian opens it.',
+          "**Deposits:** ₹500 to ₹1.5 lakh a financial year, in multiples of ₹50. The ₹1.5 lakh counts your own PPF and the account you opened for your child together.",
+          '**Lock-in:** the account matures 15 years after the end of the financial year you open it in. Loans are possible from the 3rd to the 6th year, partial withdrawals from the 7th.',
+          '**At 18:** your child applies to change the account from minor to major and runs it from then on. The account carries on to maturity.',
+          '**Tax:** interest and maturity are tax-free. Your deposits count for the Section 123 deduction (earlier 80C), in the old tax regime only.',
+        ],
+      },
+
+      { type: 'heading', text: 'Who can open a PPF account for a child?' },
+      { type: 'paragraph', text: "A parent, or a legal guardian, can open one on the child's behalf at a post office or an authorised bank. The child can be any age under 18. The guardian runs the account until the child turns 18." },
+      { type: 'paragraph', text: "The PPF Scheme, 2019 allows **only one account per child**, opened by any one guardian. Joint accounts are not allowed. That rule matters more than it used to: since October 2024, a second account for the same child, for example one opened by each parent, is treated as irregular and earns far less (more on that below)." },
+      { type: 'subheading', text: 'What you usually need' },
+      { type: 'bullet_list', items: [
+        "The account opening form (Form 1) and the first deposit of at least ₹500.",
+        "Your child's proof of age, usually a birth certificate, and their Aadhaar if they have one.",
+        "Your own KYC (PAN and Aadhaar) and photographs, as the guardian.",
+        'A nominee. Banks and post offices may ask for slightly different papers, so check with the one you use.',
+      ]},
+
+      { type: 'heading', text: 'How much can you put in?' },
+      { type: 'paragraph', text: "Between ₹500 and ₹1.5 lakh in a financial year. The ₹1.5 lakh is not per account. The scheme says the limit for an individual **includes** their own PPF and the account they opened on behalf of a minor. So if you already put ₹1.5 lakh a year into your own PPF, you can't add more for your child through an account you opened." },
+      { type: 'paragraph', text: "In a two-parent family, this is why it often helps for the parent who uses less of their own PPF limit to be the guardian on the child's account. Miss the ₹500 minimum in a year and the account becomes discontinued: no loans or withdrawals until you revive it, by paying a ₹50 fee along with ₹500 for each year missed." },
+      { type: 'paragraph', text: "Interest is worked out each month on the lowest balance between the 5th and the end of the month, and added once a year in March. So deposits made by the 5th earn interest for that month. A single yearly deposit made by 5 April earns the most." },
+
+      { type: 'heading', text: 'When can the money come out?' },
+      { type: 'paragraph', text: "PPF is built to stay put. Here is what the scheme allows, counted from the end of the financial year in which the account was opened." },
+      { type: 'steps', items: [
+        { title: 'Years 3 to 6: a loan', text: 'Up to 25% of the balance at the end of the second year before the one you apply in, one loan at a time. Repay it within 36 months and the interest is 1% a year; after that it is 6%. On a child\'s account, the guardian applies with a certificate that the money is for the child\'s use and welfare.' },
+        { title: 'From year 7: one partial withdrawal a year', text: 'Up to 50% of the balance at the end of the fourth year before, or of the previous year, whichever is lower, once any loan is repaid. On a child\'s account, the guardian applies with the same certificate.' },
+        { title: 'After 5 years: early closure, for set reasons only', text: "For the treatment of a life-threatening illness of the account holder or close family, for the account holder's higher education, or on a change of residency. The guardian can apply on a child's behalf. The account then earns 1% less interest than was credited, from the day it was opened (or, for an extended account, from the start of the current five-year block)." },
+        { title: 'At 15 years: maturity', text: 'The whole balance can be taken out. Or the account can be kept going in blocks of five years: with fresh deposits only if you apply to extend within a year of maturity, or without deposits, earning interest, with one withdrawal a year.' },
+      ]},
+
+      { type: 'heading', text: "Will it mature when your child turns 18?" },
+      { type: 'paragraph', text: "Usually not, and this catches many parents out. The account matures after 15 full financial years from the end of the year you open it in. Open it in, say, November 2026, and it matures on 1 April 2042, whatever your child's age." },
+      { type: 'bullet_list', items: [
+        '**Opened in the first two years of life:** it usually matures while your child is still a minor, around 16 or 17. You can then close it as guardian or extend it in five-year blocks.',
+        '**Opened around age 2 or 3:** maturity lands close to the 18th birthday.',
+        '**Opened later:** maturity comes after 18, and from 18 your child decides what happens to it.',
+      ]},
+      { type: 'callout', title: 'An example', text: "Meera puts ₹1.5 lakh a year into her own PPF. Her husband Arjun puts in ₹50,000. Their daughter was born in October 2025. If Arjun opens her PPF in November 2026, he can put up to ₹1 lakh a year into it; Meera can't add anything, because her limit is full. That account matures on 1 April 2042, when their daughter is about 16 and a half. If Arjun waits and opens it in April 2028, when she is two and a half, it matures on 1 April 2044, a few months after she turns 18." },
+      { type: 'paragraph', text: "If the money is meant for college at 18, check the maturity date before you open the account, not after. If it matures a little late, partial withdrawals from the 7th year and early closure for higher education are the routes in, both with the limits above." },
+
+      { type: 'heading', text: 'What changes when your child turns 18?' },
+      { type: 'paragraph', text: "The account stays the same account. The account opening form says it is run by the guardian until the child attains majority, and by the child after that. In practice, your child applies to the bank or post office to change its status from minor to major, with their own KYC and signature. Deposits they make after that count against their own ₹1.5 lakh limit. The 15-year clock does not restart for a regular account." },
+      { type: 'paragraph', text: "A mutual fund folio in their name goes through a similar change, with a few extra steps: SIPs stop at 18 and the folio is frozen until the change is done. More on that in [The day your child turns 18](/blog/the-day-your-child-turns-18/)." },
+
+      { type: 'heading', text: "How is a child's PPF taxed?" },
+      { type: 'paragraph', text: "The interest and the maturity amount are tax-free. That also means clubbing, which adds income from investments in a child's name to a parent's income until 18, has nothing to tax here. Gains on a mutual fund in your child's name are clubbed, as our [guide to clubbing](/blog/tax-on-investments-in-childs-name-clubbing/) explains." },
+      { type: 'paragraph', text: "Your deposits into your child's PPF count towards the Section 123 deduction of the Income-tax Act, 2025 (the old 80C), within the same ₹1.5 lakh. That deduction exists only in the old regime. The new regime, now the default, has none. Tax rules change. Confirm how they apply to you with a tax professional before acting." },
+
+      { type: 'heading', text: 'What could ₹5,000 a month add up to?' },
+      { type: 'paragraph', text: "Say you put in ₹60,000 a year, by 5 April each year, for 15 years: ₹9 lakh in all. At 7.1% throughout, the account would hold about ₹16.3 lakh at the end, all tax-free. If the rate drifts down to 6.5%, it would be about ₹15.5 lakh." },
+      { type: 'assume', title: 'How these are worked out', text: "One deposit at the start of each financial year, interest added yearly at a constant rate, nothing taken out. The real rate is reset every quarter and applies to the whole balance, so the actual figure will differ. PPF has paid 8.7% (2015-16), 7.9% (2019) and 7.1% (since April 2020). These are assumptions, not promises." },
+
+      { type: 'heading', text: 'PPF vs a mutual fund in your child\'s name' },
+      { type: 'paragraph', text: 'The two do different jobs. The table shows where each stands on the things that decide it.' },
+      { type: 'table', text: true, headers: ['', "PPF in your child's name", "Equity mutual fund in their name"], rows: [
+        ['Return', '7.1% a year (Oct to Dec 2026), reset every quarter', 'Market-linked. No fixed rate, and can be negative'],
+        ['Can it fall in value?', 'No', 'Yes'],
+        ['How much', '₹500 to ₹1.5 lakh a year, shared with your own PPF', 'Usually from ₹100 to ₹500 a month, no maximum'],
+        ['Money out', 'Loan in years 3 to 6, partial withdrawal from year 7, closure early only for set reasons', 'Any time (ELSS: after 3 years)'],
+        ['When it ends', '15 years after the year of opening, then extend or close', 'No end date'],
+        ['Deduction on deposits', 'Within ₹1.5 lakh under Section 123, old regime only', 'None (except ELSS, old regime)'],
+        ['Tax on the return', 'None', "Capital gains tax. Clubbed with a parent's income until 18"],
+        ['At 18', 'Child changes it to major and runs it', 'Child changes the folio from minor to major'],
+      ], caption: 'Sources: Public Provident Fund Scheme, 2019; National Savings Institute PPF rate history.' },
+      { type: 'paragraph', text: "Over long stretches the history has favoured equity, but not by a fixed margin. In our [18-year SIP study](/blog/sip-from-birth-to-18-what-the-data-shows/), a Nifty 50 SIP ended ahead of PPF after costs and tax in all 113 start months since July 1999. In the unluckiest one it finished only about ₹20,000 ahead on ₹2.16 lakh put in. After inflation, the median equity result bought 1.76 times what went in, and PPF 1.15 times. Past performance is not an indication of future returns." },
+      { type: 'paragraph', text: "That is why many parents use both. PPF holds the part of the goal that must be there, at a known size, whatever markets do. A SIP in the child's name holds the part that has time to ride out bad years and needs to stay flexible. How to split it depends on your income, your tax regime and what else you hold, so this page won't give you a ratio. If you have a daughter under 10, [Sukanya Samriddhi](/blog/sukanya-samriddhi-vs-mutual-funds/) pays more than PPF and is worth a look too. For a pension-style option, see [NPS Vatsalya](/blog/nps-vatsalya-for-your-child/)." },
+
+      { type: 'heading', text: 'What most guides get wrong' },
+      { type: 'subheading', text: '"Minor PPF accounts now earn only 4%"' },
+      { type: 'paragraph', text: "Many reports from 2024 said this, and it isn't what the rule says. The Ministry of Finance's guidelines from 1 October 2024 apply to **irregular** accounts: ones opened against the scheme's rules, such as a second account for the same child, opened by the other parent or a grandparent. Those earn the post office savings rate (4%) until the child turns 18, and their 15 years count from then. A regular account, the only one for that child, earns the normal PPF rate. If your child has two, speak to your bank or post office about which one is the regular account." },
+      { type: 'subheading', text: '"Open one for your child and double your PPF limit"' },
+      { type: 'paragraph', text: "A child's account opened by you shares your ₹1.5 lakh. It adds room to the family's total only when it is opened by a parent who isn't already using their own full limit." },
+      { type: 'subheading', text: '"It will be ready when they turn 18"' },
+      { type: 'paragraph', text: "Only if you open it at the right time. Fifteen years from the end of the year of opening rarely matches an 18th birthday. Work the date out first, as above." },
+
+      { type: 'heading', text: 'Frequently asked questions' },
+      { type: 'faq', items: [
+        { q: 'Can I open a PPF account for my minor child?', a: "Yes. A parent or legal guardian can open one PPF account on behalf of each child under 18, at a post office or an authorised bank, with at least ₹500. Only one account is allowed per child, whichever guardian opens it." },
+        { q: 'Is the ₹1.5 lakh PPF limit separate for my child\'s account?', a: "No. The ₹1.5 lakh a year limit includes your own PPF and the account you opened on behalf of your child. The other parent's own limit is separate." },
+        { q: 'What is the PPF interest rate for a minor account?', a: "The same as any PPF account: 7.1% a year for October to December 2026, reset every quarter. Only irregular accounts, such as a second account for the same child, earn the 4% post office savings rate until the child turns 18." },
+        { q: "What happens to my child's PPF account when they turn 18?", a: "Your child applies to change the account's status from minor to major, with their own KYC, and runs it from then on. The account continues to its maturity date; the 15 years do not restart." },
+        { q: 'Can I take money out of my child\'s PPF before it matures?', a: "A loan is possible from the 3rd to the 6th financial year and one partial withdrawal a year from the 7th, for the child's benefit. Early closure is allowed after 5 years for a life-threatening illness, higher education or a change of residency, at 1% less interest." },
+        { q: 'PPF or mutual fund: which is better for my child?', a: "They do different jobs. PPF is tax-free, can't fall and has a fixed lock-in, but its rate is set by the government and can change. An equity mutual fund can return more or less, is taxed, and can be redeemed any time. Many parents use both. See the comparison table on this page." },
+      ]},
+
+      { type: 'heading', text: 'Sources' },
+      { type: 'sources', items: [
+        { label: 'India Post: Public Provident Fund Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf' },
+        { label: 'India Post: SB Order 22/2023, amendment to premature closure interest (in force 9 November 2023)', url: 'https://www.indiapost.gov.in/documents/posb/SB22_2023ECE_9187.pdf' },
+        { label: 'SBI: Public Provident Fund FAQ (loans and withdrawals)', url: 'https://sbi.bank.in/web/faq-s/faq-public-provident-fund' },
+        { label: 'National Savings Institute (Ministry of Finance): PPF interest rate history', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178' },
+        { label: 'Business Today: Ministry of Finance guidelines on irregular PPF accounts for minors, from 1 October 2024', url: 'https://www.businesstoday.in/personal-finance/news/story/ppf-rule-change-from-oct-1-these-accounts-for-minors-can-invite-penalty-do-you-have-any-445440-2024-09-11' },
+        { label: 'Section 123, Income-tax Act, 2025 and Schedule XV (deductions, earlier 80C)', url: 'https://easevalue.com/income-tax-act-2025/section-123' },
+      ]},
+    ],
+  },
+  {
+    id: 13,
+    slug: 'child-plans-vs-mutual-funds',
+    datePublished: '2026-11-30T10:00:00+05:30',
+    title: "Child insurance plans vs mutual funds: what you're actually paying for",
+    seoTitle: 'Child insurance plans vs mutual funds | Nuberry',
+    subtitle: 'A child plan bundles life cover and investing in one policy. Here is what that costs, and when a term plan plus a SIP does both jobs better.',
+    topic: 'Comparison',
+    readingTime: '8 min',
+    metaDescription: 'A child plan bundles life cover and investing. Here is what the charges, lock-ins and tax rules cost you, and when a term plan plus a SIP does better.',
+    body: [
+      { type: 'paragraph', text: "A child insurance plan does two jobs at once: it insures the parent and invests for the child. For most families, a separate term insurance plan plus a mutual fund SIP does both jobs better, because you get more cover for less money and your investment isn't eaten by charges or locked in. The child plan's one real advantage, a premium waiver if the parent dies, is something a large enough term plan already covers." },
+      { type: 'paragraph', text: "That doesn't mean every child plan is a mistake. If you already hold one, stopping it can cost you more than continuing. This page explains what you're paying for, and how to decide either way." },
+      { type: 'callout', title: "Nuberry doesn't sell insurance", text: 'We are a mutual fund distributor. This page names no insurer or plan, and it is general information, not advice on your policy.' },
+      {
+        type: 'key_facts', title: 'Key facts',
+        items: [
+          'A child plan is a life insurance policy on the parent. It comes as a ULIP (market-linked) or a traditional endowment or money-back plan (guaranteed or bonus-based).',
+          'Most traditional plans return 4 to 6% a year over the whole term.',
+          'ULIPs carry several charges. The fund management charge alone can be up to 1.35% a year, and premium allocation and mortality charges come on top.',
+          'ULIPs have a 5-year lock-in. Traditional plans pay little if you exit in the first few years.',
+          "The maturity payout is tax-free only if your yearly premium isn't too high. For ULIPs bought since 1 February 2021, your premiums across all such ULIPs must stay within ₹2.5 lakh a year. For traditional plans bought since 1 April 2023, the limit is ₹5 lakh a year across all such policies. Above that, the payout is taxed. A ₹1 lakh a year child plan is well within both.",
+          "A term plan for the parent plus a SIP in the child's name gives far higher cover and keeps the money flexible.",
+        ],
+      },
+
+      { type: 'heading', text: 'What is a child plan, really?' },
+      { type: 'paragraph', text: 'A child plan is a life insurance policy where the parent is insured and the child is the beneficiary. It is sold for a goal (college, a wedding), with payouts timed to that age. There are two kinds, and they work very differently.' },
+      { type: 'subheading', text: 'Traditional child plans (endowment or money-back)' },
+      { type: 'bullet_list', items: [
+        'You pay a fixed premium. The insurer promises a guaranteed amount, sometimes plus bonuses, at set ages.',
+        'The return is low because the insurer invests mostly in safe debt and keeps a margin. Most traditional plans have an internal rate of return of 4 to 6% a year over 20 to 30 years.',
+        'Exiting early is costly. Surrender value now starts after the first policy year if a full year\'s premium is paid, under IRDAI rules in force since 1 October 2024, but in the early years it is still well below what you paid.',
+      ]},
+      { type: 'subheading', text: 'ULIP child plans (market-linked)' },
+      { type: 'bullet_list', items: [
+        'Your premium buys units in equity or debt funds run by the insurer, after charges are taken out.',
+        "There is a 5-year lock-in. You can't withdraw before that.",
+        'Returns depend on the market, like a mutual fund, but with insurance charges deducted along the way.',
+      ]},
+      { type: 'table', caption: 'Where the money goes in a ULIP. GST applies on top of these charges. A mutual fund has one cost, its expense ratio, already reflected in the NAV.', headers: ['Charge', 'What it pays for', "How it's taken"], rows: [
+        ['Premium allocation', 'Distributor commission and set-up costs', 'A cut from each premium before it is invested, highest in the early years'],
+        ['Mortality', 'The life cover on the parent', 'Monthly, by cancelling units; rises with age and cover'],
+        ['Policy administration', 'Servicing the policy', 'Monthly, by cancelling units'],
+        ['Fund management', 'Running the fund', 'Daily from the fund value, capped at 1.35% a year'],
+        ['Premium waiver rider', 'Paying future premiums if the parent dies', 'Extra charge, often built into child plans'],
+      ]},
+
+      { type: 'heading', text: 'A worked example: ₹1 lakh a year for 15 years' },
+      { type: 'paragraph', text: 'A parent aged 30 has a 3-year-old and can set aside ₹1 lakh a year until the child turns 18. Here are two ways to use it. All returns are assumptions, not projections, and are shown at more than one rate.' },
+      { type: 'subheading', text: 'Option A: a traditional child plan' },
+      { type: 'bullet_list', items: [
+        '₹1 lakh a year goes into the policy for 15 years: ₹15 lakh paid in.',
+        'At an assumed 4 to 6% a year, the payout at 18 would be roughly ₹20.8 lakh to ₹24.7 lakh, tax-free within the limits above.',
+        'Life cover is usually around 10 times the annual premium, so about ₹10 lakh.',
+      ]},
+      { type: 'subheading', text: "Option B: a term plan for the parent, plus a SIP in the child's name" },
+      // Term premium: 8 online quotes, Nov 2026, 30-year-old non-smoker, ₹1 crore cover to age 45. Year-2-onwards prices ran ₹7,540 to ₹10,013, middle about ₹7,980.
+      { type: 'bullet_list', items: [
+        'About ₹8,000 a year buys a term plan with ₹1 crore of cover until age 45 (the middle of online quotes for a 30-year-old non-smoker in November 2026; get a real quote for your age and health).',
+        'The other ₹92,000 a year goes into an equity mutual fund SIP: ₹13.8 lakh invested.',
+        'At an assumed 8% a year, that would be about ₹27.0 lakh at 18, or about ₹25.5 lakh after tax if it is all sold at once.',
+        'At an assumed 10% a year, it would be about ₹32.2 lakh, or about ₹30.0 lakh after tax.',
+        'Life cover is ₹1 crore, 10 times more than Option A.',
+      ]},
+      { type: 'assume', title: 'How these are worked out', text: 'Premiums and SIP amounts paid once a year at the start of each year for 15 years, compounded yearly at the stated rate. Tax in Option B is long-term equity gains at 12.5% above ₹1.25 lakh, in one go; selling in parts across a few years after the child turns 18 would cut it further. These rates are assumptions, not promises. Equity funds can and do lose money.' },
+      { type: 'paragraph', text: "**What this shows:** even at a modest 8%, Option B ends up slightly ahead of the child plan's best case, by about ₹0.8 lakh after tax, with ten times the life cover and no lock-in. At 10% the gap is over ₹5 lakh. The child plan comes out ahead only if markets do badly for 15 years in a row, and that is the risk you are paying insurance charges to avoid." },
+
+      { type: 'heading', text: 'Child plan vs term plan + mutual funds, side by side' },
+      { type: 'table', headers: ['', 'Traditional child plan', 'ULIP child plan', "Term plan + SIP in child's name"], rows: [
+        ['Typical return', '4 to 6% a year', 'Market-linked, minus insurance charges', "Market-linked, minus the fund's expense ratio"],
+        ['Life cover', 'Usually about 10x the annual premium', 'Usually about 10x the annual premium', 'As much as you buy; ₹1 crore is common'],
+        ['If the parent dies', 'Insurer pays future premiums (premium waiver) and the plan continues', 'Same, if the waiver is included', 'Term plan pays the family a lump sum; the SIP can continue from it'],
+        ['Lock-in', 'Costly to exit in early years', '5 years', 'None (ELSS has 3 years)'],
+        ['Charges', 'Built into the low return, not shown', 'Premium allocation, mortality, admin, fund management, GST', 'Expense ratio only'],
+        ['Tax on maturity', 'Tax-free if all such policies bought since 1 Apr 2023 together cost ₹5 lakh a year or less', 'Tax-free if all your ULIPs bought since 1 Feb 2021 together cost ₹2.5 lakh a year or less; above that, gains are taxed', "Long-term equity gains taxed at 12.5% above ₹1.25 lakh a year; after 18, in the child's own hands"],
+        ['Flexibility', 'Fixed premium for the full term', 'Can switch funds; premium fixed', 'Pause, increase or stop the SIP any time'],
+        ['Who owns it', 'Policy is on the parent', 'Policy is on the parent', "Folio is in the child's name"],
+      ]},
+      { type: 'paragraph', text: "The premium waiver is the one feature a term plan doesn't copy directly. A term plan large enough to cover the remaining SIPs as well as the family's other needs does the same job, and usually for less." },
+
+      { type: 'heading', text: 'Already holding a child plan?' },
+      { type: 'paragraph', text: "Don't stop paying on impulse. Exiting has costs too, and the right answer depends on how far into the policy you are. You have three options." },
+      { type: 'steps', items: [
+        { title: 'Continue', text: 'This often makes sense if you are more than halfway through a traditional plan. Most of its costs are already paid, and the rest of the term earns its guaranteed rate.' },
+        { title: 'Make it paid-up', text: 'Stop paying premiums and keep a reduced sum assured until maturity. Your policy document gives the formula.' },
+        { title: 'Surrender', text: "Take the surrender value now. Under IRDAI rules in force since 1 October 2024, a special surrender value is payable once a full year's premium has been paid, but in the early years it is often well below what you've put in. For a ULIP still inside its 5-year lock-in, the money moves to a discontinued fund and is paid out only after the lock-in ends." },
+      ]},
+      { type: 'paragraph', text: "**How to decide:** ask your insurer for the current surrender value and paid-up value in writing. Compare them with what you'd have if you invested the same money elsewhere for the remaining years. Whatever you choose, buy a term plan first if you don't already have enough cover. Never cancel a policy before the new cover is active." },
+      { type: 'callout', title: 'General information, not advice', text: "Nuberry doesn't sell insurance. For a decision on a specific policy, speak to a SEBI-registered investment adviser or a licensed insurance adviser." },
+
+      // AKSHAY: voice pass. Rewrite this section in your own words; the argument is below, the opinions should be yours.
+      { type: 'heading', text: 'What most guides get wrong' },
+      { type: 'subheading', text: 'They compare returns and skip the cover' },
+      { type: 'paragraph', text: "Most comparisons put a child plan's return next to a mutual fund's and stop. The bigger gap is protection. A child plan with ₹1 lakh a year of premium usually insures the parent for about ₹10 lakh. That doesn't replace even two years of a family's income. Spending the same money as a term plan plus a SIP gets roughly ₹1 crore of cover. If the point is to protect the child's future, the cover is what matters." },
+      { type: 'subheading', text: "The name suggests the child owns it, but they don't" },
+      { type: 'paragraph', text: "A \"child plan\" is a policy on the parent. The child is the beneficiary, not the owner. A mutual fund folio opened in a minor's name belongs to the child from the first instalment." },
+      { type: 'subheading', text: 'They plan with a frightening cost target' },
+      { type: 'paragraph', text: "A target built on costs rising 10% a year can push parents towards bigger premiums than they need. Official data puts education inflation across India at about 5% a year from 2013 to 2025, and it varies by state: see [how fast education costs rose in your state](/blog/education-inflation-india-by-state/). Start from a realistic number, add a buffer you choose, then decide how much protection and how much investment you need." },
+
+      { type: 'heading', text: 'Frequently asked questions' },
+      { type: 'faq', items: [
+        { q: 'Is a child insurance plan a good investment?', a: 'As an investment, usually not. Traditional plans return 4 to 6% a year, and ULIPs carry insurance charges on top of fund costs. Its strength is the premium waiver, which a large enough term plan also covers.' },
+        { q: 'What is the premium waiver benefit?', a: 'If the insured parent dies, the insurer pays the remaining premiums and the plan continues to maturity. A term plan pays a lump sum instead, which the family can use to keep investing.' },
+        { q: 'Is the maturity amount from a child plan tax-free?', a: 'Only within limits. ULIPs issued from 1 February 2021 are tax-free at maturity if your total ULIP premium stays within ₹2.5 lakh a year. Traditional policies issued from 1 April 2023 are tax-free if your total premium stays within ₹5 lakh a year. Death benefits are generally tax-free. Tax rules change, so confirm with a tax professional.' },
+        { q: "Can I invest in a mutual fund in my child's name instead?", a: "Yes. You open a folio in your child's name, with you as guardian, and start a SIP. The child doesn't need a PAN. See our guide to mutual funds for your child." },
+        { q: 'Should I surrender my existing child plan?', a: 'Not automatically. Get the surrender and paid-up values from your insurer, compare them with the alternative, and make sure you have term cover in place before you exit anything.' },
+      ]},
+      { type: 'paragraph', text: "For how a folio in your child's name works, read [Mutual funds for your child: the complete guide](/blog/mutual-funds-for-your-child/). For the scheme parents most often compare with a mutual fund, see [Sukanya Samriddhi vs mutual funds](/blog/sukanya-samriddhi-vs-mutual-funds/), and for tax before 18, [how clubbing works](/blog/tax-on-investments-in-childs-name-clubbing/)." },
+
+      { type: 'heading', text: 'Sources' },
+      // ULIP lock-in and discontinued-fund rule checked 29 Nov 2026 against Axis Max Life, HDFC Life and Canara HSBC Life explainers; all three agree.
+      { type: 'sources', items: [
+        { label: 'Income Tax Department: CBDT Circular 2 of 2022 on the ₹2.5 lakh ULIP premium limit (section 10(10D))', url: 'https://www.incometaxindia.gov.in/documents/20117/6507196/Circular-2-2022.pdf/6cf1f962-b169-d11b-b497-f010205c5f68?t=1762868627258' },
+        { label: 'Business Today: tax on life insurance policies from 1 April 2023 (₹5 lakh premium limit)', url: 'https://www.businesstoday.in/personal-finance/tax/story/heres-all-you-need-to-know-about-the-taxability-of-life-insurance-policies-from-april-1-394677-2023-08-18' },
+        { label: "Business Standard: traditional plans' 4 to 6% internal rate of return", url: 'https://www.business-standard.com/finance/personal-finance/early-in-the-tenure-of-non-linked-policy-you-don-t-like-surrender-it-124041100852_1.html' },
+        { label: 'Axis Max Life: what happens if you stop paying ULIP premiums (discontinued policy fund and the 5-year lock-in)', url: 'https://www.axismaxlife.com/blog/investments/what-happens-if-i-stop-paying-my-ulip-premium' },
+        { label: 'Business Today: new IRDAI surrender value rules from 1 October 2024', url: 'https://www.businesstoday.in/personal-finance/insurance/story/new-irdai-rules-life-insurance-policyholders-to-get-higher-early-exit-payouts-from-today-448264-2024-10-01' },
+        { label: 'Morningstar India: ULIP charges and the 1.35% fund management cap', url: 'https://morningstar.in/posts/28760/5-ulip-charges-you-must-know.aspx' },
+      ]},
+    ],
+  },
+  {
+    id: 12,
+    slug: 'education-inflation-india-by-state',
+    datePublished: '2026-11-30T10:00:00+05:30',
+    title: 'How fast are education costs rising in your state?',
+    seoTitle: 'Education inflation in India by state, 2013 to 2025 | Nuberry',
+    subtitle: "We looked at 13 years of the government's official price data for 22 states. Education costs went up between 2.7% and 6.5% a year, depending on where you live.",
+    topic: 'Research',
+    readingTime: '6 min',
+    metaDescription: "Official government data for 22 states: education costs in India went up 2.7% to 6.5% a year from 2013 to 2025. See your state's number.",
+    waitlist: {
+      title: 'Saving for their education?',
+      text: "Nuberry opens a mutual fund folio in your child's name and runs the SIP for you, with a goal built on numbers like these. Join the waitlist and we'll tell you the day it opens.",
+    },
+    dataset: {
+      doi: '10.5281/zenodo.24601339',
+      name: 'Education Inflation in India by State, 2013 to 2025 (CPI Education Sub-group, Derived Annual Rates)',
+      description: "Average yearly change in MoSPI's Consumer Price Index (base 2012=100) for Education, for 22 states and All India, rural, urban and combined, 2013 to 2025, compared with the general index; the latest year-on-year change from the 2024=100 series; and an education index by state rebased to 2013=100.",
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      temporalCoverage: '2013-01/2026-10',
+      keywords: ['education inflation', 'consumer price index', 'India', 'states', 'school fees', 'education planning'],
+      files: ['/data/education-inflation-study/nuberry-education-inflation-by-state-2013-2025.csv', '/data/education-inflation-study/nuberry-education-index-by-state-2013-equals-100.csv'],
+    },
+    body: [
+      // AKSHAY: rewrite these two paragraphs in your own voice.
+      { type: 'paragraph', text: "When you plan for your child's education, one number decides a lot: how fast costs will go up each year. Get it too low and you fall short. Get it too high and the goal can look impossible." },
+      { type: 'paragraph', text: "The government tracks this every month, state by state. We looked at 13 years of that data, from 2013 to 2025. Across India, education costs went up about 5.0% a year. But it depends a lot on where you live: from 6.5% a year in Andhra Pradesh to 2.7% in Delhi." },
+      {
+        type: 'key_facts', title: 'What the data shows',
+        items: [
+          '**Across India, education costs went up about 5.0% a year** from 2013 to 2025. Something that cost ₹1 lakh in 2013 cost about ₹1.80 lakh in 2025.',
+          '**That is about the same pace as everyday prices**, which went up 4.9% a year.',
+          '**Your state matters.** Fastest: Andhra Pradesh (6.5%), Telangana (6.4%), Tamil Nadu (5.8%). Slowest: Delhi (2.7%), Maharashtra (3.7%), Chhattisgarh (3.9%).',
+          '**School and college fees went up the fastest**, about 5.1% a year. Tuition and coaching went up 4.3%, books and stationery 4.1%.',
+          '**In the last 12 months** (to October 2026), education costs across India went up 4.0%.',
+        ],
+      },
+      { type: 'callout', title: 'Where do these numbers come from?', text: "Every month, the Ministry of Statistics and Programme Implementation (MoSPI) checks the prices of hundreds of everyday things, from vegetables to school fees, in towns and villages across India. This is called the Consumer Price Index, or CPI. It is the same data behind the inflation figure you hear on the news. Inside it is a separate number just for education: school and college fees, tuition and coaching, books and stationery. That is the number we used." },
+
+      { type: 'heading', text: 'How fast did education costs go up in your state?' },
+      { type: 'paragraph', text: 'Choose your state to see its number.' },
+      { type: 'edu_picker', id: 'your-state' },
+
+      {
+        type: 'caution', title: 'Before you use these numbers',
+        items: [
+          '**It is an average.** It mixes government and private schools and colleges. A premium private school or a professional college can go up much faster than your state\'s number.',
+          '**It does not include studying abroad.** Foreign university fees are not part of this data.',
+          '**It looks back, not forward.** These numbers show what happened from 2013 to 2025. Costs in the future can go up faster or slower.',
+        ],
+      },
+
+      { type: 'heading', text: 'All 22 states side by side' },
+      { type: 'edu_chart' },
+      { type: 'table', caption: 'Average rise in education costs and in everyday prices each year, 2013 to 2025, whole state. Last 12 months: October 2025 to October 2026. Source: MoSPI Consumer Price Index. Analysis: Nuberry.', headers: ['State', 'Education costs, rise a year', 'Everyday prices, rise a year', 'Last 12 months'], rows: [["**All India**", "5.0%", "4.9%", "4.0%"], ["Andhra Pradesh", "6.5%", "5.0%", "7.2%"], ["Telangana", "6.4%", "5.2%", "5.9%"], ["Tamil Nadu", "5.8%", "5.2%", "8.0%"], ["Haryana", "5.7%", "4.9%", "3.7%"], ["Jammu & Kashmir", "5.6%", "5.5%", "3.4%"], ["Punjab", "5.6%", "4.6%", "4.0%"], ["Rajasthan", "5.5%", "4.8%", "3.0%"], ["Kerala", "5.4%", "5.6%", "4.5%"], ["Madhya Pradesh", "5.2%", "4.8%", "3.5%"], ["Karnataka", "5.2%", "5.1%", "1.3%"], ["Odisha", "5.1%", "4.9%", "2.1%"], ["Assam", "5.0%", "5.0%", "2.6%"], ["Himachal Pradesh", "4.9%", "4.4%", "1.9%"], ["Jharkhand", "4.8%", "4.6%", "4.2%"], ["Uttar Pradesh", "4.7%", "4.8%", "3.1%"], ["West Bengal", "4.5%", "5.0%", "1.6%"], ["Bihar", "4.5%", "4.6%", "2.3%"], ["Gujarat", "4.4%", "4.6%", "4.8%"], ["Uttarakhand", "4.3%", "4.9%", "2.1%"], ["Chhattisgarh", "3.9%", "4.5%", "2.4%"], ["Maharashtra", "3.7%", "4.8%", "3.5%"], ["Delhi", "2.7%", "4.0%", "10.1%"]] },
+      { type: 'paragraph', text: "**Which states are not included?** MoSPI publishes a separate education number for 22 states only. Goa, the north-eastern states other than Assam (Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim and Tripura) and the union territories (Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Ladakh, Lakshadweep and Puducherry) are not covered. Delhi and Jammu and Kashmir are." },
+
+      { type: 'heading', text: 'Which education costs went up the most?' },
+      { type: 'paragraph', text: 'The education number is made of five parts. Here is how each one moved across India. These start in 2014, the first year MoSPI published them separately.' },
+      { type: 'table', caption: 'All India, average rise a year, 2014 to 2025. Source: MoSPI Consumer Price Index. Analysis: Nuberry.', headers: ['What you pay for', 'Rise a year'], rows: [
+        ['School and college fees', '5.1%'],
+        ['Private tuition and coaching', '4.3%'],
+        ['Books', '4.1%'],
+        ['Stationery and photocopying', '4.1%'],
+        ['Other costs, such as online courses', '4.1%'],
+      ]},
+      { type: 'paragraph', text: "MoSPI has also started splitting education by level. In the 12 months to October 2026, pre-school and primary school (up to class 5) went up 4.9% across India, secondary school (class 6 to 12) 4.4% and college 3.6%." },
+
+      { type: 'heading', text: 'What happened in the last 12 months?' },
+      { type: 'paragraph', text: "Across India, education costs went up 4.0% in the 12 months to October 2026. A few states moved far from their usual pace. Delhi went up 10.1%, after being the slowest state for 12 years. Tamil Nadu went up 8.0% and Andhra Pradesh 7.2%. Karnataka went up just 1.3%. A single year can jump around a lot, so the 13-year number is the better guide for long-term planning." },
+
+      // AKSHAY: this section is where your own view goes. Rewrite it in your voice.
+      { type: 'heading', text: 'What this means for your planning' },
+      { type: 'paragraph', text: "Start with your own state's number. A parent in Hyderabad and a parent in Mumbai saw very different rises over the same 12 years, so one national figure can be off for your family. But treat it as a starting point, not a prediction: states that rose fastest from 2013 to 2019 were often not the fastest from 2019 to 2025." },
+      { type: 'paragraph', text: "Then think about the kind of education you are planning for. Many plans use 10% a year as a safe buffer. If your child may go for a private professional degree or study abroad, a higher number like that can make sense, because those costs are not well covered by this data. It helps to know which part of your number comes from the data and which part is a buffer you chose." },
+
+      { type: 'heading', text: 'Frequently asked questions' },
+      { type: 'faq', items: [
+        { q: 'What is the education inflation rate in India?', a: "According to the government's Consumer Price Index, education costs in India went up about 5.0% a year from 2013 to 2025. In the 12 months to October 2026, they went up 4.0%." },
+        { q: 'Which state has the highest education inflation?', a: 'From 2013 to 2025, education costs went up fastest in Andhra Pradesh (6.5% a year), Telangana (6.4%) and Tamil Nadu (5.8%), and slowest in Delhi (2.7%), Maharashtra (3.7%) and Chhattisgarh (3.9%).' },
+        { q: 'Is 10% education inflation realistic?', a: 'Across India the official data shows about 5% a year from 2013 to 2025, and no state averaged more than 6.5%. Many plans still use 10% as a buffer, which can make sense for costly courses such as private professional degrees or study abroad that this data does not cover well.' },
+        { q: 'How much have school fees gone up in India?', a: 'School and college fees went up about 5.1% a year across India from 2014 to 2025, the fastest of all education costs. Individual schools can be very different from this average.' },
+        { q: 'What are CPI and MoSPI?', a: "MoSPI is the Ministry of Statistics and Programme Implementation, the government department that publishes India's official statistics. CPI, the Consumer Price Index, is its monthly measure of how prices change for things households buy, including a separate measure for education." },
+        { q: 'Why is my state not in the list?', a: 'MoSPI publishes a separate education number for 22 states only. Goa, most north-eastern states (all except Assam) and the union territories are not covered.' },
+      ]},
+
+      {
+        type: 'data_download', id: 'data', source: 'data:education-inflation-study',
+        title: 'Get the data',
+        text: 'The numbers for every state, including towns and villages separately, the education cost level for each year, and a note on how we worked it out. Free to use with credit to Nuberry and a link to this page.',
+        files: [
+          { path: '/data/education-inflation-study/nuberry-education-inflation-by-state-2013-2025.csv', label: 'Education inflation by state', note: 'Every state, whole state, towns and villages' },
+          { path: '/data/education-inflation-study/nuberry-education-index-by-state-2013-equals-100.csv', label: 'Education cost level by year', note: 'Each state, 2013 to 2025 (2013 = 100)' },
+          { path: '/data/education-inflation-study/README.txt', label: 'How we worked it out', note: 'The method behind every number' },
+        ],
+      },
+      { type: 'callout', title: 'Cite this study', text: "Kumar, A. (2026). Education Inflation Across Indian States, 2013 to 2025: Data and Code, version 1.0. Zenodo. [doi.org/10.5281/zenodo.24601339](https://doi.org/10.5281/zenodo.24601339). The archived copy holds the same data, a README, the analysis code and extra robustness checks, under a CC BY 4.0 licence." },
+
+      { type: 'heading', text: 'How we worked it out' },
+      { type: 'paragraph', text: "We took MoSPI's monthly education price data for each state from 2013 to 2025, and its general price data for comparison. For each year we averaged the 12 months, then worked out the average rise per year between 2013 and 2025. \"Whole state\" means towns and villages together, the way MoSPI combines them. The last-12-months figures come from MoSPI's newer price series, which started in 2025. The full method and the code are in the download files and in our public code repository." },
+      { type: 'paragraph', text: "If you have read our [18-year SIP study](/blog/sip-from-birth-to-18-what-the-data-shows/), it found education costs went up about 5.5% a year. That study covered 2011 to 2026, which includes two years of higher inflation that this one leaves out. To plan with your own numbers, try the [SIP calculator](/calculator/), or read our [guide to mutual funds for your child](/blog/mutual-funds-for-your-child/)." },
+
+      { type: 'heading', text: 'Sources' },
+      { type: 'sources', items: [
+        { label: 'MoSPI eSankhyiki: Consumer Price Index data', url: 'https://esankhyiki.mospi.gov.in/macroindicators?product=cpi' },
+        { label: 'PIB: first release of the new Consumer Price Index series (12 February 2026)', url: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026212787501.pdf' },
+      ]},
+    ],
+  },
+  {
     id: 11,
     slug: 'nps-vatsalya-for-your-child',
     datePublished: '2026-11-18T18:00:00+05:30',
@@ -59,8 +410,8 @@ export const blogs = [
         ['10%', '₹24.3 lakh', '₹19.4 lakh', '₹4.9 lakh'],
         ['12%', '₹29.9 lakh', '₹23.9 lakh', '₹6.0 lakh'],
       ], caption: 'Value of ₹5,000 a month for 15 years from age 1, ₹9 lakh paid in, left invested to 18. Before tax and charges.' },
-      { type: 'assume', title: 'How these are worked out', text: 'Contributions at the start of each month for 15 years, compounded monthly at the stated rate, then left invested for two more years. No partial withdrawals. Charges are left out; they are low in NPS but not zero. These rates are assumptions, not promises. Market-linked returns can be higher or lower than this, and can be negative over short periods. Try your own numbers in the [SIP calculator](/calculator/).' },
-      { type: 'paragraph', text: "Look at the last column. The ₹8 lakh line is low for anyone saving seriously. At ₹5,000 a month and 10% a year, the balance crosses ₹8 lakh in under nine years. To stay under it at 18 on the same return and timeline, you would need to keep contributions to about ₹1,600 a month. Above that, a slice of the money becomes a pension for an 18-year-old, or the whole balance moves into regular NPS." },
+      { type: 'assume', title: 'How these are worked out', text: 'Contributions at the start of each month for 15 years, compounded monthly at the monthly equivalent of the stated yearly rate, then left invested for two more years. No partial withdrawals. Charges are left out; they are low in NPS but not zero. These rates are assumptions, not promises. Market-linked returns can be higher or lower than this, and can be negative over short periods. Try your own numbers in the [SIP calculator](/calculator/).' },
+      { type: 'paragraph', text: "Look at the last column. The ₹8 lakh line is low for anyone saving seriously. At ₹5,000 a month and 10% a year, the balance crosses ₹8 lakh in under nine years. To stay under it at 18 on the same return and timeline, you would need to keep contributions to about ₹1,650 a month. Above that, a slice of the money becomes a pension for an 18-year-old, or the whole balance moves into regular NPS." },
 
       { type: 'heading', text: 'How is NPS Vatsalya taxed?' },
       { type: 'subheading', text: 'When you pay in' },
@@ -68,9 +419,9 @@ export const blogs = [
       { type: 'subheading', text: 'While it stays invested' },
       { type: 'paragraph', text: "Gains inside the NPS account are not taxed year by year. That matters for a child's account, because gains you take from a mutual fund in your child's name are clubbed with your income until 18 and taxed at your rates. The details are in our [guide to clubbing](/blog/tax-on-investments-in-childs-name-clubbing/)." },
       { type: 'subheading', text: 'When money comes out' },
-      { type: 'paragraph', text: "Partial withdrawals within the 25% limit are tax-free in both regimes. At exit, the NPS Trust's FAQ says a lump sum of up to 60% of the balance is tax-free and the amount used to buy an annuity is not taxed at that point. It does not spell out how the slice between 60% and 80% is taxed, and annuity income is taxable when it is paid. Tax rules change. Confirm how they apply to you with a tax professional before acting." },
+      { type: 'paragraph', text: "Partial withdrawals within the 25% limit are tax-free in both regimes. At exit, the NPS Trust's FAQ says a lump sum of up to 60% of the balance is tax-free and the amount used to buy an annuity is not taxed at that point. The tax exemption covers only 60%, and the 2026 Budget did not extend it, so the slice between 60% and 80% is expected to be taxed as your child's income at their slab rate. Annuity income is taxable when it is paid. Tax rules change. Confirm how they apply to you with a tax professional before acting." },
 
-      { type: 'heading', text: 'NPS Vatsalya vs PPF vs mutual funds' },
+      { type: 'heading', text: 'NPS Vatsalya vs PPF (Public Provident Fund) vs mutual funds' },
       { type: 'paragraph', text: 'The three suit different jobs. The table shows where each one stands on the things that decide it.' },
       { type: 'table', text: true, headers: ['', 'NPS Vatsalya', 'PPF in your child\'s name', 'Equity mutual fund in their name'], rows: [
         ['Return', 'Market-linked, not guaranteed', '7.1% a year (Oct to Dec 2026), set every quarter', 'Market-linked, not guaranteed'],
@@ -83,13 +434,14 @@ export const blogs = [
       ], caption: 'Sources: NPS Vatsalya Scheme Guidelines 2025 (PIB, 13 January 2026); NPS Trust FAQ on NPS Vatsalya (updated 16 June 2026); National Savings Institute PPF rules; small savings rates for October to December 2026.' },
 
       { type: 'heading', text: 'NPS Vatsalya or PPF: which is better for a child?' },
+      { type: 'paragraph', text: '**Short answer:** PPF suits money you want certain and free to use at 18. NPS Vatsalya suits long-term growth, if you are comfortable with part of it staying a pension. Here is how the numbers compare.' },
       { type: 'paragraph', text: 'Run the same ₹5,000 a month for 15 years through PPF at today\'s 7.1%, and it comes to about ₹18.7 lakh by 18 if you leave it in after the deposits stop. All of it is tax-free, none of it can fall, and none of it has to buy an annuity. That beats NPS Vatsalya at 8% on what your child can actually take out (₹15.9 lakh), and loses to it at 10% or more, before any tax on the NPS side.' },
       { type: 'paragraph', text: 'PPF has its own limits. The ₹1.5 lakh a year cap covers your own PPF and your child\'s together, the rate can be cut in any quarter, and the account runs on its own 15-year clock. NPS Vatsalya has no cap and much more equity, but it decides what the money can be used for at 18. If you want certainty and freedom at 18, PPF is the simpler tool. If you want long-term growth and are comfortable with part of it staying a pension, NPS Vatsalya can do more.' },
 
       { type: 'heading', text: 'Who is NPS Vatsalya a good fit for?' },
       { type: 'bullet_list', items: [
         "**Good fit:** you file under the old regime and haven't used the ₹50,000 NPS deduction yourself; you want a slice of money for your child that stays invested for decades; you like that it is hard to dip into; or relatives want to gift into something that can't be spent early.",
-        '**Poor fit:** the money is for college fees at 17 or 18; you are on the new regime and the deduction was the main reason; you expect to put in more than about ₹1,600 a month and want it all available at 18; or you want to control exactly which shares or funds it holds.',
+        '**Poor fit:** the money is for college fees at 17 or 18; you are on the new regime and the deduction was the main reason; you expect to put in more than about ₹1,650 a month and want it all available at 18; or you want to control exactly which shares or funds it holds.',
       ]},
       { type: 'paragraph', text: 'Many parents use more than one. A small NPS Vatsalya contribution for the long run can sit next to a SIP for the goals that have a date, such as education. How to split it depends on your income, tax regime and what else you hold, so this page won\'t give you a ratio. Our [complete guide to mutual funds for your child](/blog/mutual-funds-for-your-child/) covers the SIP side, and the [Sukanya Samriddhi comparison](/blog/sukanya-samriddhi-vs-mutual-funds/) covers the option for daughters.' },
 
@@ -120,6 +472,7 @@ export const blogs = [
         { label: 'NPS Trust: NPS Vatsalya brochure (documents and how to open)', url: 'https://npstrust.org.in/sites/default/files/inline-files/NPSVatsalyaBrochureCombined.pdf' },
         { label: 'Upstox: PFRDA circular of 23 February 2026 on NPS Vatsalya asset allocation', url: 'https://upstox.com/news/personal-finance/latest-updates/nps-vatsalya-pfrda-grants-pension-funds-control-over-investments-data-access-and-allocation-flexibility/article-189881' },
         { label: 'TaxGuru: Finance Bill 2025 text on the deduction for NPS Vatsalya contributions', url: 'https://taxguru.in/?p=947649' },
+        { label: 'Economic Times via Nexdigm: Budget 2026 kept the tax-free NPS lump sum at 60% (1 February 2026)', url: 'https://www.nexdigm.com/media/in-the-news/did-nps-subscriber-get-tax-deduction-on-additional-20-contribution-from-60-to-80/' },
         { label: 'National Savings Institute: Public Provident Fund rules', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55' },
         { label: 'Paisabazaar: PPF account for minors (combined ₹1.5 lakh limit)', url: 'https://www.paisabazaar.com/saving-schemes/ppf-account-for-minors/' },
         { label: 'Outlook Money: small savings rates for October to December 2026 (PPF 7.1%)', url: 'https://www.outlookmoney.com/retirement/pension/small-savings-rates-unchanged-ppf-at-710-per-cent-nsc-at-770-per-cent' },
@@ -355,6 +708,7 @@ export const blogs = [
       { type: 'heading', text: 'What happens in the year your child turns 18?' },
       { type: 'paragraph', text: "Clubbing covers income of a minor. Income that arises before the 18th birthday is clubbed with the parent's; income that arises after it is the child's own, even in the same tax year. For a mutual fund, the gain arises when units are redeemed, so the date of the redemption decides whose return it goes in, not the date the units were bought." },
       { type: 'paragraph', text: "Two practical points. First, the folio is frozen from the 18th birthday until its status is changed from minor to major, so a redemption after 18 has to wait for that change. Second, your child now files their own return if their income needs one, and needs a PAN and their own KYC anyway for the status change. More on that day in [The day your child turns 18](/blog/the-day-your-child-turns-18/)." },
+      { type: 'paragraph', text: "Clubbing also changes how a fixed deposit compares. FD interest in your child's name is taxed at your slab every year until 18. In our [18-year SIP study](/blog/sip-from-birth-to-18-what-the-data-shows/), with interest taxed at 30%, all 113 FDs were worth less than the money put in once inflation was counted." },
       { type: 'paragraph', text: 'Money you give your child after they turn 18 is not clubbed back with your income. Gifts from parents and other relatives are not taxed as income in the hands of the person receiving them, and the clubbing rule for children only applies to minors.' },
 
       { type: 'heading', text: 'How do you report clubbed income?' },
@@ -398,7 +752,7 @@ export const blogs = [
     id: 7,
     slug: 'mutual-funds-for-your-child',
     datePublished: '2026-11-03T18:00:00+05:30',
-    dateModified: '2026-11-06T12:00:00+05:30',
+    dateModified: '2026-11-30T10:00:00+05:30',
     title: 'Mutual funds for your child: the complete guide for Indian parents',
     seoTitle: 'Mutual funds for your child: the complete guide | Nuberry',
     subtitle: 'Who can open a minor folio, what it needs, who pays, how it is taxed, and what changes at 18. Checked against SEBI, AMFI and income tax rules as of November 2026.',
@@ -479,6 +833,17 @@ export const blogs = [
       ], caption: 'Value at 18 of ₹5,000 a month.' },
       { type: 'assume', title: 'How these are worked out', text: 'Monthly SIP paid at the start of each month, returns compounded monthly at the stated annual rate, before tax and fund expenses. These rates are assumptions, not promises. Equity funds have returned more and less than this over long periods, and can lose money. Figures are illustrative only. Try your own numbers in the [SIP calculator](/calculator/).' },
       { type: 'paragraph', text: 'The right-hand column is the one to look at. Five fewer years of the same ₹5,000 means ₹3 lakh less paid in, but between ₹8.9 lakh and ₹15.4 lakh less at 18, depending on the rate. The last years of compounding do the most work, and you only get them by starting early.' },
+      { type: 'paragraph', text: "These are assumed rates. For what actually happened, our [18-year SIP study](/blog/sip-from-birth-to-18-what-the-data-shows/) ran ₹1,000 a month into the Nifty 50 from every start month since July 1999. After costs and tax, the ₹2,16,000 put in was worth between ₹4.98 lakh and ₹8.44 lakh at 18, depending mostly on how the market stood in the final months." },
+
+      { type: 'heading', text: 'Common reasons parents wait' },
+      { type: 'subheading', text: '"A fixed deposit will be enough"' },
+      { type: 'paragraph', text: "An FD feels safe, but tax and inflation take most of what it earns. In our [18-year SIP study](/blog/sip-from-birth-to-18-what-the-data-shows/), with interest taxed at 30%, every one of 113 FDs was worth less than the money put in once inflation was counted. At 20%, 96 of 113 were." },
+      { type: 'subheading', text: '"They\'re too young, we\'ll start later"' },
+      { type: 'paragraph', text: "Starting later costs far more than the instalments you skip. In the table above, five fewer years of ₹5,000 a month means ₹3 lakh less paid in but ₹8.9 lakh to ₹15.4 lakh less at 18. Even ₹500 a month started early gives the last, largest years of compounding something to work on." },
+      { type: 'subheading', text: '"Mutual funds are too risky"' },
+      { type: 'paragraph', text: "Equity funds can and do fall, sometimes sharply, so they suit money you won't need for many years. Over 18-year stretches since 1999, a Nifty 50 SIP finished ahead of PPF and fixed deposits in all 113 windows of our study, though by very different margins. Past performance does not guarantee future results, which is why many parents move to safer options in the last few years before the goal." },
+      { type: 'subheading', text: '"I don\'t understand it well enough yet"' },
+      { type: 'paragraph', text: "The basics fit on this page: who opens the folio, which bank account pays, how it is taxed and what changes at 18. You can start small and learn as the SIP runs." },
 
       { type: 'heading', text: "How is a mutual fund in your child's name taxed?" },
       { type: 'paragraph', text: "Until your child turns 18, their investment income is treated as yours. This is called clubbing, and it's the part most articles get wrong or leave out." },
@@ -505,6 +870,16 @@ export const blogs = [
       { type: 'paragraph', text: 'To unfreeze it, your child, now an adult, needs a PAN, their own KYC and a bank account in their own name. They then submit a change of status form (often called the MAM form) with a cancelled cheque, a nomination form and fresh SIP mandates if they want to continue. Fund houses send a notice before the birthday, but start on the PAN and KYC a few months ahead. More on that day in [The day your child turns 18](/blog/the-day-your-child-turns-18/).' },
       { type: 'paragraph', text: 'After this, the money is fully theirs. You no longer have any say in what they do with it. For most parents that is the point, but it is worth deciding early how and when you will talk to your child about it.' },
 
+      { type: 'heading', text: 'How does a mutual fund compare with other options for your child?' },
+      { type: 'paragraph', text: "A mutual fund in your child's name is one option among several. Each of these pages puts one of them next to a mutual fund, with today's rules:" },
+      { type: 'bullet_list', items: [
+        "[Sukanya Samriddhi vs mutual funds](/blog/sukanya-samriddhi-vs-mutual-funds/): for daughters under 10, a tax-free government rate, with most of the money locked until 21.",
+        "[PPF for your child](/blog/ppf-account-for-minor/): a tax-free government rate for a child of any age, with a 15-year lock-in and a deposit limit you share with your own PPF.",
+        "[NPS Vatsalya for your child](/blog/nps-vatsalya-for-your-child/): a market-linked pension account, with rules on what can come out at 18.",
+        "[Child insurance plans vs mutual funds](/blog/child-plans-vs-mutual-funds/): what a child plan's charges and lock-in cost you, and when a term plan plus a SIP does both jobs better.",
+      ]},
+      { type: 'paragraph', text: "If you are saving for college, start with [how fast education costs rose in your state](/blog/education-inflation-india-by-state/)." },
+
       { type: 'heading', text: 'What most guides get wrong' },
       { type: 'subheading', text: "\"Invest in your child's name to save tax\"" },
       { type: 'paragraph', text: "Not while they're a minor. Clubbing puts the gains straight back into your return, so there is no tax saving before 18. Worse, if you redeem during those years, the child's gains share your single ₹1.25 lakh equity exemption with your own investments. The tax case only starts at 18, when your child files in their own name with their own exemption every year. A corpus built over 16 years can often be withdrawn gradually after 18 with much less tax than if it sat in your name. That is a real benefit, but it is a reason to plan the exit, not a reason to invest." },
@@ -515,6 +890,7 @@ export const blogs = [
 
       { type: 'heading', text: 'Frequently asked questions' },
       { type: 'faq', items: [
+        { q: 'Can a minor invest in mutual funds?', a: 'Yes. Any child under 18 can hold mutual fund units, from birth. The child owns the units in a folio in their own name, and a parent or legal guardian runs it and signs every form until the child turns 18.' },
         { q: 'Does my child need a PAN to invest in mutual funds?', a: "Not to open the folio. The guardian's PAN and KYC are used. Your child needs their own PAN and KYC when they turn 18, to change the folio's status from minor to major." },
         { q: 'Can I invest from my own bank account?', a: "Yes. Since 15 June 2023, investments in a minor's name can be paid from the parent's or guardian's account, the child's account, or a joint account. Redemptions are paid only to the child's verified account." },
         { q: 'Can grandparents invest in a mutual fund for a grandchild?', a: "They can't open a folio in the child's name unless a court has appointed them guardian. A parent opens it as guardian. The payment rules allow money from the parent or guardian's account, the child's account, or their joint account, so check with the fund house before money comes from anyone else's account." },
@@ -576,7 +952,7 @@ export const blogs = [
         ['Tax on deposits', 'Deduction up to ₹1.5 lakh, old regime only, shared with EPF, PPF and others', 'None, except ELSS in the old regime'],
         ['Tax on the return', 'None', 'Capital gains tax. Clubbed with a parent until 18'],
         ['Who runs it', 'Guardian until 18, then her', 'Guardian until 18, then her'],
-      ], caption: 'Sources: Sukanya Samriddhi Account Scheme, 2019; National Savings Institute rate history to September 2026; Ministry of Finance announcement of 30 September 2026 for October to December 2026.' },
+      ], caption: 'Sources: Sukanya Samriddhi Account Scheme, 2019; National Savings Institute SSY rate history, to October to December 2026.' },
 
       { type: 'heading', text: 'What could ₹5,000 a month add up to in each?' },
       { type: 'paragraph', text: 'Say your daughter is 1. You put ₹5,000 a month into each for 15 years, which is ₹9 lakh paid in. SSY then stops taking deposits and keeps earning until it matures when she is 22. To compare fairly, the mutual fund SIP also stops after 15 years and the money stays invested for the same 21 years.' },
@@ -588,6 +964,7 @@ export const blogs = [
         ['Equity fund at 12%', '₹32.0 lakh', '₹51.6 lakh (₹46.5 lakh after tax)'],
       ], caption: 'Value of ₹5,000 a month for 15 years, ₹9 lakh paid in. SSY is tax-free; fund values are before tax except where shown.' },
       { type: 'assume', title: 'How these are worked out', text: 'Deposits at the start of each month. SSY interest worked out monthly and added once a year, as the scheme rules say; 7.5% shows what a lower future rate would do, since the rate changes every quarter. Fund returns compounded monthly at the stated rate, before fund expenses. "After tax" assumes the whole fund is redeemed in her name in one year after she turns 18, at 12.5% on equity gains above ₹1.25 lakh, with no other gains that year. These rates are assumptions, not promises. Equity funds have returned more and less than this over long periods, and can lose money. Try your own numbers in the [SIP calculator](/calculator/).' },
+      { type: 'paragraph', text: "For how monthly investing played out in the past, our [18-year SIP study](/blog/sip-from-birth-to-18-what-the-data-shows/) compares the Nifty 50 with PPF and fixed deposits across 113 start months since 1999, after costs, tax and inflation." },
       { type: 'paragraph', text: 'Read the 8% row next to the 8.2% row. If equity only delivers 8%, SSY comes out ahead after tax, with no risk taken. The fund only pulls clearly ahead if it returns around 10% or more over two decades. Nobody can tell you in advance which row you will land in.' },
       { type: 'paragraph', text: 'Now read the middle column again. Around her 18th birthday the SSY balance is about ₹20 lakh, but she can only take out half of it, and only for education. The fund is all available.' },
 
@@ -633,9 +1010,8 @@ export const blogs = [
 
       { type: 'heading', text: 'Sources' },
       { type: 'sources', items: [
-        { label: 'India Post: Sukanya Samriddhi Account Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf' },
-        { label: 'National Savings Institute (Ministry of Finance): SSY interest rate since inception, to September 2026', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=179' },
-        { label: 'Upstox: SSY rate kept at 8.2% for October to December 2026 (announced 30 September 2026)', url: 'https://upstox.com/news/personal-finance/investing/sukanya-samriddhi-yojana-ssy-account-interest-rate-october-december-2026/article-201150/' },
+        { label: 'India Post: Sukanya Samriddhi Account Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf' },
+        { label: 'National Savings Institute (Ministry of Finance): SSY interest rate since inception, including October to December 2026', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=179' },
         { label: 'Section 123, Income-tax Act, 2025 and Schedule XV (deductions, earlier 80C)', url: 'https://easevalue.com/income-tax-act-2025/section-123' },
         { label: 'ClearTax: Sukanya Samriddhi Yojana rules and tax benefits', url: 'https://cleartax.in/s/sukanya-samriddhi-yojana' },
         { label: 'SEBI: Investment in units of mutual funds in the name of minor through guardian (12 May 2023)', url: 'https://www.sebi.gov.in/legal/circulars/may-2023/investment-in-units-of-mutual-funds-in-the-name-of-minor-through-guardian_71148.html' },
@@ -721,33 +1097,6 @@ export const blogs = [
         { label: 'SEBI: Investment in the name of minor through guardian and transmission of units (24 December 2019)', url: 'https://www.sebi.gov.in/legal/circulars/dec-2019/circular-on-investment-in-units-of-mutual-funds-in-the-name-of-minor-through-guardian-and-ease-of-process-for-transmission-of-units_45457.html' },
         { label: 'AMFI: Minor attaining majority', url: 'https://amfiindia.com/investor-corner/investor-center/Minor_attaining_Majority.html' },
       ]},
-    ],
-  },
-  {
-    id: 3,
-    slug: '500-a-month-18-years',
-    datePublished: '2026-06-10T23:41:53+05:30',
-    dateModified: '2026-11-06T12:00:00+05:30',
-    title: "₹500 a Month. 18 Years. Here's What Happens.",
-    subtitle: "Less than one dinner out a month. Here's what it becomes, and what starting five years late costs you.",
-    topic: 'The numbers',
-    readingTime: '2 min',
-    metaDescription: 'What does ₹500/month invested for 18 years actually become? The compounding math for Indian parents, with real numbers.',
-    body: [
-      { type: 'paragraph', text: "₹500 a month is less than one dinner out. It's one streaming subscription. For most urban Indian families it's genuinely affordable — small enough that you wouldn't notice it leaving your account." },
-      { type: 'paragraph', text: 'So what does it actually become?' },
-      { type: 'heading', text: 'The numbers' },
-      { type: 'table', headers: ['Monthly SIP', 'Value at 18 years'], rows: [['₹500', '₹3.8 lakh'], ['₹1,000', '₹7.6 lakh'], ['₹2,000', '₹15.3 lakh'], ['₹5,000', '₹38.3 lakh']] },
-      { type: 'assume', title: 'How these are worked out', text: '12% is an assumption, not a promise — equity funds have returned both more and less than this over long periods, and can lose money. These figures are illustrative only.' },
-      { type: 'heading', text: 'What ₹38 lakh means for an 18-year-old' },
-      { type: 'paragraph', text: 'College without a loan. A first business funded without borrowing from family. Or simply the freedom to take a lower-paying job that leads somewhere, instead of the highest-paying one available.' },
-      { type: 'pull_quote', text: "A head start most of their peers won't have." },
-      { type: 'heading', text: 'The cost of waiting' },
-      { type: 'paragraph', text: "This is the part most parents underestimate. The same ₹1,000 a month, started five years later, doesn't lose five years of contributions — it loses the five years when compounding does the most work." },
-      { type: 'table', headers: ['₹1,000 a month, started', 'Value at 18'], rows: [['At birth', '₹7.6 lakh'], ['At age 5', '₹3.8 lakh']] },
-      { type: 'paragraph', text: 'Five years of delay costs roughly **₹3.8 lakh** — about half the total. Same monthly amount. Same fund. Only the start date is different.' },
-      { type: 'callout', title: "You don't need to start big", text: "₹1,000 a month started at birth is worth about twice the same ₹1,000 started at age 5. You can raise the amount later. You can't get the years back." },
-      { type: 'paragraph', text: "How to put it in your child's name, and how it is taxed, is in [Mutual funds for your child: the complete guide](/blog/mutual-funds-for-your-child/). Try other amounts and rates in the [SIP calculator](/calculator/)." },
     ],
   },
   {
@@ -846,33 +1195,6 @@ export const blogs = [
     ],
   },
   {
-    id: 5,
-    slug: 'myths-that-delay-action',
-    datePublished: '2026-06-10T23:41:53+05:30',
-    title: '"My FD Is Enough." And Other Things We Tell Ourselves.',
-    subtitle: 'A few comfortable stories Indian parents tell themselves — and an honest look at what they actually cost.',
-    topic: 'Getting started',
-    readingTime: '5 min',
-    metaDescription: 'Four beliefs that delay Indian parents from investing for their children: FDs, age myths, risk fears and the "I\'ll get it later" trap. With real numbers.',
-    body: [
-      { type: 'paragraph', text: "Indian parents care deeply about their children's futures. But there are a few comfortable stories we tell ourselves that quietly delay action. Let's look at them honestly." },
-      { type: 'heading', text: '"My FD will be enough."' },
-      { type: 'paragraph', text: 'FD rates: 6–7%. Inflation: 5–6%. After tax, your real return is close to zero.' },
-      { type: 'pull_quote', text: '₹1,000/month SIP for 18 years at 12% → ~₹7.5 lakh. Same in an FD at 6.5% → ~₹3.5 lakh.' },
-      { type: 'paragraph', text: "The gap is not small. It's the difference between college with a loan and without one." },
-      { type: 'heading', text: '"They\'re too young. I\'ll start when they\'re older."' },
-      { type: 'paragraph', text: "This is the most expensive myth. The single biggest variable in long-term investing is **time** — not amount, not fund selection. Time. Every year you delay is compounding you're giving away. There is no such thing as too young to start investing in a child's name." },
-      { type: 'heading', text: '"Mutual funds are risky."' },
-      { type: 'paragraph', text: 'Risk is time-dependent. With a 15-year horizon, short-term volatility is noise. The Nifty 50 has returned ~12–14% CAGR over 20 years despite crashes in 2008 and 2020. Past performance may or may not be sustained in future, and equity funds can lose money.' },
-      { type: 'paragraph', text: "For a goal that's 15 years away, **staying in cash or FDs is the risky choice**." },
-      { type: 'heading', text: '"I don\'t understand it well enough."' },
-      { type: 'paragraph', text: 'You don\'t need to. A Nifty 50 index fund requires almost no expertise. Start a SIP, let it run, review once a year.' },
-      { type: 'pull_quote', text: "Don't let perfect understanding delay imperfect action." },
-      { type: 'paragraph', text: 'Starting simply today beats understanding everything in two years.' },
-      { type: 'paragraph', text: "If you want the full picture first (documents, tax, and what happens at 18), it's in one place: [Mutual funds for your child: the complete guide](/blog/mutual-funds-for-your-child/)." },
-    ],
-  },
-  {
     id: 6,
     slug: 'the-day-your-child-turns-18',
     datePublished: '2026-06-10T23:41:53+05:30',
@@ -912,6 +1234,7 @@ export const blogs = [
         '**Dividends carry on.** A fund on the IDCW option still pays out to the registered bank account, or reinvests.',
       ]},
       { type: 'paragraph', text: "Nothing is lost while the folio is frozen. The units stay invested and keep moving with the market. What you lose is the SIP instalments that don't happen, and the ability to redeem if your child needs the money soon after 18, for example for college fees." },
+      { type: 'paragraph', text: "The months around the birthday can matter more than you'd expect. In our [18-year SIP study](/blog/sip-from-birth-to-18-what-the-data-shows/), an SIP started in March 2002 was worth ₹7,09,974 at 18. One started a month later was worth ₹5,20,554, because its 18th year ended in the April 2020 crash. If the money is needed soon after 18, plan the move to safer options well before the birthday." },
 
       { type: 'heading', text: 'What documents does your child need?' },
       { type: 'table', text: true, headers: ['What', 'What works', 'Notes'], rows: [
