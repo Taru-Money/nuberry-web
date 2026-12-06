@@ -609,7 +609,7 @@ export const blogs = [
           { path: '/data/sip-18-study/README.txt', label: 'README and method', note: 'How every column was worked out' },
         ],
       },
-      { type: 'callout', title: 'Cite this study', text: "Kumar, A. (2026). Eighteen-Year Monthly Investing in India: Rolling-Window Outcomes for the Nifty 50, PPF and Bank Deposits, 1999 to 2026 (Dataset and Code), version 1.0. Zenodo. [doi.org/10.5281/zenodo.24377908](https://doi.org/10.5281/zenodo.24377908). The archived copy holds the same data, the README and the analysis code, under a CC BY 4.0 licence." },
+      { type: 'callout', title: 'Cite this study', text: "Kumar, A. (2026). Eighteen-Year Monthly Investing in India: Rolling-Window Outcomes for the Nifty 50, PPF and Bank Deposits, 1999 to 2026 (Dataset and Code), version 1.0. Zenodo. [doi.org/10.5281/zenodo.24377908](https://doi.org/10.5281/zenodo.24377908). The archived copy holds the same data, the README and the analysis code, under a CC BY 4.0 licence. The working paper, with the full method, is on SSRN: [papers.ssrn.com/abstract=7730779](https://papers.ssrn.com/abstract=7730779)." },
 
       { type: 'heading', text: 'Method and sources' },
       { type: 'paragraph', text: "**Equity.** Official daily values of the Nifty 50 Total Return Index from 30 June 1999 to 11 November 2026. Units are bought at the first trading day's value each month and valued on the first trading day of the month after the 216th instalment. A 1% yearly cost is deducted monthly." },
@@ -623,6 +623,7 @@ export const blogs = [
         { label: 'Labour Bureau: Consumer Price Index for Industrial Workers', url: 'https://labourbureau.gov.in/' },
         { label: 'National Savings Institute: PPF interest rates', url: 'https://www.nsiindia.gov.in/' },
         { label: 'Nuberry: this study\'s data and code on Zenodo (DOI 10.5281/zenodo.24377908)', url: 'https://doi.org/10.5281/zenodo.24377908' },
+        { label: 'SSRN: working paper, Eighteen-Year Monthly Investing in India (abstract 7730779)', url: 'https://papers.ssrn.com/abstract=7730779' },
       ]},
 
       { type: 'faq', items: [
