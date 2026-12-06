@@ -31,6 +31,8 @@ export const blogs = [
       { type: 'heading', text: 'Who can open a PPF account for a child?' },
       { type: 'paragraph', text: "A parent, or a legal guardian, can open one on the child's behalf at a post office or an authorised bank. The child can be any age under 18. The guardian runs the account until the child turns 18." },
       { type: 'paragraph', text: "The PPF Scheme, 2019 allows **only one account per child**, opened by any one guardian. Joint accounts are not allowed. That rule matters more than it used to: since October 2024, a second account for the same child, for example one opened by each parent, is treated as irregular and earns far less (more on that below)." },
+      { type: 'subheading', text: 'Is there an age limit?' },
+      { type: 'paragraph', text: "No minimum age. The scheme lets a guardian open one account on behalf of each minor and sets no lower age, so you can open one for a newborn, with the birth certificate as proof of age. There is no upper age limit for opening a PPF account either. When your child turns 18, the same account becomes theirs; they don't open a new one." },
       { type: 'subheading', text: 'What you usually need' },
       { type: 'bullet_list', items: [
         "The account opening form (Form 1) and the first deposit of at least ₹500.",
@@ -101,6 +103,7 @@ export const blogs = [
       { type: 'heading', text: 'Frequently asked questions' },
       { type: 'faq', items: [
         { q: 'Can I open a PPF account for my minor child?', a: "Yes. A parent or legal guardian can open one PPF account on behalf of each child under 18, at a post office or an authorised bank, with at least ₹500. Only one account is allowed per child, whichever guardian opens it." },
+        { q: 'Is there a minimum age to open a PPF account for a child?', a: "No. The PPF Scheme, 2019 sets no minimum age, so a parent or legal guardian can open one for a newborn, with the birth certificate as proof of age. There is no maximum age for opening a PPF account either." },
         { q: 'Is the ₹1.5 lakh PPF limit separate for my child\'s account?', a: "No. The ₹1.5 lakh a year limit includes your own PPF and the account you opened on behalf of your child. The other parent's own limit is separate." },
         { q: 'What is the PPF interest rate for a minor account?', a: "The same as any PPF account: 7.1% a year for October to December 2026, reset every quarter. Only irregular accounts, such as a second account for the same child, earn the 4% post office savings rate until the child turns 18." },
         { q: "What happens to my child's PPF account when they turn 18?", a: "Your child applies to change the account's status from minor to major, with their own KYC, and runs it from then on. The account continues to its maturity date; the 15 years do not restart." },
@@ -246,11 +249,11 @@ export const blogs = [
     slug: 'education-inflation-india-by-state',
     datePublished: '2026-11-30T10:00:00+05:30',
     title: 'How fast are education costs rising in your state?',
-    seoTitle: 'Education inflation in India by state, 2013 to 2025 | Nuberry',
-    subtitle: "We looked at 13 years of the government's official price data for 22 states. Education costs went up between 2.7% and 6.5% a year, depending on where you live.",
+    seoTitle: 'Education inflation rate in India: 5% a year, by state | Nuberry',
+    subtitle: "Across India, education costs went up about 5.0% a year from 2013 to 2025, and 4.0% in the 12 months to October 2026. By state, it ranges from 2.7% to 6.5% a year, from 13 years of the government's official price data.",
     topic: 'Research',
     readingTime: '6 min',
-    metaDescription: "Official government data for 22 states: education costs in India went up 2.7% to 6.5% a year from 2013 to 2025. See your state's number.",
+    metaDescription: "Education inflation in India averaged 5.0% a year from 2013 to 2025, and 4.0% in the 12 months to October 2026 (MoSPI CPI). See all 22 states.",
     waitlist: {
       title: 'Saving for their education?',
       text: "Nuberry opens a mutual fund folio in your child's name and runs the SIP for you, with a goal built on numbers like these. Join the waitlist and we'll tell you the day it opens.",
@@ -606,7 +609,7 @@ export const blogs = [
           { path: '/data/sip-18-study/README.txt', label: 'README and method', note: 'How every column was worked out' },
         ],
       },
-      { type: 'callout', title: 'Cite this study', text: "Kumar, A. (2026). Eighteen-Year Monthly Investing in India: Rolling-Window Outcomes for the Nifty 50, PPF and Bank Deposits, 1999 to 2026 (Dataset and Code), version 1.0. Zenodo. [doi.org/10.5281/zenodo.24377908](https://doi.org/10.5281/zenodo.24377908). The archived copy holds the same data, the README and the analysis code, under a CC BY 4.0 licence." },
+      { type: 'callout', title: 'Cite this study', text: "Kumar, A. (2026). Eighteen-Year Monthly Investing in India: Rolling-Window Outcomes for the Nifty 50, PPF and Bank Deposits, 1999 to 2026 (Dataset and Code), version 1.0. Zenodo. [doi.org/10.5281/zenodo.24377908](https://doi.org/10.5281/zenodo.24377908). The archived copy holds the same data, the README and the analysis code, under a CC BY 4.0 licence. The working paper, with the full method, is on SSRN: [papers.ssrn.com/abstract=7730779](https://papers.ssrn.com/abstract=7730779)." },
 
       { type: 'heading', text: 'Method and sources' },
       { type: 'paragraph', text: "**Equity.** Official daily values of the Nifty 50 Total Return Index from 30 June 1999 to 11 November 2026. Units are bought at the first trading day's value each month and valued on the first trading day of the month after the 216th instalment. A 1% yearly cost is deducted monthly." },
@@ -620,6 +623,7 @@ export const blogs = [
         { label: 'Labour Bureau: Consumer Price Index for Industrial Workers', url: 'https://labourbureau.gov.in/' },
         { label: 'National Savings Institute: PPF interest rates', url: 'https://www.nsiindia.gov.in/' },
         { label: 'Nuberry: this study\'s data and code on Zenodo (DOI 10.5281/zenodo.24377908)', url: 'https://doi.org/10.5281/zenodo.24377908' },
+        { label: 'SSRN: working paper, Eighteen-Year Monthly Investing in India (abstract 7730779)', url: 'https://papers.ssrn.com/abstract=7730779' },
       ]},
 
       { type: 'faq', items: [
@@ -752,12 +756,12 @@ export const blogs = [
     id: 7,
     slug: 'mutual-funds-for-your-child',
     datePublished: '2026-11-03T18:00:00+05:30',
-    dateModified: '2026-11-30T10:00:00+05:30',
+    dateModified: '2026-12-07T10:00:00+05:30',
     title: 'Mutual funds for your child: the complete guide for Indian parents',
     seoTitle: 'Mutual funds for your child: the complete guide | Nuberry',
     subtitle: 'Who can open a minor folio, what it needs, who pays, how it is taxed, and what changes at 18. Checked against SEBI, AMFI and income tax rules as of November 2026.',
     topic: 'Complete guide',
-    readingTime: '10 min',
+    readingTime: '12 min',
     metaDescription: "How a mutual fund for a minor works in India: who can open one, documents, whose bank account pays, tax and clubbing, and what changes when your child turns 18.",
     waitlist: {
       title: 'Want this done for you, in your child\'s name?',
@@ -870,15 +874,33 @@ export const blogs = [
       { type: 'paragraph', text: 'To unfreeze it, your child, now an adult, needs a PAN, their own KYC and a bank account in their own name. They then submit a change of status form (often called the MAM form) with a cancelled cheque, a nomination form and fresh SIP mandates if they want to continue. Fund houses send a notice before the birthday, but start on the PAN and KYC a few months ahead. More on that day in [The day your child turns 18](/blog/the-day-your-child-turns-18/).' },
       { type: 'paragraph', text: 'After this, the money is fully theirs. You no longer have any say in what they do with it. For most parents that is the point, but it is worth deciding early how and when you will talk to your child about it.' },
 
-      { type: 'heading', text: 'How does a mutual fund compare with other options for your child?' },
-      { type: 'paragraph', text: "A mutual fund in your child's name is one option among several. Each of these pages puts one of them next to a mutual fund, with today's rules:" },
+      { type: 'heading', text: 'Which investment is right for your child?' },
+      { type: 'paragraph', text: "No single one. Each option does a different job: some give a fixed, tax-free rate and lock the money away, others are market-linked and stay flexible. The useful question is not which is best, but which job you need done, and by when." },
+      { type: 'table', text: true, headers: ['Option', 'Return', 'When the money can come out', 'Tax on what you get back', 'The job it does'], rows: [
+        ["Equity mutual fund in your child's name", 'Market-linked. No fixed rate, and can fall', 'Any time (ELSS: after 3 years)', "Capital gains tax, clubbed with a parent's income until 18", 'Long goals, 10 years or more, where the money must stay flexible'],
+        ['Sukanya Samriddhi (girls under 10)', '8.2% a year (Oct to Dec 2026), reset every quarter', 'Up to 50% for her education from 18 or after Class 10; matures 21 years after opening', 'Tax-free', 'A fixed, tax-free part of a daughter\'s education fund'],
+        ['PPF in your child\'s name', '7.1% a year (Oct to Dec 2026), reset every quarter', 'Loan from year 3, partial withdrawal from year 7; matures after 15 full financial years', 'Tax-free', 'A fixed, tax-free part for a child of any age'],
+        ['NPS Vatsalya', 'Market-linked. No fixed rate, and can fall', 'Little before 18, and only for set reasons; rules on cash and annuity from 18', 'Depends on how it is taken out; see the page', 'Money meant to stay invested for decades, past 18'],
+        ['Child insurance plan', 'Traditional: about 4 to 6% a year. ULIP: market-linked, after insurance charges', 'Costly to leave early; ULIPs locked for 5 years', 'Tax-free only within premium limits', 'Life cover on the parent, bundled with saving'],
+      ], caption: 'Rates from the National Savings Institute for October to December 2026. Each option has its own page below, with the full rules and sources.' },
+      { type: 'paragraph', text: "Many parents use two of these together. A fixed-rate option holds the part of the goal that must be there at a known size, whatever markets do. An equity fund in the child's name holds the part that has time to ride out bad years. How to split it depends on your income, your tax regime, your child's age and what you already hold, so this guide doesn't give a ratio." },
+      { type: 'paragraph', text: "If you are saving for college, start with a realistic cost figure: [how fast education costs rose in your state](/blog/education-inflation-india-by-state/). Each comparison puts one option next to a mutual fund, with today's rules:" },
       { type: 'bullet_list', items: [
         "[Sukanya Samriddhi vs mutual funds](/blog/sukanya-samriddhi-vs-mutual-funds/): for daughters under 10, a tax-free government rate, with most of the money locked until 21.",
         "[PPF for your child](/blog/ppf-account-for-minor/): a tax-free government rate for a child of any age, with a 15-year lock-in and a deposit limit you share with your own PPF.",
         "[NPS Vatsalya for your child](/blog/nps-vatsalya-for-your-child/): a market-linked pension account, with rules on what can come out at 18.",
         "[Child insurance plans vs mutual funds](/blog/child-plans-vs-mutual-funds/): what a child plan's charges and lock-in cost you, and when a term plan plus a SIP does both jobs better.",
       ]},
-      { type: 'paragraph', text: "If you are saving for college, start with [how fast education costs rose in your state](/blog/education-inflation-india-by-state/)." },
+
+      { type: 'heading', text: 'Can you invest for a newborn baby?' },
+      { type: 'paragraph', text: "Yes, from the first weeks. A newborn can hold a mutual fund folio, and the paperwork is the same as for an older child: the birth certificate, which proves both the date of birth and that you are the parent, and your own KYC. Your baby doesn't need a PAN, and you can pay from your own bank account." },
+      { type: 'bullet_list', items: [
+        "**Time is the biggest advantage.** A SIP started at birth gets 18 years of compounding. In the table above, starting at 2 instead of 7 made a gap of ₹8.9 lakh to ₹15.4 lakh at 18 on the same ₹5,000 a month.",
+        "**Sukanya Samriddhi, for a daughter:** it can be opened any time before she turns 10. Opened at birth, deposits run for 15 years and the account matures when she is 21.",
+        "**PPF opened at birth matures early,** around 16, because it runs for 15 full financial years. The [PPF page](/blog/ppf-account-for-minor/) shows how the opening date moves the maturity date.",
+        "**Gifts from family:** cash given for the baby can go into your account or the baby's, and be invested from there. The gains on it are still clubbed with your income until 18.",
+      ]},
+      { type: 'paragraph', text: "One thing to do early: when you get the birth certificate, check that your name is spelt on it exactly as on your PAN and Aadhaar. The certificate is your proof of relationship, so a mismatch can mean extra paperwork when you open the folio." },
 
       { type: 'heading', text: 'What most guides get wrong' },
       { type: 'subheading', text: "\"Invest in your child's name to save tax\"" },
@@ -891,6 +913,8 @@ export const blogs = [
       { type: 'heading', text: 'Frequently asked questions' },
       { type: 'faq', items: [
         { q: 'Can a minor invest in mutual funds?', a: 'Yes. Any child under 18 can hold mutual fund units, from birth. The child owns the units in a folio in their own name, and a parent or legal guardian runs it and signs every form until the child turns 18.' },
+        { q: 'What is the best investment for a child in India?', a: "There is no single best one. Sukanya Samriddhi (for girls under 10) and PPF give a fixed, tax-free rate with long lock-ins. An equity mutual fund in the child's name is market-linked, can fall, is taxed, and stays flexible. NPS Vatsalya is built for money that stays invested past 18. Many parents combine a fixed-rate option with an equity fund." },
+        { q: 'Can I invest in a mutual fund for a newborn baby?', a: "Yes. You open the folio in the baby's name as guardian, with the birth certificate and your own KYC. The baby doesn't need a PAN, and you can pay from your own bank account." },
         { q: 'Does my child need a PAN to invest in mutual funds?', a: "Not to open the folio. The guardian's PAN and KYC are used. Your child needs their own PAN and KYC when they turn 18, to change the folio's status from minor to major." },
         { q: 'Can I invest from my own bank account?', a: "Yes. Since 15 June 2023, investments in a minor's name can be paid from the parent's or guardian's account, the child's account, or a joint account. Redemptions are paid only to the child's verified account." },
         { q: 'Can grandparents invest in a mutual fund for a grandchild?', a: "They can't open a folio in the child's name unless a court has appointed them guardian. A parent opens it as guardian. The payment rules allow money from the parent or guardian's account, the child's account, or their joint account, so check with the fund house before money comes from anyone else's account." },
