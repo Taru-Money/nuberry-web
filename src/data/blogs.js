@@ -31,6 +31,8 @@ export const blogs = [
       { type: 'heading', text: 'Who can open a PPF account for a child?' },
       { type: 'paragraph', text: "A parent, or a legal guardian, can open one on the child's behalf at a post office or an authorised bank. The child can be any age under 18. The guardian runs the account until the child turns 18." },
       { type: 'paragraph', text: "The PPF Scheme, 2019 allows **only one account per child**, opened by any one guardian. Joint accounts are not allowed. That rule matters more than it used to: since October 2024, a second account for the same child, for example one opened by each parent, is treated as irregular and earns far less (more on that below)." },
+      { type: 'subheading', text: 'Is there an age limit?' },
+      { type: 'paragraph', text: "No minimum age. The scheme lets a guardian open one account on behalf of each minor and sets no lower age, so you can open one for a newborn, with the birth certificate as proof of age. There is no upper age limit for opening a PPF account either. When your child turns 18, the same account becomes theirs; they don't open a new one." },
       { type: 'subheading', text: 'What you usually need' },
       { type: 'bullet_list', items: [
         "The account opening form (Form 1) and the first deposit of at least ₹500.",
@@ -101,6 +103,7 @@ export const blogs = [
       { type: 'heading', text: 'Frequently asked questions' },
       { type: 'faq', items: [
         { q: 'Can I open a PPF account for my minor child?', a: "Yes. A parent or legal guardian can open one PPF account on behalf of each child under 18, at a post office or an authorised bank, with at least ₹500. Only one account is allowed per child, whichever guardian opens it." },
+        { q: 'Is there a minimum age to open a PPF account for a child?', a: "No. The PPF Scheme, 2019 sets no minimum age, so a parent or legal guardian can open one for a newborn, with the birth certificate as proof of age. There is no maximum age for opening a PPF account either." },
         { q: 'Is the ₹1.5 lakh PPF limit separate for my child\'s account?', a: "No. The ₹1.5 lakh a year limit includes your own PPF and the account you opened on behalf of your child. The other parent's own limit is separate." },
         { q: 'What is the PPF interest rate for a minor account?', a: "The same as any PPF account: 7.1% a year for October to December 2026, reset every quarter. Only irregular accounts, such as a second account for the same child, earn the 4% post office savings rate until the child turns 18." },
         { q: "What happens to my child's PPF account when they turn 18?", a: "Your child applies to change the account's status from minor to major, with their own KYC, and runs it from then on. The account continues to its maturity date; the 15 years do not restart." },
@@ -246,11 +249,11 @@ export const blogs = [
     slug: 'education-inflation-india-by-state',
     datePublished: '2026-11-30T10:00:00+05:30',
     title: 'How fast are education costs rising in your state?',
-    seoTitle: 'Education inflation in India by state, 2013 to 2025 | Nuberry',
-    subtitle: "We looked at 13 years of the government's official price data for 22 states. Education costs went up between 2.7% and 6.5% a year, depending on where you live.",
+    seoTitle: 'Education inflation rate in India: 5% a year, by state | Nuberry',
+    subtitle: "Across India, education costs went up about 5.0% a year from 2013 to 2025, and 4.0% in the 12 months to October 2026. By state, it ranges from 2.7% to 6.5% a year, from 13 years of the government's official price data.",
     topic: 'Research',
     readingTime: '6 min',
-    metaDescription: "Official government data for 22 states: education costs in India went up 2.7% to 6.5% a year from 2013 to 2025. See your state's number.",
+    metaDescription: "Education inflation in India averaged 5.0% a year from 2013 to 2025, and 4.0% in the 12 months to October 2026 (MoSPI CPI). See all 22 states.",
     waitlist: {
       title: 'Saving for their education?',
       text: "Nuberry opens a mutual fund folio in your child's name and runs the SIP for you, with a goal built on numbers like these. Join the waitlist and we'll tell you the day it opens.",
