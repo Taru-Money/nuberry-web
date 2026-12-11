@@ -10,7 +10,7 @@ It is **not** the app. The logged-in parent and child web app (login, signup, `/
 
 ## Stack
 
-- Astro 5, static output (`dist/`), deployed on Netlify. No server.
+- Astro 7, static output (`dist/`), deployed on Netlify. No server.
 - React only for the two calculators, as islands (`src/islands/`, `client:load`). Everything else is plain Astro and HTML, so every page ships real HTML for search engines. Do not turn this into a SPA.
 - `trailingSlash: 'always'`: every page URL ends in `/` and its canonical matches.
 - Fonts are self-hosted from `@fontsource` (Baloo 2, Figtree). No Google Fonts request.
