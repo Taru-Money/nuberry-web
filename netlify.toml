@@ -15,6 +15,14 @@
   status = 301
   force = true
 
+# Astro writes the sitemap as /sitemap-index.xml. Some crawlers and SEO tools
+# only try /sitemap.xml, which would otherwise 404.
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+  force = true
+
 # Merged into /blog/what-is-minor-mutual-fund/ on 6 Nov 2026 (two thin posts
 # competing for the same searches). Keep this redirect permanently.
 [[redirects]]

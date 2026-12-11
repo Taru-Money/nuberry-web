@@ -61,9 +61,9 @@ export const ORG_PROFILES = [
 // Ads and pixel IDs carried over from taru.money. They only load on the
 // production host, so previews and local builds never fire events.
 export const ANALYTICS = {
-  // Off until launch (decided 29 Nov 2026): no GA4, Google Ads or Meta pixel loads anywhere.
-  // Set to true to turn all three back on; the IDs below are kept for that.
-  enabled: false,
+  // Turned back on 11 Dec 2026 (had been off since 29 Nov). Set to false to stop
+  // GA4, Google Ads and the Meta pixel loading anywhere; the IDs below stay.
+  enabled: true,
   productionHosts: ['nuberry.in', 'www.nuberry.in'],
   googleAdsId: 'AW-18172166013',
   googleAdsLeadConversion: 'AW-18172166013/aC8FCKyqn7YcEP3-lNlD',
