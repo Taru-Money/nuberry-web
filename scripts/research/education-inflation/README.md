@@ -19,5 +19,16 @@ The November 2026 build pulled the same API endpoints from a browser session (th
 could not reach `api.mospi.gov.in`) and cross-checked: the browser and `analyze.py` gave identical
 rates for every state.
 
-To refresh: when MoSPI publishes a new month on the 2024=100 series, rerun both steps with that
-year and month, then update the "latest year" figures in the article copy in `src/data/blogs.js`.
+To refresh each month: the 2012=100 series ended in December 2025, so only the "last 12 months"
+figures change. When MoSPI publishes a new month on the 2024=100 series (around the 12th):
+
+1. `fetch_mospi.py <work dir> <year> <month> --latest-only` (one small query, a few seconds).
+2. `refresh_latest.py <work dir> <repo root>`: updates the latest column, the by-level figures and
+   `latest_month` in `src/data/eduInflation.json`, and the last column of the download CSV. It prints
+   every changed figure.
+3. Update the article copy in `src/data/blogs.js` (subtitle, meta description, key facts, table
+   column, the "last 12 months" section and FAQ, `temporalCoverage`, `dateModified`) and the column
+   note in `public/data/education-inflation-study/README.txt`.
+
+The December 2026 refresh (November 2026 data) pulled the latest month from a browser session, as
+before, and wrote `data/education_2024_series_latest.csv` in the same format.
