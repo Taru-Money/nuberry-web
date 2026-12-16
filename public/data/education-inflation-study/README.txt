@@ -22,7 +22,8 @@ MoSPI, Consumer Price Index, base 2012=100, monthly, from the eSankhyiki API
   - Rural, urban and combined
 State-level sub-group indices start in January 2013. The 2012=100 series ends in
 December 2025. The latest year comes from MoSPI's 2024=100 series, division 10
-(Education services), rural and urban combined.
+(Education services), rural and urban combined: November 2026, downloaded
+December 2026.
 
 
 Method
@@ -45,7 +46,7 @@ nuberry-education-inflation-by-state-2013-2025.csv
     the same for the general CPI.
   education_2025_vs_2024_pct: 2025 average over 2024 average.
   rs_100000_in_2013_became_rs_in_2025: rural and urban combined.
-  education_yoy_2026-10_2024_base_pct: October 2026 over October 2025, 2024=100 series.
+  education_yoy_2026-11_2024_base_pct: November 2026 over November 2025, 2024=100 series.
 
 nuberry-education-index-by-state-2013-equals-100.csv
   The yearly average education index (rural and urban combined) for each state,

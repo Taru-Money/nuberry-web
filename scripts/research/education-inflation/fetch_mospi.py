@@ -1,5 +1,7 @@
 """Step 1: download CPI (base 2012=100) from MoSPI's eSankhyiki API into data/.
-Usage: python3 fetch_mospi.py <work dir> [latest year] [latest month]   (default 2026 10)
+Usage: python3 fetch_mospi.py <work dir> [latest year] [latest month] [--latest-only]   (default 2026 10)
+With --latest-only it skips the 2012=100 pulls (that series ended in December 2025) and
+fetches only the latest month of the 2024=100 series, for refresh_latest.py.
 
 Writes three monthly CSVs (columns: state,sector,year,month,index,inflation,status), and
 for each a *_annual.csv (state,sector,year,months,avg_index) that analyze.py reads:
@@ -73,9 +75,7 @@ def write(path, rows, name_key):
             w.writerow([name, sector, y, len(v), round(sum(v) / len(v), 4)])
 
 
-if __name__ == '__main__':
-    W = sys.argv[1]
-    os.makedirs(f'{W}/data', exist_ok=True)
+def pull_2012_series(W):
     base = {'base_year': 2012, 'level': 'Group', 'series': 'Current', 'state_code': STATES, 'sector_code': '1,2,3'}
     write(f'{W}/data/education_by_state.csv', pull({**base, 'group_code': 6, 'subgroup_code': '6.1.05'}), 'state')
     write(f'{W}/data/general_by_state.csv', pull({**base, 'group_code': 0}), 'state')
@@ -84,7 +84,8 @@ if __name__ == '__main__':
         d['state'] = d.get('item') or d.get('item_name') or d.get('description', '')
     write(f'{W}/data/education_items.csv', items, 'state')
 
-    ly, lm = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (2026, 10)
+
+def fetch_latest(W, ly, lm):
     latest = []
     for page in range(1, 50):
         data = get({'base_year': 2024, 'series': 'Current', 'year': ly, 'month_code': lm, 'sector_code': 3,
@@ -99,3 +100,15 @@ if __name__ == '__main__':
         for d in latest:
             if d['code'] == '10' or (d['state'] == 'All India' and d['code'] in ('10.1', '10.2', '10.4', '10.5')):
                 w.writerow([d['state'], d['code'], d.get('group') or d['division'], ly, lm, d['index'], d['inflation']])
+
+
+if __name__ == '__main__':
+    only_latest = '--latest-only' in sys.argv
+    args = [a for a in sys.argv[1:] if a != '--latest-only']
+    W = args[0]
+    os.makedirs(f'{W}/data', exist_ok=True)
+    if not only_latest:
+        pull_2012_series(W)
+    ly, lm = (int(args[1]), int(args[2])) if len(args) > 2 else (2026, 10)
+    fetch_latest(W, ly, lm)
+

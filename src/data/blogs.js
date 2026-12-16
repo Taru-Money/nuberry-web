@@ -248,12 +248,13 @@ export const blogs = [
     id: 12,
     slug: 'education-inflation-india-by-state',
     datePublished: '2026-11-30T10:00:00+05:30',
+    dateModified: '2026-12-16T12:00:00+05:30',
     title: 'How fast are education costs rising in your state?',
     seoTitle: 'Education inflation rate in India: 5% a year, by state | Nuberry',
-    subtitle: "Across India, education costs went up about 5.0% a year from 2013 to 2025, and 4.0% in the 12 months to October 2026. By state, it ranges from 2.7% to 6.5% a year, from 13 years of the government's official price data.",
+    subtitle: "Across India, education costs went up about 5.0% a year from 2013 to 2025, and 3.9% in the 12 months to November 2026. By state, it ranges from 2.7% to 6.5% a year, from 13 years of the government's official price data.",
     topic: 'Research',
     readingTime: '6 min',
-    metaDescription: "Education inflation in India averaged 5.0% a year from 2013 to 2025, and 4.0% in the 12 months to October 2026 (MoSPI CPI). See all 22 states.",
+    metaDescription: "Education inflation in India averaged 5.0% a year from 2013 to 2025, and 3.9% in the 12 months to November 2026 (MoSPI CPI). See all 22 states.",
     waitlist: {
       title: 'Saving for their education?',
       text: "Nuberry opens a mutual fund folio in your child's name and runs the SIP for you, with a goal built on numbers like these. Join the waitlist and we'll tell you the day it opens.",
@@ -263,7 +264,7 @@ export const blogs = [
       name: 'Education Inflation in India by State, 2013 to 2025 (CPI Education Sub-group, Derived Annual Rates)',
       description: "Average yearly change in MoSPI's Consumer Price Index (base 2012=100) for Education, for 22 states and All India, rural, urban and combined, 2013 to 2025, compared with the general index; the latest year-on-year change from the 2024=100 series; and an education index by state rebased to 2013=100.",
       license: 'https://creativecommons.org/licenses/by/4.0/',
-      temporalCoverage: '2013-01/2026-10',
+      temporalCoverage: '2013-01/2026-11',
       keywords: ['education inflation', 'consumer price index', 'India', 'states', 'school fees', 'education planning'],
       files: ['/data/education-inflation-study/nuberry-education-inflation-by-state-2013-2025.csv', '/data/education-inflation-study/nuberry-education-index-by-state-2013-equals-100.csv'],
     },
@@ -278,7 +279,7 @@ export const blogs = [
           '**That is about the same pace as everyday prices**, which went up 4.9% a year.',
           '**Your state matters.** Fastest: Andhra Pradesh (6.5%), Telangana (6.4%), Tamil Nadu (5.8%). Slowest: Delhi (2.7%), Maharashtra (3.7%), Chhattisgarh (3.9%).',
           '**School and college fees went up the fastest**, about 5.1% a year. Tuition and coaching went up 4.3%, books and stationery 4.1%.',
-          '**In the last 12 months** (to October 2026), education costs across India went up 4.0%.',
+          '**In the last 12 months** (to November 2026), education costs across India went up 3.9%.',
         ],
       },
       { type: 'callout', title: 'Where do these numbers come from?', text: "Every month, the Ministry of Statistics and Programme Implementation (MoSPI) checks the prices of hundreds of everyday things, from vegetables to school fees, in towns and villages across India. This is called the Consumer Price Index, or CPI. It is the same data behind the inflation figure you hear on the news. Inside it is a separate number just for education: school and college fees, tuition and coaching, books and stationery. That is the number we used." },
@@ -298,7 +299,7 @@ export const blogs = [
 
       { type: 'heading', text: 'All 22 states side by side' },
       { type: 'edu_chart' },
-      { type: 'table', caption: 'Average rise in education costs and in everyday prices each year, 2013 to 2025, whole state. Last 12 months: October 2025 to October 2026. Source: MoSPI Consumer Price Index. Analysis: Nuberry.', headers: ['State', 'Education costs, rise a year', 'Everyday prices, rise a year', 'Last 12 months'], rows: [["**All India**", "5.0%", "4.9%", "4.0%"], ["Andhra Pradesh", "6.5%", "5.0%", "7.2%"], ["Telangana", "6.4%", "5.2%", "5.9%"], ["Tamil Nadu", "5.8%", "5.2%", "8.0%"], ["Haryana", "5.7%", "4.9%", "3.7%"], ["Jammu & Kashmir", "5.6%", "5.5%", "3.4%"], ["Punjab", "5.6%", "4.6%", "4.0%"], ["Rajasthan", "5.5%", "4.8%", "3.0%"], ["Kerala", "5.4%", "5.6%", "4.5%"], ["Madhya Pradesh", "5.2%", "4.8%", "3.5%"], ["Karnataka", "5.2%", "5.1%", "1.3%"], ["Odisha", "5.1%", "4.9%", "2.1%"], ["Assam", "5.0%", "5.0%", "2.6%"], ["Himachal Pradesh", "4.9%", "4.4%", "1.9%"], ["Jharkhand", "4.8%", "4.6%", "4.2%"], ["Uttar Pradesh", "4.7%", "4.8%", "3.1%"], ["West Bengal", "4.5%", "5.0%", "1.6%"], ["Bihar", "4.5%", "4.6%", "2.3%"], ["Gujarat", "4.4%", "4.6%", "4.8%"], ["Uttarakhand", "4.3%", "4.9%", "2.1%"], ["Chhattisgarh", "3.9%", "4.5%", "2.4%"], ["Maharashtra", "3.7%", "4.8%", "3.5%"], ["Delhi", "2.7%", "4.0%", "10.1%"]] },
+      { type: 'table', caption: 'Average rise in education costs and in everyday prices each year, 2013 to 2025, whole state. Last 12 months: November 2025 to November 2026. Source: MoSPI Consumer Price Index. Analysis: Nuberry.', headers: ['State', 'Education costs, rise a year', 'Everyday prices, rise a year', 'Last 12 months'], rows: [["**All India**", "5.0%", "4.9%", "3.9%"], ["Andhra Pradesh", "6.5%", "5.0%", "7.3%"], ["Telangana", "6.4%", "5.2%", "5.9%"], ["Tamil Nadu", "5.8%", "5.2%", "7.6%"], ["Haryana", "5.7%", "4.9%", "3.7%"], ["Jammu & Kashmir", "5.6%", "5.5%", "3.5%"], ["Punjab", "5.6%", "4.6%", "4.0%"], ["Rajasthan", "5.5%", "4.8%", "3.1%"], ["Kerala", "5.4%", "5.6%", "4.6%"], ["Madhya Pradesh", "5.2%", "4.8%", "3.4%"], ["Karnataka", "5.2%", "5.1%", "1.3%"], ["Odisha", "5.1%", "4.9%", "2.2%"], ["Assam", "5.0%", "5.0%", "2.6%"], ["Himachal Pradesh", "4.9%", "4.4%", "1.9%"], ["Jharkhand", "4.8%", "4.6%", "4.1%"], ["Uttar Pradesh", "4.7%", "4.8%", "3.2%"], ["West Bengal", "4.5%", "5.0%", "1.8%"], ["Bihar", "4.5%", "4.6%", "2.8%"], ["Gujarat", "4.4%", "4.6%", "5.0%"], ["Uttarakhand", "4.3%", "4.9%", "2.1%"], ["Chhattisgarh", "3.9%", "4.5%", "2.7%"], ["Maharashtra", "3.7%", "4.8%", "4.0%"], ["Delhi", "2.7%", "4.0%", "-0.1%"]] },
       { type: 'paragraph', text: "**Which states are not included?** MoSPI publishes a separate education number for 22 states only. Goa, the north-eastern states other than Assam (Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim and Tripura) and the union territories (Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Ladakh, Lakshadweep and Puducherry) are not covered. Delhi and Jammu and Kashmir are." },
 
       { type: 'heading', text: 'Which education costs went up the most?' },
@@ -310,10 +311,10 @@ export const blogs = [
         ['Stationery and photocopying', '4.1%'],
         ['Other costs, such as online courses', '4.1%'],
       ]},
-      { type: 'paragraph', text: "MoSPI has also started splitting education by level. In the 12 months to October 2026, pre-school and primary school (up to class 5) went up 4.9% across India, secondary school (class 6 to 12) 4.4% and college 3.6%." },
+      { type: 'paragraph', text: "MoSPI has also started splitting education by level. In the 12 months to November 2026, pre-school and primary school (up to class 5) went up 5.0% across India, secondary school (class 6 to 12) 4.4% and college 2.0%." },
 
       { type: 'heading', text: 'What happened in the last 12 months?' },
-      { type: 'paragraph', text: "Across India, education costs went up 4.0% in the 12 months to October 2026. A few states moved far from their usual pace. Delhi went up 10.1%, after being the slowest state for 12 years. Tamil Nadu went up 8.0% and Andhra Pradesh 7.2%. Karnataka went up just 1.3%. A single year can jump around a lot, so the 13-year number is the better guide for long-term planning." },
+      { type: 'paragraph', text: "Across India, education costs went up 3.9% in the 12 months to November 2026. A few states moved far from their usual pace. Tamil Nadu went up 7.6% and Andhra Pradesh 7.3%, while Karnataka went up just 1.3%. Delhi shows how much one month can move this number. Its education prices jumped about 10% in a single month, November 2025, and have barely moved since. So Delhi's 12-month rise was 10.1% up to October 2026, then about zero (-0.1%) in November, once that jump dropped out of the 12 months. A single year can jump around a lot, so the 13-year number is the better guide for long-term planning." },
 
       // AKSHAY: this section is where your own view goes. Rewrite it in your voice.
       { type: 'heading', text: 'What this means for your planning' },
@@ -322,7 +323,7 @@ export const blogs = [
 
       { type: 'heading', text: 'Frequently asked questions' },
       { type: 'faq', items: [
-        { q: 'What is the education inflation rate in India?', a: "According to the government's Consumer Price Index, education costs in India went up about 5.0% a year from 2013 to 2025. In the 12 months to October 2026, they went up 4.0%." },
+        { q: 'What is the education inflation rate in India?', a: "According to the government's Consumer Price Index, education costs in India went up about 5.0% a year from 2013 to 2025. In the 12 months to November 2026, they went up 3.9%." },
         { q: 'Which state has the highest education inflation?', a: 'From 2013 to 2025, education costs went up fastest in Andhra Pradesh (6.5% a year), Telangana (6.4%) and Tamil Nadu (5.8%), and slowest in Delhi (2.7%), Maharashtra (3.7%) and Chhattisgarh (3.9%).' },
         { q: 'Is 10% education inflation realistic?', a: 'Across India the official data shows about 5% a year from 2013 to 2025, and no state averaged more than 6.5%. Many plans still use 10% as a buffer, which can make sense for costly courses such as private professional degrees or study abroad that this data does not cover well.' },
         { q: 'How much have school fees gone up in India?', a: 'School and college fees went up about 5.1% a year across India from 2014 to 2025, the fastest of all education costs. Individual schools can be very different from this average.' },
