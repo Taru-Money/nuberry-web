@@ -1,22 +1,10 @@
 ---
 import Base from '../layouts/Base.astro'
 import MilestoneCalculator from '../islands/MilestoneCalculator.jsx'
-import { SITE_URL, BRAND, COMPANY, RISK_DISCLAIMER } from '../lib/site.js'
+import { BRAND, COMPANY, RISK_DISCLAIMER } from '../lib/site.js'
 
 const description =
   'See what a monthly SIP could be worth by the time your child turns 18, or work out how much to invest to reach a target, plus what waiting costs. No signup needed.'
-const jsonLd = [{
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Child SIP Calculator',
-  url: `${SITE_URL}/calculator/`,
-  description,
-  applicationCategory: 'FinanceApplication',
-  operatingSystem: 'Web',
-  isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  provider: { '@id': `${SITE_URL}/#organization` },
-}]
 ---
 <Base
   title="Child SIP Calculator: What Your Monthly SIP Adds Up To | Nuberry"
@@ -24,7 +12,6 @@ const jsonLd = [{
   ogTitle="Child SIP calculator | Nuberry"
   active="calculator"
   ownWaitlist
-  jsonLd={jsonLd}
   breadcrumbs={[{ name: 'SIP calculator', path: '/calculator/' }]}
 >
   <section class="wrap page-head">

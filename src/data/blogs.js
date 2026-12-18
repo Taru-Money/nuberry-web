@@ -115,7 +115,6 @@ export const blogs = [
       { type: 'sources', items: [
         { label: 'India Post: Public Provident Fund Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf' },
         { label: 'India Post: SB Order 22/2023, amendment to premature closure interest (in force 9 November 2023)', url: 'https://www.indiapost.gov.in/documents/posb/SB22_2023ECE_9187.pdf' },
-        { label: 'SBI: Public Provident Fund FAQ (loans and withdrawals)', url: 'https://sbi.bank.in/web/faq-s/faq-public-provident-fund' },
         { label: 'National Savings Institute (Ministry of Finance): PPF interest rate history', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178' },
         { label: 'Business Today: Ministry of Finance guidelines on irregular PPF accounts for minors, from 1 October 2024', url: 'https://www.businesstoday.in/personal-finance/news/story/ppf-rule-change-from-oct-1-these-accounts-for-minors-can-invite-penalty-do-you-have-any-445440-2024-09-11' },
         { label: 'Section 123, Income-tax Act, 2025 and Schedule XV (deductions, earlier 80C)', url: 'https://easevalue.com/income-tax-act-2025/section-123' },
@@ -747,8 +746,8 @@ export const blogs = [
       { type: 'sources', items: [
         { label: 'Income Tax Department: Section 99, Income-tax Act, 2025 (clubbing, including a minor child\'s income)', url: 'https://www.incometaxindia.gov.in/w/section-99-63' },
         { label: 'Clubbing of income under the Income-tax Act, 2025 (Sections 97 to 101), with the old-to-new section map', url: 'https://drspv.in/knowledge-bank/income-tax/ch-17-clubbing-income-sec60-65/' },
-        { label: 'Sections 196 and 198, Income-tax Act, 2025: short and long-term capital gains on equity', url: 'https://ebizfiling.com/blog/section-196-and-198-short-term-and-long-term-capital-gains/' },
-        { label: 'ClearTax: Section 156 rebate and special-rate income', url: 'https://cleartax.in/s/section-156-income-tax-act-2025' },
+        { label: 'Income Tax Department: Determination of tax in certain special cases (Sections 196 and 198, equity capital gains rates)', url: 'https://www.incometaxindia.gov.in/w/determination-of-tax-in-certain-special-cases' },
+        { label: 'Income Tax Department: Section 156, Income-tax Act, 2025 (rebate of income-tax for resident individuals)', url: 'https://www.incometaxindia.gov.in/w/section-156-88' },
         { label: 'ICICI Prudential Mutual Fund: Tax reckoner 2025-26 (specified mutual funds and equity rates)', url: 'https://www.icicipruamc.com/blob/knowledgecentre/tax_reckoner/Tax_Reckoner_2025_26.pdf' },
       ]},
     ],
@@ -1038,7 +1037,7 @@ export const blogs = [
         { label: 'India Post: Sukanya Samriddhi Account Scheme, 2019 (scheme text)', url: 'https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf' },
         { label: 'National Savings Institute (Ministry of Finance): SSY interest rate since inception, including October to December 2026', url: 'https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=179' },
         { label: 'Section 123, Income-tax Act, 2025 and Schedule XV (deductions, earlier 80C)', url: 'https://easevalue.com/income-tax-act-2025/section-123' },
-        { label: 'ClearTax: Sukanya Samriddhi Yojana rules and tax benefits', url: 'https://cleartax.in/s/sukanya-samriddhi-yojana' },
+        { label: 'Income Tax Department: Schedule II, Income-tax Act, 2025 (payments from a Sukanya Samriddhi account are not taxed)', url: 'https://www.incometaxindia.gov.in/w/schedule-ii-10' },
         { label: 'SEBI: Investment in units of mutual funds in the name of minor through guardian (12 May 2023)', url: 'https://www.sebi.gov.in/legal/circulars/may-2023/investment-in-units-of-mutual-funds-in-the-name-of-minor-through-guardian_71148.html' },
       ]},
     ],
