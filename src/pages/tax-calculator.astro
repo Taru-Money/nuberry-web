@@ -1,22 +1,9 @@
 ---
 import Base from '../layouts/Base.astro'
 import TaxCalculator from '../islands/TaxCalculator.jsx'
-import { SITE_URL } from '../lib/site.js'
 
 const description =
   "Compare the tax on a corpus redeemed after 18 in your child's name with the same corpus in yours. Equity and debt funds, gold, FDs. Free, no signup."
-const jsonLd = [{
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Child Investment Tax Calculator',
-  url: `${SITE_URL}/tax-calculator/`,
-  description,
-  applicationCategory: 'FinanceApplication',
-  operatingSystem: 'Any',
-  isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  provider: { '@id': `${SITE_URL}/#organization` },
-}]
 ---
 <Base
   title="Child Investment Tax Calculator India: Your Name vs Theirs | Nuberry"
@@ -25,7 +12,6 @@ const jsonLd = [{
   ogDescription="The tax on a corpus redeemed after 18 in your child's name, next to the same corpus in yours. Live, with your numbers."
   active="calculator"
   ownWaitlist
-  jsonLd={jsonLd}
   breadcrumbs={[{ name: 'Tax calculator', path: '/tax-calculator/' }]}
 >
   <section class="wrap page-head">
