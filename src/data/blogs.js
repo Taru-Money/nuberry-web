@@ -486,7 +486,7 @@ export const blogs = [
     id: 10,
     slug: 'sip-from-birth-to-18-what-the-data-shows',
     datePublished: '2026-11-12T12:00:00+05:30',
-    dateModified: '2026-11-20T12:00:00+05:30',
+    dateModified: '2026-12-24T12:00:00+05:30',
     title: 'SIP from birth to 18: what 27 years of data shows',
     seoTitle: 'SIP from birth to 18: what 27 years of data shows | Nuberry',
     subtitle: 'We ran ₹1,000 a month for 18 years through every start month since July 1999, and compared the Nifty 50 with PPF and fixed deposits after costs, tax and inflation.',
@@ -507,7 +507,8 @@ export const blogs = [
       files: ['/data/sip-18-study/nuberry-18-year-sip-windows.csv', '/data/sip-18-study/nuberry-15-year-sip-windows.csv', '/data/sip-18-study/nuberry-10-year-sip-windows.csv'],
     },
     body: [
-      // AKSHAY: rewrite these two paragraphs in your own voice.
+      // AKSHAY: rewrite these three paragraphs in your own voice.
+      { type: 'paragraph', text: "Over 18 years, a ₹1,000 monthly SIP in the Nifty 50 ended ahead of PPF and fixed deposits in all 113 periods we tested, after costs and tax. The ₹2,16,000 put in was worth ₹6,78,874 in the median period, against ₹4,69,428 in PPF. The gap was not always wide: in the worst period, the SIP finished only about ₹20,000 ahead of PPF. These are past results for an index. Past performance is not an indication of future returns." },
       { type: 'paragraph', text: "Every parent who starts saving for a child asks the same thing: what will this actually be worth when they turn 18? Calculators answer with one number built on one assumed rate. We wanted to see what really happened, across every possible start month, using only official data." },
       { type: 'paragraph', text: "So we took ₹1,000 a month for 18 years and ran it through 113 windows: one starting every month from July 1999 to November 2008, the full span the official Nifty 50 Total Return Index allows. We did the same for PPF and bank fixed deposits, then took off costs, tax and inflation. Four things stood out." },
       {
@@ -574,7 +575,7 @@ export const blogs = [
       { type: 'callout', title: 'What this does not mean', text: "An FD is not a bad product. It is the right place for money needed within a year or two, and for the last stretch before a goal. The finding is narrower: as the main 18-year savings for a child, an FD taxed at 20% or 30% has usually lost ground to prices." },
 
       { type: 'heading', text: 'How fast have education costs really risen?' },
-      { type: 'paragraph', text: "Many child-planning calculators assume education costs rise 10% a year or more. The official measure says otherwise. From January 2011 to September 2026, RBI's CPI education index rose about 5.5% a year. The general index rose about 5.5% too." },
+      { type: 'paragraph', text: "Many child-planning calculators assume education costs rise 10% a year or more. The official measure says otherwise. From January 2011 to September 2026, RBI's CPI education index rose about 5.5% a year. The general index rose about 5.5% too. Our [state-by-state education study](/blog/education-inflation-india-by-state/) puts the all-India figure at about 5.0% a year, because it covers 2013 to 2025 and leaves out two years of higher inflation." },
       { type: 'table', headers: ['Period', 'CPI general, a year', 'CPI education, a year'], rows: [
         ['Jan 2011 to Jan 2016', '7.0%', '7.6%'],
         ['Jan 2016 to Jan 2021', '4.4%', '4.8%'],
@@ -927,7 +928,7 @@ export const blogs = [
       { type: 'sources', items: [
         { label: 'SEBI: Investment in units of mutual funds in the name of minor through guardian (12 May 2023)', url: 'https://www.sebi.gov.in/legal/circulars/may-2023/investment-in-units-of-mutual-funds-in-the-name-of-minor-through-guardian_71148.html' },
         { label: 'SEBI: Investment in the name of minor through guardian and transmission of units (24 December 2019)', url: 'https://www.sebi.gov.in/legal/circulars/dec-2019/circular-on-investment-in-units-of-mutual-funds-in-the-name-of-minor-through-guardian-and-ease-of-process-for-transmission-of-units_45457.html' },
-        { label: 'AMFI: Minor attaining majority', url: 'https://amfiindia.com/investor-corner/investor-center/Minor_attaining_Majority.html' },
+        { label: 'AMFI: Updated guidelines on minor accounts and change of status from minor to major (Best Practices Circular 86, 16 July 2020)', url: 'https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU116-AMFI%20BP%20cir%20No.%2086-16-Jul-2020-%20Updated%20Guidelines%20reg.%20Minors%20Account%20and%20change%20of%20status%20from%20Minor%20to%20Major.pdf' },
         { label: 'Mutual Funds Sahi Hai (AMFI): Changing investor status from minor to major', url: 'https://www.mutualfundssahihai.com/en/what-process-changing-investor-status-minor-major' },
         { label: 'PPFAS Mutual Fund: Investments made on behalf of minors', url: 'https://amc.ppfas.com/faqs/investments-made-on-behalf-of-minors/index.php' },
         { label: 'Clubbing of income under the Income-tax Act, 2025 (Sections 97 to 101)', url: 'https://drspv.in/knowledge-bank/income-tax/ch-17-clubbing-income-sec60-65/' },
@@ -1119,7 +1120,7 @@ export const blogs = [
       { type: 'sources', items: [
         { label: 'SEBI: Investment in units of mutual funds in the name of minor through guardian (12 May 2023)', url: 'https://www.sebi.gov.in/legal/circulars/may-2023/investment-in-units-of-mutual-funds-in-the-name-of-minor-through-guardian_71148.html' },
         { label: 'SEBI: Investment in the name of minor through guardian and transmission of units (24 December 2019)', url: 'https://www.sebi.gov.in/legal/circulars/dec-2019/circular-on-investment-in-units-of-mutual-funds-in-the-name-of-minor-through-guardian-and-ease-of-process-for-transmission-of-units_45457.html' },
-        { label: 'AMFI: Minor attaining majority', url: 'https://amfiindia.com/investor-corner/investor-center/Minor_attaining_Majority.html' },
+        { label: 'AMFI: Updated guidelines on minor accounts and change of status from minor to major (Best Practices Circular 86, 16 July 2020)', url: 'https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU116-AMFI%20BP%20cir%20No.%2086-16-Jul-2020-%20Updated%20Guidelines%20reg.%20Minors%20Account%20and%20change%20of%20status%20from%20Minor%20to%20Major.pdf' },
       ]},
     ],
   },
@@ -1306,7 +1307,7 @@ export const blogs = [
         ['quant Mutual Fund', '[Request for change in status from Minor to Major](https://quantmutual.com/Admin/Pdf/Request_for_change_in_status_from_Minor_to_Major.pdf)'],
         ['Fund houses serviced by CAMS', '[CAMS minor attaining majority request form](https://www.camsonline.com/Investors/Service-requests/Service-Request-Forms/Minor-attains-Major)'],
       ], caption: 'Links checked November 2026. Fund houses update their forms, so if a link breaks, search the fund house site for "minor to major".' },
-      { type: 'paragraph', text: "For Kotak, ICICI Prudential or any fund house not listed, use the AMFI form and submit it at the fund house's branch or its registrar's service centre. Your child's account statement names the registrar. The [AMFI page on minors attaining majority](https://amfiindia.com/investor-corner/investor-center/Minor_attaining_Majority.html) has the full checklist." },
+      { type: 'paragraph', text: "For Kotak, ICICI Prudential or any fund house not listed, use the AMFI form and submit it at the fund house's branch or its registrar's service centre. Your child's account statement names the registrar. [AMFI's guidelines on minor accounts](https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU116-AMFI%20BP%20cir%20No.%2086-16-Jul-2020-%20Updated%20Guidelines%20reg.%20Minors%20Account%20and%20change%20of%20status%20from%20Minor%20to%20Major.pdf) (PDF) list what the fund house will ask for." },
 
       { type: 'heading', text: 'Can you do it online?' },
       { type: 'paragraph', text: "Often, yes. **MFCentral**, the common platform run by the two registrars CAMS and KFintech, lists minor to major as a service request across fund houses. It needs your child's KYC done first and works through the guardian's login. **CAMS** also runs its own online request for the funds it services, with OTP checks and an eSign from the guardian, and needs both of you present." },
@@ -1345,7 +1346,6 @@ export const blogs = [
       { type: 'sources', items: [
         { label: 'AMFI: Updated guidelines on minor accounts and change of status from minor to major (Best Practices Circular 86, 16 July 2020)', url: 'https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU116-AMFI%20BP%20cir%20No.%2086-16-Jul-2020-%20Updated%20Guidelines%20reg.%20Minors%20Account%20and%20change%20of%20status%20from%20Minor%20to%20Major.pdf' },
         { label: 'AMFI: Standard MAM form for change in status from minor to major', url: 'https://www.amfiindia.com/Themes/Theme1/downloads/MAMForm-forchangeinstatusfromMinortoMajor.pdf' },
-        { label: 'AMFI: Minor attaining majority', url: 'https://amfiindia.com/investor-corner/investor-center/Minor_attaining_Majority.html' },
         { label: 'SEBI: Investment in the name of minor through guardian and transmission of units (24 December 2019)', url: 'https://www.sebi.gov.in/legal/circulars/dec-2019/circular-on-investment-in-units-of-mutual-funds-in-the-name-of-minor-through-guardian-and-ease-of-process-for-transmission-of-units_45457.html' },
         { label: 'HDFC Mutual Fund: Investments made on behalf of minors', url: 'https://www.hdfcfund.com/investor-services/investments-made-behalf-minors' },
         { label: 'Tata Mutual Fund: How to convert a minor\'s folio to major status', url: 'https://www.tatamutualfund.com/blogs/how-convert-minors-mutual-fund-folio-major-status-step-step-guide' },
