@@ -26,6 +26,7 @@ export const FOUNDER = {
   role: 'Founder & CEO',
   linkedin: 'https://www.linkedin.com/in/akshaykumar91/',
   orcid: 'https://orcid.org/0009-0000-3364-7343',
+  ssrn: 'https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=14023848',
   photo: '/brand/akshay-kumar.jpg',
   // Author page. Every article is written by the founder, so this is the byline.
   path: '/author/akshay-kumar/',
