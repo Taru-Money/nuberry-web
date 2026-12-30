@@ -70,6 +70,7 @@ When the design system changes, re-export `tokens.json` and `components.css` int
 | Blog posts (block format) | `src/data/blogs.js`, rendered by `src/components/BlogBody.astro` |
 | Home FAQs | `src/data/faqs.js` |
 | Calculators | `src/islands/MilestoneCalculator.jsx`, `src/islands/TaxCalculator.jsx` |
+| Cost of raising a child | `src/pages/cost-of-raising-a-child.astro`; prices per city in `src/data/childCost.json`, maths in `src/lib/childCost.js` (plain JS, no React, runs at build and in the browser), dates in `src/data/childCostDates.js`. The totals in the text, FAQs and city table are worked out from the prices at build; the share image is not, so remake it if they change |
 | Client behaviour (theme, menu, waitlist, share, reveal) | `src/lib/client.js` |
 
 ## Waitlist
@@ -97,7 +98,7 @@ GA4 events (send them through `window.nbTrack(name, params)`, never call `gtag` 
 | Event | When | Params |
 | --- | --- | --- |
 | `generate_lead` | Waitlist sign-up succeeds, via `window.nbTrackLead(source)`, which also fires the Ads conversion and Meta `Lead` | `lead_source`: `landing`, `calculator`, `article:<slug>`, `about`, `tax-calculator` or `page:<path>` (the band Base.astro adds to pages without their own form) |
-| `calculator_used` | First interaction with a calculator, once per page view | `calculator`: `milestone`, `tax` or `sip18` (the start-month explorer in the 18-year SIP study) |
+| `calculator_used` | First interaction with a calculator, once per page view | `calculator`: `milestone`, `tax`, `child-cost` or `sip18` (the start-month explorer in the 18-year SIP study) |
 | `share` | Share button on an article | `content_type`, `item_id`, `method` |
 
 Page views, scrolls and outbound clicks come from GA4's enhanced measurement. Never send email addresses or any personal data in event params.

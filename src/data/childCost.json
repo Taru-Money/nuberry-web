@@ -1,0 +1,978 @@
+{
+ "cities": [
+  "Mumbai",
+  "Delhi NCR",
+  "Bengaluru",
+  "Chennai",
+  "Kolkata",
+  "Hyderabad",
+  "Pune",
+  "Ahmedabad"
+ ],
+ "city": {
+  "Mumbai": {
+   "birth": {
+    "gov": 6984,
+    "pvtn": 85501,
+    "cs": 91215,
+    "p75": 158832,
+    "p90": 179890
+   },
+   "care": {
+    "family": 0,
+    "creche": 60000,
+    "mid": 237000,
+    "nanny": 476179,
+    "japaprem": 901000,
+    "japanan": 1089000
+   },
+   "vacdoc": {
+    "gov": 1731,
+    "val": 51690,
+    "prem": 92350
+   },
+   "baby": {
+    "basic": 124700,
+    "val": 138700,
+    "prem": 289500
+   },
+   "school": {
+    "gov": 23809,
+    "low": 333325,
+    "reg": 719559,
+    "upp": 1730117,
+    "brand": 3095968,
+    "intl": 10153934
+   },
+   "tuition": {
+    "none": 0,
+    "reg": 152718,
+    "high": 282529
+   },
+   "coach": {
+    "none": 0,
+    "ob": 12000,
+    "op": 142000,
+    "pw": 326700,
+    "allen": 435000
+   },
+   "hobby": {
+    "none": 0,
+    "one": 435484,
+    "two": 978700
+   },
+   "living": {
+    "lean": 381253,
+    "typ": 584753,
+    "top": 1663852
+   },
+   "health": {
+    "gov": 3998,
+    "pvt": 71450
+   },
+   "college": {
+    "aided": 560000,
+    "iit": 1150000,
+    "state": 1250000,
+    "top": 2810000,
+    "mbbsg": 220000,
+    "mbbsp": 5850000,
+    "mbbsd": 11100000,
+    "usba": 19385755
+   },
+   "after": {
+    "none": 0,
+    "mtech": 230000,
+    "mbal": 500000,
+    "mbat": 3085000,
+    "mdg": 60000,
+    "mdp": 4100000,
+    "mdd": 12000000,
+    "usms": 12804038,
+    "usmba": 24453392
+   }
+  },
+  "Delhi NCR": {
+   "birth": {
+    "gov": 5820,
+    "pvtn": 41269,
+    "cs": 100527,
+    "p75": 119574,
+    "p90": 119574
+   },
+   "care": {
+    "family": 0,
+    "creche": 60000,
+    "mid": 276000,
+    "nanny": 380943,
+    "japaprem": 901000,
+    "japanan": 1089000
+   },
+   "vacdoc": {
+    "gov": 1731,
+    "val": 46190,
+    "prem": 86850
+   },
+   "baby": {
+    "basic": 124700,
+    "val": 138700,
+    "prem": 289500
+   },
+   "school": {
+    "gov": 31745,
+    "low": 322744,
+    "reg": 783050,
+    "upp": 1523773,
+    "brand": 2726724,
+    "intl": 15501672
+   },
+   "tuition": {
+    "none": 0,
+    "reg": 137447,
+    "high": 244349
+   },
+   "coach": {
+    "none": 0,
+    "ob": 12000,
+    "op": 142000,
+    "pw": 285400,
+    "allen": 437000
+   },
+   "hobby": {
+    "none": 0,
+    "one": 435484,
+    "two": 978700
+   },
+   "living": {
+    "lean": 406432,
+    "typ": 609932,
+    "top": 1736948
+   },
+   "health": {
+    "gov": 3998,
+    "pvt": 63139
+   },
+   "college": {
+    "aided": 560000,
+    "iit": 1150000,
+    "state": 1250000,
+    "top": 2810000,
+    "mbbsg": 220000,
+    "mbbsp": 5850000,
+    "mbbsd": 11100000,
+    "usba": 19385755
+   },
+   "after": {
+    "none": 0,
+    "mtech": 230000,
+    "mbal": 500000,
+    "mbat": 3085000,
+    "mdg": 60000,
+    "mdp": 4100000,
+    "mdd": 12000000,
+    "usms": 12804038,
+    "usmba": 24453392
+   }
+  },
+  "Bengaluru": {
+   "birth": {
+    "gov": 14814,
+    "pvtn": 83596,
+    "cs": 114283,
+    "p75": 162007,
+    "p90": 190472
+   },
+   "care": {
+    "family": 0,
+    "creche": 60000,
+    "mid": 177000,
+    "nanny": 380943,
+    "japaprem": 901000,
+    "japanan": 1089000
+   },
+   "vacdoc": {
+    "gov": 1731,
+    "val": 45190,
+    "prem": 85850
+   },
+   "baby": {
+    "basic": 124700,
+    "val": 138700,
+    "prem": 289500
+   },
+   "school": {
+    "gov": 38094,
+    "low": 306871,
+    "reg": 830668,
+    "upp": 1439119,
+    "brand": 2575240,
+    "intl": 11572100
+   },
+   "tuition": {
+    "none": 0,
+    "reg": 99267,
+    "high": 183262
+   },
+   "coach": {
+    "none": 0,
+    "ob": 12000,
+    "op": 142000,
+    "pw": 337400,
+    "allen": 365000
+   },
+   "hobby": {
+    "none": 0,
+    "one": 435484,
+    "two": 978700
+   },
+   "living": {
+    "lean": 396584,
+    "typ": 600084,
+    "top": 1708359
+   },
+   "health": {
+    "gov": 3998,
+    "pvt": 61439
+   },
+   "college": {
+    "aided": 560000,
+    "iit": 1150000,
+    "state": 1250000,
+    "top": 2810000,
+    "mbbsg": 220000,
+    "mbbsp": 5850000,
+    "mbbsd": 11100000,
+    "usba": 19385755
+   },
+   "after": {
+    "none": 0,
+    "mtech": 230000,
+    "mbal": 500000,
+    "mbat": 3085000,
+    "mdg": 60000,
+    "mdp": 4100000,
+    "mdd": 12000000,
+    "usms": 12804038,
+    "usmba": 24453392
+   }
+  },
+  "Chennai": {
+   "birth": {
+    "gov": 7196,
+    "pvtn": 67300,
+    "cs": 93754,
+    "p75": 137245,
+    "p90": 158726
+   },
+   "care": {
+    "family": 0,
+    "creche": 60000,
+    "mid": 210000,
+    "nanny": 301580,
+    "japaprem": 901000,
+    "japanan": 903000
+   },
+   "vacdoc": {
+    "gov": 1731,
+    "val": 44090,
+    "prem": 84750
+   },
+   "baby": {
+    "basic": 124700,
+    "val": 138700,
+    "prem": 289500
+   },
+   "school": {
+    "gov": 44443,
+    "low": 375652,
+    "reg": 735432,
+    "upp": 1439119,
+    "brand": 2575240,
+    "intl": 12692417
+   },
+   "tuition": {
+    "none": 0,
+    "reg": 61087,
+    "high": 114539
+   },
+   "coach": {
+    "none": 0,
+    "ob": 12000,
+    "op": 142000,
+    "pw": 337400,
+    "allen": 372000
+   },
+   "hobby": {
+    "none": 0,
+    "one": 435484,
+    "two": 978700
+   },
+   "living": {
+    "lean": 398497,
+    "typ": 601997,
+    "top": 1713914
+   },
+   "health": {
+    "gov": 3998,
+    "pvt": 59739
+   },
+   "college": {
+    "aided": 560000,
+    "iit": 1150000,
+    "state": 1250000,
+    "top": 2810000,
+    "mbbsg": 220000,
+    "mbbsp": 5850000,
+    "mbbsd": 11100000,
+    "usba": 19385755
+   },
+   "after": {
+    "none": 0,
+    "mtech": 230000,
+    "mbal": 500000,
+    "mbat": 3085000,
+    "mdg": 60000,
+    "mdp": 4100000,
+    "mdd": 12000000,
+    "usms": 12804038,
+    "usmba": 24453392
+   }
+  },
+  "Kolkata": {
+   "birth": {
+    "gov": 6984,
+    "pvtn": 29100,
+    "cs": 48147,
+    "p75": 84654,
+    "p90": 131002
+   },
+   "care": {
+    "family": 0,
+    "creche": 60000,
+    "mid": 210000,
+    "nanny": 222217,
+    "japaprem": 901000,
+    "japanan": 714000
+   },
+   "vacdoc": {
+    "gov": 1731,
+    "val": 46190,
+    "prem": 86850
+   },
+   "baby": {
+    "basic": 124700,
+    "val": 138700,
+    "prem": 289500
+   },
+   "school": {
+    "gov": 34920,
+    "low": 227508,
+    "reg": 788341,
+    "upp": 1740699,
+    "brand": 3114904,
+    "intl": 3981250
+   },
+   "tuition": {
+    "none": 0,
+    "reg": 137447,
+    "high": 251985
+   },
+   "coach": {
+    "none": 0,
+    "ob": 12000,
+    "op": 142000,
+    "pw": 283100,
+    "allen": 358000
+   },
+   "hobby": {
+    "none": 0,
+    "one": 435484,
+    "two": 978700
+   },
+   "living": {
+    "lean": 347108,
+    "typ": 550608,
+    "top": 1564727
+   },
+   "health": {
+    "gov": 3998,
+    "pvt": 63139
+   },
+   "college": {
+    "aided": 560000,
+    "iit": 1150000,
+    "state": 1250000,
+    "top": 2810000,
+    "mbbsg": 220000,
+    "mbbsp": 5850000,
+    "mbbsd": 11100000,
+    "usba": 19385755
+   },
+   "after": {
+    "none": 0,
+    "mtech": 230000,
+    "mbal": 500000,
+    "mbat": 3085000,
+    "mdg": 60000,
+    "mdp": 4100000,
+    "mdd": 12000000,
+    "usms": 12804038,
+    "usmba": 24453392
+   }
+  },
+  "Hyderabad": {
+   "birth": {
+    "gov": 8677,
+    "pvtn": 64125,
+    "cs": 89416,
+    "p75": 107722,
+    "p90": 130473
+   },
+   "care": {
+    "family": 0,
+    "creche": 60000,
+    "mid": 177000,
+    "nanny": 333325,
+    "japaprem": 901000,
+    "japanan": 975000
+   },
+   "vacdoc": {
+    "gov": 1731,
+    "val": 44090,
+    "prem": 84750
+   },
+   "baby": {
+    "basic": 124700,
+    "val": 138700,
+    "prem": 289500
+   },
+   "school": {
+    "gov": 34920,
+    "low": 359780,
+    "reg": 730141,
+    "upp": 1513191,
+    "brand": 2707789,
+    "intl": 4061574
+   },
+   "tuition": {
+    "none": 0,
+    "reg": 53451,
+    "high": 99267
+   },
+   "coach": {
+    "none": 0,
+    "ob": 12000,
+    "op": 142000,
+    "pw": 304700,
+    "allen": 350000
+   },
+   "hobby": {
+    "none": 0,
+    "one": 435484,
+    "two": 978700
+   },
+   "living": {
+    "lean": 415978,
+    "typ": 619478,
+    "top": 1764663
+   },
+   "health": {
+    "gov": 3998,
+    "pvt": 59739
+   },
+   "college": {
+    "aided": 560000,
+    "iit": 1150000,
+    "state": 1250000,
+    "top": 2810000,
+    "mbbsg": 220000,
+    "mbbsp": 5850000,
+    "mbbsd": 11100000,
+    "usba": 19385755
+   },
+   "after": {
+    "none": 0,
+    "mtech": 230000,
+    "mbal": 500000,
+    "mbat": 3085000,
+    "mdg": 60000,
+    "mdp": 4100000,
+    "mdd": 12000000,
+    "usms": 12804038,
+    "usmba": 24453392
+   }
+  },
+  "Pune": {
+   "birth": {
+    "gov": 9524,
+    "pvtn": 49787,
+    "cs": 84654,
+    "p75": 119574,
+    "p90": 174599
+   },
+   "care": {
+    "family": 0,
+    "creche": 60000,
+    "mid": 192000,
+    "nanny": 253962,
+    "japaprem": 901000,
+    "japanan": 807000
+   },
+   "vacdoc": {
+    "gov": 1731,
+    "val": 44090,
+    "prem": 84750
+   },
+   "baby": {
+    "basic": 124700,
+    "val": 138700,
+    "prem": 289500
+   },
+   "school": {
+    "gov": 31745,
+    "low": 280417,
+    "reg": 677232,
+    "upp": 1724826,
+    "brand": 3086500,
+    "intl": 6430825
+   },
+   "tuition": {
+    "none": 0,
+    "reg": 114539,
+    "high": 213806
+   },
+   "coach": {
+    "none": 0,
+    "ob": 12000,
+    "op": 142000,
+    "pw": 279500,
+    "allen": 365000
+   },
+   "hobby": {
+    "none": 0,
+    "one": 435484,
+    "two": 978700
+   },
+   "living": {
+    "lean": 381253,
+    "typ": 584753,
+    "top": 1663852
+   },
+   "health": {
+    "gov": 3998,
+    "pvt": 59739
+   },
+   "college": {
+    "aided": 560000,
+    "iit": 1150000,
+    "state": 1250000,
+    "top": 2810000,
+    "mbbsg": 220000,
+    "mbbsp": 5850000,
+    "mbbsd": 11100000,
+    "usba": 19385755
+   },
+   "after": {
+    "none": 0,
+    "mtech": 230000,
+    "mbal": 500000,
+    "mbat": 3085000,
+    "mdg": 60000,
+    "mdp": 4100000,
+    "mdd": 12000000,
+    "usms": 12804038,
+    "usmba": 24453392
+   }
+  },
+  "Ahmedabad": {
+   "birth": {
+    "gov": 8677,
+    "pvtn": 30687,
+    "cs": 66983,
+    "p75": 94389,
+    "p90": 107405
+   },
+   "care": {
+    "family": 0,
+    "creche": 60000,
+    "mid": 210000,
+    "nanny": 317453,
+    "japaprem": 901000,
+    "japanan": 939000
+   },
+   "vacdoc": {
+    "gov": 1731,
+    "val": 42990,
+    "prem": 83650
+   },
+   "baby": {
+    "basic": 124700,
+    "val": 138700,
+    "prem": 289500
+   },
+   "school": {
+    "gov": 36507,
+    "low": 280417,
+    "reg": 703687,
+    "upp": 1534354,
+    "brand": 2745660,
+    "intl": 2724639
+   },
+   "tuition": {
+    "none": 0,
+    "reg": 137447,
+    "high": 244349
+   },
+   "coach": {
+    "none": 0,
+    "ob": 12000,
+    "op": 142000,
+    "pw": 283100,
+    "allen": 380000
+   },
+   "hobby": {
+    "none": 0,
+    "one": 435484,
+    "two": 978700
+   },
+   "living": {
+    "lean": 377211,
+    "typ": 580711,
+    "top": 1652117
+   },
+   "health": {
+    "gov": 3998,
+    "pvt": 58039
+   },
+   "college": {
+    "aided": 560000,
+    "iit": 1150000,
+    "state": 1250000,
+    "top": 2810000,
+    "mbbsg": 220000,
+    "mbbsp": 5850000,
+    "mbbsd": 11100000,
+    "usba": 19385755
+   },
+   "after": {
+    "none": 0,
+    "mtech": 230000,
+    "mbal": 500000,
+    "mbat": 3085000,
+    "mdg": 60000,
+    "mdp": 4100000,
+    "mdd": 12000000,
+    "usms": 12804038,
+    "usmba": 24453392
+   }
+  }
+ },
+ "presets": {
+  "Essential": {
+   "birth": "cs",
+   "care": "mid",
+   "vacdoc": "val",
+   "baby": "val",
+   "school": "reg",
+   "tuition": "reg",
+   "coach": "op",
+   "hobby": "one",
+   "living": "typ",
+   "health": "pvt",
+   "college": "state",
+   "after": "mbal"
+  },
+  "Premium": {
+   "birth": "p75",
+   "care": "japaprem",
+   "vacdoc": "prem",
+   "baby": "prem",
+   "school": "brand",
+   "tuition": "high",
+   "coach": "allen",
+   "hobby": "two",
+   "living": "top",
+   "health": "pvt",
+   "college": "top",
+   "after": "mbat"
+  },
+  "Global": {
+   "birth": "p90",
+   "care": "japanan",
+   "vacdoc": "prem",
+   "baby": "prem",
+   "school": "intl",
+   "tuition": "high",
+   "coach": "allen",
+   "hobby": "two",
+   "living": "top",
+   "health": "pvt",
+   "college": "usba",
+   "after": "usmba"
+  },
+  "Government": {
+   "birth": "gov",
+   "care": "family",
+   "vacdoc": "gov",
+   "baby": "basic",
+   "school": "gov",
+   "tuition": "none",
+   "coach": "ob",
+   "hobby": "none",
+   "living": "lean",
+   "health": "gov",
+   "college": "aided",
+   "after": "none"
+  }
+ },
+ "labels": {
+  "birth": [
+   [
+    "gov",
+    "Government hospital, normal delivery"
+   ],
+   [
+    "pvtn",
+    "Private hospital, normal delivery"
+   ],
+   [
+    "cs",
+    "Private C-section, typical price"
+   ],
+   [
+    "p75",
+    "Private C-section, higher price (only 1 in 4 pay more)"
+   ],
+   [
+    "p90",
+    "Private C-section, top price (only 1 in 10 pay more)"
+   ]
+  ],
+  "care": [
+   [
+    "family",
+    "Grandparents or family"
+   ],
+   [
+    "creche",
+    "Low-cost crèche"
+   ],
+   [
+    "mid",
+    "Mid-priced daycare"
+   ],
+   [
+    "nanny",
+    "Full-time nanny (household help)"
+   ],
+   [
+    "japaprem",
+    "Live-in baby helper (japa) for 6 months, then premium daycare"
+   ],
+   [
+    "japanan",
+    "Japa for 6 months, then a trained nanny"
+   ]
+  ],
+  "vacdoc": [
+   [
+    "gov",
+    "Free government vaccines, government doctor"
+   ],
+   [
+    "val",
+    "Private doctor, all vaccines in value brands"
+   ],
+   [
+    "prem",
+    "Private doctor, all vaccines in premium brands"
+   ]
+  ],
+  "baby": [
+   [
+    "basic",
+    "Basic: value brands, little formula"
+   ],
+   [
+    "val",
+    "Value brands, formula top-up in year one"
+   ],
+   [
+    "prem",
+    "Premium brands, formula top-up in year one"
+   ]
+  ],
+  "school": [
+   [
+    "gov",
+    "Government school"
+   ],
+   [
+    "low",
+    "Low-fee private school (under ₹30,000 a year)"
+   ],
+   [
+    "reg",
+    "Regular private school (₹30,000 to ₹75,000 a year)"
+   ],
+   [
+    "upp",
+    "Mid-to-high private school (₹75,000 to ₹1.5 lakh a year)"
+   ],
+   [
+    "brand",
+    "Branded school (₹1.5 lakh a year or more)"
+   ],
+   [
+    "intl",
+    "International school (IB or Cambridge)"
+   ]
+  ],
+  "tuition": [
+   [
+    "none",
+    "No tuition"
+   ],
+   [
+    "reg",
+    "Tuition at regular rates"
+   ],
+   [
+    "high",
+    "Tuition at higher rates"
+   ]
+  ],
+  "coach": [
+   [
+    "none",
+    "No coaching"
+   ],
+   [
+    "ob",
+    "Online coaching, budget"
+   ],
+   [
+    "op",
+    "Online coaching, premium"
+   ],
+   [
+    "pw",
+    "Classroom coaching, national chain (e.g. PW)"
+   ],
+   [
+    "allen",
+    "Classroom coaching, premium chain (e.g. Allen)"
+   ]
+  ],
+  "hobby": [
+   [
+    "none",
+    "No hobby classes"
+   ],
+   [
+    "one",
+    "One class at a time"
+   ],
+   [
+    "two",
+    "Mostly two classes, at higher prices"
+   ]
+  ],
+  "living": [
+   [
+    "lean",
+    "Lean: half the usual pocket money, birthdays and phone"
+   ],
+   [
+    "typ",
+    "What a typical city family spends"
+   ],
+   [
+    "top",
+    "What the top 5% of city families spend"
+   ]
+  ],
+  "health": [
+   [
+    "gov",
+    "Government doctor"
+   ],
+   [
+    "pvt",
+    "Private doctor and dentist"
+   ]
+  ],
+  "college": [
+   [
+    "aided",
+    "Government-aided college, arts or commerce (e.g. Delhi University)"
+   ],
+   [
+    "iit",
+    "Government engineering institute (IIT or NIT)"
+   ],
+   [
+    "state",
+    "Private engineering college, state-set fees"
+   ],
+   [
+    "top",
+    "Top private engineering institute (e.g. BITS)"
+   ],
+   [
+    "mbbsg",
+    "MBBS, government college"
+   ],
+   [
+    "mbbsp",
+    "MBBS, private college (state quota)"
+   ],
+   [
+    "mbbsd",
+    "MBBS, deemed university"
+   ],
+   [
+    "usba",
+    "Bachelor's in the US (public university)"
+   ]
+  ],
+  "after": [
+   [
+    "none",
+    "Nothing after college"
+   ],
+   [
+    "mtech",
+    "Master's at a government institute (e.g. IIT MTech)"
+   ],
+   [
+    "mbal",
+    "MBA at a local college, living at home"
+   ],
+   [
+    "mbat",
+    "MBA at a top Indian institute"
+   ],
+   [
+    "mdg",
+    "MD or MS (doctor), government college"
+   ],
+   [
+    "mdp",
+    "MD or MS (doctor), private college"
+   ],
+   [
+    "mdd",
+    "MD or MS (doctor), deemed university"
+   ],
+   [
+    "usms",
+    "Master's (MS) in the US, 2 years"
+   ],
+   [
+    "usmba",
+    "MBA at a top US school, 2 years"
+   ]
+  ]
+ }
+}

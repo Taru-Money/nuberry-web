@@ -39,15 +39,19 @@ interface Props {
   ownWaitlist?: boolean
   // Articles only: ISO dates for article:published_time / modified_time.
   article?: { published: string; modified: string }
+  // Share image for this page (a path in public/, 1200x630) and its alt text.
+  // Leave out for the brand card.
+  ogImage?: string
+  ogImageAlt?: string
 }
 const {
   title, description, ogTitle = title, ogDescription = description,
   ogType = 'website', jsonLd = [], active, noindex = false, breadcrumbs = [], article, ownWaitlist = false,
+  ogImage: ogImagePath = '/og-image.png', ogImageAlt = `${BRAND}: Paisa bhi. Samajh bhi.`,
 } = Astro.props
 
 const canonical = new URL(Astro.url.pathname, SITE_URL).href
-const ogImage = `${SITE_URL}/og-image.png`
-const ogImageAlt = `${BRAND}: Paisa bhi. Samajh bhi.`
+const ogImage = `${SITE_URL}${ogImagePath}`
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'FinancialService'],
@@ -56,7 +60,7 @@ const orgLd = {
   legalName: COMPANY.legalName,
   url: SITE_URL,
   logo: { '@type': 'ImageObject', url: `${SITE_URL}/brand/nuberry-icon-dark.png`, width: 512, height: 512 },
-  image: ogImage,
+  image: `${SITE_URL}/og-image.png`,
   description: `AMFI-registered mutual fund distributor (ARN ${COMPANY.arn}) helping Indian parents invest in their child's name.`,
   areaServed: { '@type': 'Country', name: 'India' },
   contactPoint: {
