@@ -348,6 +348,7 @@ export const blogs = [
       { type: 'heading', text: 'What this means for your planning' },
       { type: 'paragraph', text: "Start with your own state's number. A parent in Hyderabad and a parent in Mumbai saw very different rises over the same 12 years, so one national figure can be off for your family. But treat it as a starting point, not a prediction: states that rose fastest from 2013 to 2019 were often not the fastest from 2019 to 2025." },
       { type: 'paragraph', text: "Then think about the kind of education you are planning for. Many plans use 10% a year as a safe buffer. If your child may go for a private professional degree or study abroad, a higher number like that can make sense, because those costs are not well covered by this data. It helps to know which part of your number comes from the data and which part is a buffer you chose." },
+      { type: 'paragraph', text: "A rate needs a starting amount to work on. Our [cost of raising a child calculator](/cost-of-raising-a-child/) shows what school, college and the rest cost today in eight big cities, and lets you see the total if prices rise 4%, 6% or 8% a year." },
 
       { type: 'heading', text: 'Frequently asked questions' },
       { type: 'faq', items: [
@@ -935,7 +936,7 @@ export const blogs = [
         ['Child insurance plan', 'Traditional: about 4 to 6% a year. ULIP: market-linked, after insurance charges', 'Costly to leave early; ULIPs locked for 5 years', 'Tax-free only within premium limits', 'Life cover on the parent, bundled with saving'],
       ], caption: 'Rates from the National Savings Institute for October to December 2026. Each option has its own page below, with the full rules and sources.' },
       { type: 'paragraph', text: "Many parents use two of these together. A fixed-rate option holds the part of the goal that must be there at a known size, whatever markets do. An equity fund in the child's name holds the part that has time to ride out bad years. How to split it depends on your income, your tax regime, your child's age and what you already hold, so this guide doesn't give a ratio." },
-      { type: 'paragraph', text: "If you are saving for college, start with a realistic cost figure: [how fast education costs rose in your state](/blog/education-inflation-india-by-state/). Each comparison puts one option next to a mutual fund, with today's rules:" },
+      { type: 'paragraph', text: "If you are saving for college, start with a realistic cost figure: [what it costs to raise a child in your city](/cost-of-raising-a-child/), college included, and [how fast education costs rose in your state](/blog/education-inflation-india-by-state/). Each comparison puts one option next to a mutual fund, with today's rules:" },
       { type: 'bullet_list', items: [
         "[Sukanya Samriddhi vs mutual funds](/blog/sukanya-samriddhi-vs-mutual-funds/): for daughters under 10, a tax-free government rate, with most of the money locked until 21.",
         "[PPF for your child](/blog/ppf-account-for-minor/): a tax-free government rate for a child of any age, with a 15-year lock-in and a deposit limit you share with your own PPF.",
