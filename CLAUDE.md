@@ -85,7 +85,7 @@ Five questions, one at a time (age, city, school, college, after college), then 
 
 ## The emailed plan (cost of raising a child)
 
-The page shows the total, the choices and where the money goes for free. The year-by-year costs and the monthly saving are in a PDF sent by email: the form posts the parent's choices to `/api/child-cost-report` (`netlify/functions/child-cost-report.mjs`), which works the figures out again with `src/lib/childCost.js`, makes the PDF with `src/lib/childCostPdf.js` and sends it through MSG91. Only the live site sends email; previews hand the PDF back to the page. Keep the total free: the gate is for the detail. Leads are saved with source `report:child-cost`, and `consent_given` is true only if they ticked the updates box. Never send marketing to the ones who didn't. Setup: `docs/child-cost-report.md`.
+The page shows the total, the choices and where the money goes for free. The money map, the monthly saving, what-if changes, questions for both parents and year-by-year costs are in a 6-page PDF sent by email: the form posts the parent's choices to `/api/child-cost-report` (`netlify/functions/child-cost-report.mjs`), which works the figures out again with `src/lib/childCost.js`, gathers the plan with `src/lib/childCostPlan.js`, makes the PDF with `src/lib/childCostPdf.js` and sends it through MSG91. Only the live site sends email; previews hand the PDF back to the page. Keep the total free: the gate is for the detail. Leads are saved with source `report:child-cost`, and `consent_given` is true only if they ticked the updates box. Never send marketing to the ones who didn't. Setup: `docs/child-cost-report.md`.
 
 ## Research and data downloads
 
@@ -108,7 +108,7 @@ GA4 events (send them through `window.nbTrack(name, params)`, never call `gtag` 
 | `generate_lead` | Waitlist sign-up succeeds, via `window.nbTrackLead(source)`, which also fires the Ads conversion and Meta `Lead` | `lead_source`: `landing`, `calculator`, `article:<slug>`, `about`, `tax-calculator`, `report:child-cost` (the emailed plan) or `page:<path>` (the band Base.astro adds to pages without their own form) |
 | `calculator_used` | First interaction with a calculator, once per page view | `calculator`: `milestone`, `tax`, `child-cost` or `sip18` (the start-month explorer in the 18-year SIP study) |
 | `calculator_result` | The child-cost result is shown, once per page view | `calculator`: `child-cost` |
-| `share` | Share button on an article | `content_type`, `item_id`, `method` |
+| `share` | Share button on an article, or "Share this as a picture" on the child-cost result | `content_type`, `item_id`, `method` |
 
 Page views, scrolls and outbound clicks come from GA4's enhanced measurement. Never send email addresses or any personal data in event params.
 

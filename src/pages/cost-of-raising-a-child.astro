@@ -214,6 +214,11 @@ const jsonLd = [
             </div>
           </div>
 
+          <div class="cc-share">
+            <button type="button" class="nb-btn nb-btn--secondary" data-share-number><Icon name="share-2" />Share this as a picture</button>
+            <p data-share-status role="status" aria-live="polite">The picture shows the total, your child's age and your city. Your choices aren't on it.</p>
+          </div>
+
           <div class="cc-result">
             <div>
               <h3 class="h3">Your three biggest costs</h3>
@@ -268,10 +273,10 @@ const jsonLd = [
           <h2 class="h2">Know when each bill arrives, and what to save for it</h2>
           <p class="lede cc-late" data-cc="late" set:html={v.late} />
           <ul class="cc-plan__list">
-            <li><Icon name="check" /><span>What you'd pay at every age, to the end of studies</span></li>
+            <li><Icon name="check" /><span>A map of the years ahead, with the year each big bill arrives</span></li>
             <li><Icon name="check" /><span>What to save each month if you start now, or if you wait</span></li>
-            <li><Icon name="check" /><span>Your total if prices rise 4%, 6% or 8% a year</span></li>
-            <li><Icon name="check" /><span>All your choices in one place, to go through with your partner</span></li>
+            <li><Icon name="check" /><span>How much a different school or college would change your number</span></li>
+            <li><Icon name="check" /><span>Five questions to talk through with your partner</span></li>
           </ul>
         </div>
         <div class="cc-plan__card">
@@ -377,7 +382,7 @@ const jsonLd = [
 </Base>
 
 <script>
-  import { MAIN, NAMES, initialState, left, view, money, optionCost } from '../lib/childCost.js'
+  import { MAIN, NAMES, initialState, left, view, money, optionCost, who } from '../lib/childCost.js'
 
   const root = document.getElementById('cost-tool')!
   const all = (s: string) => [...root.querySelectorAll<HTMLElement>(s)]
@@ -386,6 +391,7 @@ const jsonLd = [
   const order = ['age', 'city', ...MAIN]
   const answered = new Set<string>()
   const track = (name: string) => (window as any).nbTrack?.(name, { calculator: 'child-cost' })
+  const shareWho = (s: any) => who(s).replace(' (average of eight)', '')
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   let at = 0
   let editing = false
@@ -450,6 +456,69 @@ const jsonLd = [
   one('#tune').addEventListener('change', (e) => {
     const i = e.target as HTMLInputElement
     if (i.type === 'radio') { state.picks[i.name] = i.value; render() }
+  })
+
+  // A square picture of the total, for WhatsApp. Made on the phone: nothing is sent to us.
+  const shareButton = one('[data-share-number]') as HTMLButtonElement
+  const shareStatus = one('[data-share-status]')
+  async function picture() {
+    const css = getComputedStyle(document.documentElement)
+    const token = (name: string) => css.getPropertyValue(name).trim()
+    const c = document.createElement('canvas')
+    c.width = c.height = 1080
+    const x = c.getContext('2d')!
+    const family = (name: string) => token(name) || 'sans-serif'
+    const write = (text: string, y: number, size: number, weight: number, color: string, font: string) => {
+      do { x.font = `${weight} ${size}px ${font}`; size -= 2 } while (x.measureText(text).width > 920)
+      x.fillStyle = color
+      x.fillText(text, 80, y)
+    }
+    const display = family('--font-display')
+    const body = family('--font-body')
+    await Promise.all([document.fonts.load(`800 40px ${display}`, '₹1'), document.fonts.load(`700 40px ${body}`, '₹1'), document.fonts.load(`400 40px ${body}`, '₹1')])
+    const logo = new Image()
+    logo.src = '/brand/nuberry-wordmark-reversed.svg'
+    await logo.decode()
+    const v: Record<string, string> = view(state)
+    const white = '--on-brand', soft = '--on-secondary-muted', sun = '--highlight'
+    x.fillStyle = token('--secondary')
+    x.fillRect(0, 0, 1080, 1080)
+    x.drawImage(logo, 80, 80, 300, 300 * (logo.naturalHeight / logo.naturalWidth))
+    write('What it costs to raise', 282, 74, 800, token(white), display)
+    write(shareWho(state), 366, 74, 800, token(white), display)
+    write(`${state.age ? `From age ${state.age}` : 'From birth'} to the end of studies, at today's prices`, 450, 36, 400, token(soft), body)
+    write(v.today, 590, 150, 800, token(sun), display)
+    write(`${v.rising} if prices rise ${Math.round(state.rise * 100)}% a year`, 668, 44, 700, token(white), body)
+    x.fillStyle = token('--secondary-divider')
+    x.fillRect(80, 738, 920, 3)
+    write("What's your number?", 826, 56, 800, token(white), display)
+    write('nuberry.in/cost-of-raising-a-child', 888, 44, 700, token(sun), body)
+    write('An estimate for one set of choices. Rent and food are not included.', 968, 27, 400, token(soft), body)
+    write('Nuberry is a brand of NextGenOS Financial Services Private Limited, AMFI-registered', 1006, 23, 400, token(soft), body)
+    write('mutual fund distributor (ARN 367667). Mutual funds are subject to market risks.', 1036, 23, 400, token(soft), body)
+    return new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('no picture'))), 'image/png'))
+  }
+  shareButton.addEventListener('click', async () => {
+    shareButton.disabled = true
+    try {
+      const file = new File([await picture()], 'cost-of-raising-a-child.png', { type: 'image/png' })
+      const text = `${view(state).today}. That's what it costs to raise ${shareWho(state)}, to the end of studies. What's your number? https://nuberry.in/cost-of-raising-a-child/?utm_source=share`
+      const native = matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })
+      if (native) await navigator.share({ files: [file], text })
+      else {
+        const link = document.createElement('a')
+        link.href = URL.createObjectURL(file)
+        link.download = file.name
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000)
+        shareStatus.textContent = 'Picture saved. You can send it from your downloads.'
+      }
+      ;(window as any).nbTrack?.('share', { content_type: 'calculator', item_id: 'child-cost', method: native ? 'native' : 'download' })
+    } catch (err) {
+      if ((err as Error).name !== 'AbortError') shareStatus.textContent = "We couldn't make the picture. Please take a screenshot instead."
+    } finally {
+      shareButton.disabled = false
+    }
   })
 
   // "Email me my plan": sends the choices, not the figures. The function at

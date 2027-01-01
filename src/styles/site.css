@@ -683,6 +683,8 @@ button.tc-row-toggle:focus-visible { outline: 2px solid var(--focus); outline-of
 .cc-picks--city button:last-child { grid-column: 1 / -1; }
 .cc-rise { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .cc-rise > span { color: var(--text-muted); }
+.cc-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-6); }
+.cc-share p { max-width: 30rem; font-size: var(--type-caption-size); color: var(--text-muted); }
 .cc-span { margin-top: var(--space-1); }
 .cc-result { display: grid; gap: 0 var(--space-14); }
 .cc-result > div { min-width: 0; }

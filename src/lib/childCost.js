@@ -2,7 +2,7 @@
 // the parent picks. Used at build time by
 // src/pages/cost-of-raising-a-child.astro, so the page ships real numbers in
 // its HTML, and in the browser when a choice changes. The emailed PDF
-// (src/lib/childCostPdf.js) uses plan() below, so it always matches. Prices per city live in
+// (src/lib/childCostPlan.js and childCostPdf.js) is built on the same functions, so it always matches. Prices per city live in
 // src/data/childCost.json. Only what is still to come is counted: years before the
 // child's age are left out, and the current year counts in full.
 import D from '../data/childCost.json'
@@ -24,7 +24,7 @@ const SCHOOL_W = [0.71, 0.71, 0.71, 0.85, 0.85, 0.85, 0.85, 0.85, 1.1, 1.1, 1.1,
 const TUITION_W = [0.53, 0.53, 0.53, 0.53, 0.53, 0.99, 0.99, 0.99, 1.13, 1.13] // 6 to 15
 const HOBBY_W = [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1] // 4 to 17
 
-const sum = (a) => a.reduce((s, x) => s + x, 0)
+export const sum = (a) => a.reduce((s, x) => s + x, 0)
 export const money = (x) =>
   x >= 1e7 ? '₹' + (x / 1e7).toFixed(2) + ' crore'
     : x >= 1e5 ? '₹' + (x / 1e5).toFixed(1) + ' lakh'
@@ -58,11 +58,11 @@ const fullCost = (city, key, option) => {
 }
 // What an option costs from the child's age on, at today's prices.
 export const optionCost = (city, key, option, age = 0) => fullCost(city, key, option) * left(key, age)
-const label = (key, option) => LABELS[key].find(([o]) => o === option)?.[1] ?? ''
+export const label = (key, option) => LABELS[key].find(([o]) => o === option)?.[1] ?? ''
 
 
 // Cost at today's prices for each year still to come; earlier years are 0.
-const byYear = (city, picks, keys, age) => {
+export const byYear = (city, picks, keys, age) => {
   const y = new Array(24).fill(0)
   for (const key of keys) {
     const cost = fullCost(city, key, picks[key])
@@ -70,11 +70,11 @@ const byYear = (city, picks, keys, age) => {
   }
   return y
 }
-const raise = (y, rate, age) => y.map((v, a) => (a < age ? 0 : v * Math.pow(1 + rate, a - age)))
-const rows = (y, age) => [...y.slice(age, 22), y[22] + y[23]]
+export const raise = (y, rate, age) => y.map((v, a) => (a < age ? 0 : v * Math.pow(1 + rate, a - age)))
+export const rows = (y, age) => [...y.slice(age, 22), y[22] + y[23]]
 
 // Monthly saving, from startAge to 18, that pays every bill from 18 onwards as it arrives.
-function saving(raised, startAge) {
+export function saving(raised, startAge) {
   const m = Math.pow(1 + RETURN, 1 / 12) - 1
   const need = sum(raised.map((v, a) => (a >= 18 ? v / Math.pow(1 + RETURN, a - 18) : 0)))
   return (need * m) / (Math.pow(1 + m, (18 - startAge) * 12) - 1)
@@ -89,22 +89,22 @@ export function totals(city, picks, rate = DEFAULT_RISE, age = 0) {
 export { monthly }
 
 const STAGES = [[0, 'Birth and first year'], [2, 'Baby years'], [5, 'Nursery and KG'], [10, 'Primary school'], [15, 'Middle and high school'], [17, 'Class XI, XII and coaching'], [21, 'College'], [22, "MBA or master's"]]
-const stage = (a) => STAGES.find(([to]) => a <= to)[1]
+export const stage = (a) => STAGES.find(([to]) => a <= to)[1]
 export const NAMES = {
   birth: 'Being born', care: 'Childcare', vacdoc: 'Vaccines and doctor, to 5', baby: 'Baby things', school: 'School',
   tuition: 'Tuition', coach: 'Coaching', hobby: 'Hobby classes', living: 'Clothes, phone, pocket money, birthdays',
   health: 'Doctor and dentist, from 6', college: 'College', after: 'After college',
 }
-const PARTS = [
+export const PARTS = [
   ['Being born', ['birth']], ['Baby years', ['care', 'vacdoc', 'baby']], ['School', ['school']], ['Tuition, coaching, hobbies', ['tuition', 'coach', 'hobby']],
   ['Clothes, phone, doctor, birthdays', ['living', 'health']], ['College', ['college']], ['After college', ['after']],
 ]
-const COLUMNS = [['birth', 'care', 'vacdoc', 'baby'], ['school'], ['tuition', 'coach', 'hobby'], ['living', 'health'], ['college', 'after']]
-const pick = (k, names) => sum(names.map((n) => k[n]))
+export const COLUMNS = [['birth', 'care', 'vacdoc', 'baby'], ['school'], ['tuition', 'coach', 'hobby'], ['living', 'health'], ['college', 'after']]
+export const pick = (k, names) => sum(names.map((n) => k[n]))
 
 export const ageLabel = (age) => (age ? `${age} ${age === 1 ? 'year' : 'years'} old` : 'Under 1, or not born yet')
-const who = ({ age, city }) => `${age ? `${age === 8 || age === 11 ? 'an' : 'a'} ${age}-year-old` : 'a new baby'} ${city === AVG ? 'in a big city (average of eight)' : `in ${city}`}`
-const span = (age) => (age ? `From age ${age} to the end of studies` : 'From birth to the end of studies')
+export const who = ({ age, city }) => `${age ? `${age === 8 || age === 11 ? 'an' : 'a'} ${age}-year-old` : 'a new baby'} ${city === AVG ? 'in a big city (average of eight)' : `in ${city}`}`
+export const span = (age) => (age ? `From age ${age} to the end of studies` : 'From birth to the end of studies')
 
 // Everything on the page that depends on the state, as HTML keyed by the
 // data-cc attribute of the element it goes into. No user text ends up in here:
@@ -152,33 +152,4 @@ export function readState(input) {
     clean[key] = picks[key]
   }
   return { age, city, rise, picks: clean }
-}
-
-// The detailed plan in the emailed PDF: the same figures as the page, plus the
-// year-by-year costs and the monthly saving, as plain data.
-export function plan({ age, city, rise, picks }) {
-  const t = totals(city, picks, rise, age)
-  const columns = COLUMNS.map((names) => rows(byYear(city, picks, names, age), age))
-  const now = rows(t.y, age)
-  const later = rows(t.raised, age)
-  const startAges = [age, ...[8, 12, 15].filter((a) => a > age).slice(0, 2)]
-  return {
-    age,
-    who: who({ age, city }),
-    span: span(age),
-    pct: Math.round(rise * 100),
-    today: t.today,
-    rising: t.rising,
-    late: t.late,
-    choices: KEYS.filter((key) => left(key, age) > 0).map((key) => [NAMES[key], label(key, picks[key]), t.k[key]]),
-    parts: PARTS.map(([name, names]) => [name, pick(t.k, names)]).filter(([, v]) => v > 0),
-    rises: RISES.map((r) => [Math.round(r * 100), sum(raise(t.y, r, age))]),
-    starts: startAges.map((from, i) => {
-      const amount = saving(t.raised, from)
-      const put = amount * (18 - from) * 12
-      return { name: i ? `At age ${from}` : age ? `Now, at age ${age}` : 'At birth', amount, put, gains: t.late - put }
-    }),
-    years: now.map((v, i) => ({ age: i + age < 22 ? String(i + age) : 'After college', stage: stage(i + age), columns: columns.map((c) => c[i]), now: v, later: later[i] })),
-    columnTotals: columns.map(sum),
-  }
 }
