@@ -80,7 +80,7 @@ export async function makePlanPdf(state) {
   page.drawImage(logo, { x: M, y: H - 62, width: 104, height: 104 * (logo.height / logo.width) })
   y = H - 82
   para('What it costs to raise your child', { font: display, size: 27, fill: color('on-secondary'), gap: 0 })
-  para(p.name, { size: 11, fill: color('on-secondary-muted') })
+  para(`For ${p.who}. ${p.span}.`, { size: 11, fill: color('on-secondary-muted') })
   put("Total at today's prices", M, H - 158, { size: 10, fill: color('on-secondary-muted') })
   put(money(p.today), M, H - 188, { font: display, size: 28, fill: sunshine })
   put(`Total if prices rise ${p.pct}% a year`, M + INNER / 2, H - 158, { size: 10, fill: color('on-secondary-muted') })
@@ -92,7 +92,7 @@ export async function makePlanPdf(state) {
   const q = INNER / 4
   table([{ h: 'When you start', w: q }, { h: 'Save each month', w: q, right: true }, { h: 'You put in', w: q, right: true }, { h: 'Gains at an assumed 10% a year', w: q, right: true }],
     p.starts.map((s) => [s.name, monthly(s.amount), money(s.put), money(s.gains)]), { size: 11, pad: 10 })
-  para("The 10% is an assumption, before fund costs, exit load and tax, so a real plan would need more. It is not a promise of returns. Mutual funds can and do lose money. We worked this out for a child born today, so if your child is older, the time left and the bills will be different.", { size: 9, fill: muted })
+  para("The 10% is an assumption, before fund costs, exit load and tax, so a real plan would need more. It is not a promise of returns. Mutual funds can and do lose money. ", { size: 9, fill: muted })
 
   title('If prices rise faster or slower')
   table([{ h: 'Prices rise', w: INNER / 2 }, { h: 'Your total', w: INNER / 2, right: true }], p.rises.map(([r, v]) => [`${r}% a year`, money(v)]), { size: 11, pad: 8 })
@@ -100,7 +100,7 @@ export async function makePlanPdf(state) {
   // Page 2: the choices, and where the money goes
   newPage()
   title('Your choices')
-  table([{ h: 'Step', w: 150 }, { h: 'Your choice', w: INNER - 240 }, { h: "Cost, today's prices", w: 90, right: true }],
+  table([{ h: 'Cost', w: 150 }, { h: 'Your choice', w: INNER - 240 }, { h: "Today's prices", w: 90, right: true }],
     [...p.choices.map(([a, b, c]) => [a, b, money(c)]), ['Total', '', money(p.today)]], { size: 10, pad: 9, totals: 1 })
 
   title('Where your money goes', 190)
@@ -125,8 +125,9 @@ export async function makePlanPdf(state) {
   // Last: how it was worked out
   title('How we worked this out', 170)
   for (const text of [
-    'Prices are for the city you picked, or the average of eight big cities, in December 2026. They come from government surveys and published fees. College and the degree after it cost the same for every city.',
-    "With rising prices, we multiply each year's cost by (1 + rate) for every year from today until you pay it, for a child born today. Most people work for a few years before the degree after college, so it has its own row. Its price is raised to age 23.",
+    'Prices are for the city you picked, or the average of eight big cities, in December 2026. Most come from government surveys and published fees; a few are our own estimates. College and the degree after it cost the same for every city.',
+    "With rising prices, we multiply each year's cost by (1 + rate) for every year from today until you pay it. Most people work for a few years before the degree after college, so it has its own row. Its price is raised to age 23.",
+    ...(p.age ? ['Years that have already passed are left out, and the year your child is in now is counted in full. Childcare is counted from 6 months to 3 years, and baby things over the first three years.'] : []),
     'Not counted: rent, food and household bills, health insurance, hospital stays, holidays, weddings, scholarships, loans, and income a parent gives up.',
     `For information only; not investment, tax or legal advice. Sources and full notes: nuberry.in/cost-of-raising-a-child. Questions: ${CONTACT_EMAIL}.`,
   ]) { room(30); para(text, { size: 9, fill: muted, gap: 4 }) }

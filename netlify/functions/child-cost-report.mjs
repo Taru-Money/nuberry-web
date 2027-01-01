@@ -75,7 +75,7 @@ export default async (req, context) => {
       body: JSON.stringify({
         recipients: [{
           to: [{ email }],
-          variables: { CHOICES: p.name, TOTAL: money(p.today), RISING: money(p.rising), RATE: String(p.pct), MONTHLY: monthly(p.starts[0].amount) },
+          variables: { CHOICES: p.who, TOTAL: money(p.today), RISING: money(p.rising), RATE: String(p.pct), MONTHLY: monthly(p.starts[0].amount) },
         }],
         from: { name: 'Nuberry', email: env.MSG91_FROM_EMAIL },
         domain: env.MSG91_DOMAIN,
