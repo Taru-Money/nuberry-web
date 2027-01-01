@@ -5,7 +5,7 @@ The page posts the parent's choices to `/api/child-cost-report`. The function ma
 ## Set up once, before merging
 
 1. **MSG91: check the domain.** In MSG91, open Email, then Domains. Use a verified subdomain such as `mail.nuberry.in`, not `nuberry.in`, so these emails don't affect the founders' own mailboxes.
-2. **MSG91: make the template.** Create an email template with the subject and HTML in `docs/child-cost-report-email.html`. It needs five variables with exactly these names: `CHOICES`, `TOTAL`, `RISING`, `RATE`, `MONTHLY`. The file writes them as `##TOTAL##`. If MSG91's editor shows another style, use its style and keep the names.
+2. **MSG91: make the template.** Create an email template with the subject and HTML in `docs/child-cost-report-email.html`. It needs five variables with exactly these names: `CHOICES`, `TOTAL`, `RISING`, `RATE`, `MONTHLY`. The file writes them as `{{TOTAL}}`, the style our approved templates use.
 3. **MSG91: check the authkey.** If IP security is on for the key, turn it off for this key or the email will be refused, because Netlify doesn't send from one fixed address. Use a separate key for this, so it can be cancelled on its own.
 4. **Netlify: add the settings.** Project configuration, then Environment variables. Mark the authkey as secret. Never put it in this repo, which is public.
 
