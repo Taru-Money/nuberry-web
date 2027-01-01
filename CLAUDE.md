@@ -10,7 +10,7 @@ It is **not** the app. The logged-in parent and child web app (login, signup, `/
 
 ## Stack
 
-- Astro 7, static output (`dist/`), deployed on Netlify. No server.
+- Astro 7, static output (`dist/`), deployed on Netlify. No server, apart from two Netlify functions in `netlify/functions/`: the IndexNow ping and the emailed PDF plan (`docs/child-cost-report.md`).
 - React only for the two calculators, as islands (`src/islands/`, `client:load`). Everything else is plain Astro and HTML, so every page ships real HTML for search engines. Do not turn this into a SPA.
 - `trailingSlash: 'always'`: every page URL ends in `/` and its canonical matches.
 - Fonts are self-hosted from `@fontsource` (Baloo 2, Figtree). No Google Fonts request.
@@ -79,6 +79,10 @@ Every page has its own email box with `id="waitlist"`, and every "Join the waitl
 
 Forms post `{ email, source }` to `${BACKEND_URL}/api/waitlist` (the existing Render backend in `taru-mvp`). That backend's CORS allow-list must include `https://nuberry.in` and `https://www.nuberry.in`. If forms fail with "Could not connect", check CORS first.
 
+## The emailed plan (cost of raising a child)
+
+The page shows the total, the choices and where the money goes for free. The year-by-year costs and the monthly saving are in a PDF sent by email: the form posts the parent's choices to `/api/child-cost-report` (`netlify/functions/child-cost-report.mjs`), which works the figures out again with `src/lib/childCost.js`, makes the PDF with `src/lib/childCostPdf.js` and sends it through MSG91. Only the live site sends email; previews hand the PDF back to the page. Keep the total free: the gate is for the detail. Leads are saved with source `report:child-cost`, and `consent_given` is true only if they ticked the updates box. Never send marketing to the ones who didn't. Setup: `docs/child-cost-report.md`.
+
 ## Research and data downloads
 
 Research posts live in `src/data/blogs.js` like any article, and can use three extra blocks: `sip_chart` (static SVG, `src/components/SipChart.astro`), `sip_explorer` (`src/islands/SipExplorer.jsx`) and `data_download` (`src/islands/DataDownload.jsx`). Islands in articles use `client:visible`, so the page stays light until they scroll into view.
@@ -97,7 +101,7 @@ GA4 events (send them through `window.nbTrack(name, params)`, never call `gtag` 
 
 | Event | When | Params |
 | --- | --- | --- |
-| `generate_lead` | Waitlist sign-up succeeds, via `window.nbTrackLead(source)`, which also fires the Ads conversion and Meta `Lead` | `lead_source`: `landing`, `calculator`, `article:<slug>`, `about`, `tax-calculator` or `page:<path>` (the band Base.astro adds to pages without their own form) |
+| `generate_lead` | Waitlist sign-up succeeds, via `window.nbTrackLead(source)`, which also fires the Ads conversion and Meta `Lead` | `lead_source`: `landing`, `calculator`, `article:<slug>`, `about`, `tax-calculator`, `report:child-cost` (the emailed plan) or `page:<path>` (the band Base.astro adds to pages without their own form) |
 | `calculator_used` | First interaction with a calculator, once per page view | `calculator`: `milestone`, `tax`, `child-cost` or `sip18` (the start-month explorer in the 18-year SIP study) |
 | `share` | Share button on an article | `content_type`, `item_id`, `method` |
 

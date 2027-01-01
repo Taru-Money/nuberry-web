@@ -19,7 +19,7 @@ export const CONTACT_EMAIL = 'contact@nuberry.in'
 
 // Waitlist API (the existing Render backend). Its CORS allow-list must
 // include https://nuberry.in and https://www.nuberry.in, or every form fails.
-export const BACKEND_URL = import.meta.env.PUBLIC_BACKEND_URL || 'https://taru-mvp-dr4o.onrender.com'
+export const BACKEND_URL = import.meta.env?.PUBLIC_BACKEND_URL || 'https://taru-mvp-dr4o.onrender.com'
 
 export const FOUNDER = {
   name: 'Akshay Kumar',

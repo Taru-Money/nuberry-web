@@ -20,7 +20,7 @@ const mumbai = cityTotals[0].cost
 const ess = t.Essential.k
 
 const title = 'Cost of Raising a Child in India: 8-City Calculator | Nuberry'
-const description = `Raising a child in India costs ${money(t.Government.today)} to ${money(t.Global.today)} at today's prices. Pick your city and choices, and see the total and the cost year by year.`
+const description = `Raising a child in India costs ${money(t.Government.today)} to ${money(t.Global.today)} at today's prices. Pick your city and choices, see the total, and get a year-by-year plan by email.`
 const headline = 'What does it cost to raise a child in India?'
 const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })
 
@@ -236,74 +236,58 @@ const jsonLd = [
             <tbody data-cc="reportRows" set:html={v.reportRows} />
           </table>
         </div>
-        <p class="cc-small">Next, you'll see these choices year by year, where the money goes, and how much to save each month.</p>
+        
         <div class="cc-how"><h3>How we worked this out</h3><ol>
           <li>Each line is the price of the option you picked in steps 1 to 8, for your city (or the average of the eight cities), at today's prices.</li>
-          <li>The total is all the lines added up. For the rising-prices total, we raise each year's cost up to the year you pay it, as shown in step 9.</li>
+          <li>The total is all the lines added up. For the rising-prices total, we multiply each year's cost by (1 + rate) for every year from today until you pay it, for a child born today. At 6%, a ₹1 lakh bill at age 10 becomes ₹1.79 lakh.</li>
         </ol></div>
       </div>
     </section>
 
-    <section class="band band--mist cc-step" id="years">
+    <section class="band band--mist cc-step">
       <div class="wrap">
-        <h2 class="h2">9. Your money, year by year</h2>
-        <p class="cc-msg" data-cc="years" set:html={v.years} />
-        <div class="cc-bars" data-cc="bars" aria-hidden="true" set:html={v.bars} />
-        <div class="cc-axis" aria-hidden="true">{Array.from({ length: 23 }, (_, a) => <span>{a < 22 ? a : 'PG'}</span>)}</div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Cost for each year of age">
-          <table class="cc-table cc-table--years">
-            <thead><tr><th scope="col">Age</th><th scope="col">Birth and baby</th><th scope="col">School</th><th scope="col">Tuition, coaching, hobbies</th><th scope="col">Clothes, phone, pocket money, doctor</th><th scope="col">College and after</th><th scope="col">That year</th><th scope="col">Total so far</th></tr></thead>
-            <tbody data-cc="yearRows" set:html={v.yearRows} />
-          </table>
-        </div>
-        <div class="cc-how"><h3>How we worked this out</h3><ol>
-          <li>We put each cost in the years you pay it. Birth is at 0 and baby costs are spread over 0 to 5. School runs from 3 to 17, with later classes costing more (Class XII is about twice pre-primary, from the government education survey). Tuition is over 6 to 15, coaching at 16 and 17, and hobbies over 4 to 17. Everyday costs are over 0 to 17, doctor and dentist over 6 to 22, and college over 18 to 21.</li>
-          <li>Clothes, phone, pocket money and birthdays are split equally over ages 0 to 17, so you'll see the same amount in each of those years. Doctor and dentist are split equally over 6 to 22.</li>
-          <li>Read each row across: the five columns add up to that year's cost. The bottom row matches the totals in your report.</li>
-          <li>Most people work for a few years before the degree after college, so we show it as one last row.</li>
-          <li>With rising prices, we multiply each year's cost by (1 + rate) for every year from today until you pay it, for a child born today. At 6%, a ₹1 lakh bill at age 10 becomes ₹1.79 lakh.</li>
-        </ol></div>
-      </div>
-    </section>
-
-    <section class="band cc-step">
-      <div class="wrap">
-        <h2 class="h2">10. Where your money goes</h2>
+        <h2 class="h2">Where your money goes</h2>
         <p class="cc-msg" data-cc="biggest" set:html={v.biggest} />
         <ul class="cc-parts" data-cc="parts" set:html={v.parts} />
         <div class="cc-how"><h3>How we worked this out</h3><ol><li>We grouped your choices from steps 1 to 8 into seven parts and added them up at today's prices.</li></ol></div>
       </div>
     </section>
 
-    <section class="band band--mist cc-step">
-      <div class="wrap">
-        <h2 class="h2">11. Prices rise, so start early</h2>
-        <p class="cc-msg" data-cc="inflation" set:html={v.inflation} />
-        <div class="cc-cards" data-cc="inflationCards" set:html={v.inflationCards} />
-        <h3 class="h3">Monthly saving to be ready for college and after</h3>
-        <div class="cc-cards" data-cc="saveCards" set:html={v.saveCards} />
-        <div class="cc-how"><h3>How we worked this out</h3><ol>
-          <li>For rising prices, we take each year's cost × (1 + rate) for every year until you pay it, then add it all up. Retail inflation was 6.17% in November 2026, and nobody knows what it will be over the next 20 years.</li>
-          <li>Saving is the amount you'd put away every month until your child is 18, for a child born today. We assume it earns 10% a year and pays for college and the degree after it as the bills arrive. Costs rise at the rate you picked (6% if you are on today's prices).</li>
-          <li>The 10% is an assumption, before fund costs, exit load and tax, so a real plan would need more. This is only an illustration. It is not a promise of returns.</li>
-        </ol></div>
+    <section class="band band--jamun cc-step" id="plan">
+      <div class="wrap cc-plan">
+        <div>
+          <span class="eyebrow">Free PDF</span>
+          <h2 class="h2">Know when each bill arrives, and what to save for it</h2>
+          <p class="lede cc-late" data-cc="late" set:html={v.late} />
+          <ul class="cc-plan__list">
+            <li><Icon name="check" /><span>What you'd pay at every age, from birth to the end of studies</span></li>
+            <li><Icon name="check" /><span>The monthly saving if you start at birth, at age 8 or at age 12</span></li>
+            <li><Icon name="check" /><span>Your total if prices rise 4%, 6% or 8% a year</span></li>
+            <li><Icon name="check" /><span>All your choices in one place, to go through with your partner</span></li>
+          </ul>
+        </div>
+        <div class="cc-plan__card">
+          <h3>Get your plan by email</h3>
+          <p>It's made from the choices you picked above.</p>
+          <form class="cc-plan__form" id="plan-form" novalidate>
+            <label for="plan-email">Email address</label>
+            <input class="nb-input" id="plan-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+            <input class="cc-plan__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="nb-check">
+              <input class="nb-check__input" type="checkbox" name="updates" autocomplete="off" />
+              <span class="nb-check__box"><Icon name="check" /></span>
+              <span class="nb-check__text"><span class="nb-check__label">Also tell me when {BRAND} opens, and send me new research now and then. I can unsubscribe any time.</span></span>
+            </label>
+            <button type="submit" class="nb-btn nb-btn--primary">Email me my plan</button>
+          </form>
+          <div class="cc-plan__status" role="status" aria-live="polite" data-plan-status></div>
+          <p class="cc-plan__note">We'll use your email to send this plan. See our <a href="/privacy/">privacy policy</a>.</p>
+        </div>
       </div>
-    </section>
-
-    <section class="band band--jamun cc-step" id="mean">
       <div class="wrap">
-        <span class="eyebrow">What this means for you</span>
-        <h2 class="h2">The earlier you start, the less of the bill has to come from your pocket</h2>
-        <p class="lede cc-mean" data-cc="mean" set:html={v.mean} />
-        <p class="cc-key"><span><i class="cc-key__put"></i>You put in</span><span><i class="cc-key__gain"></i>Gains at an assumed 10% a year</span></p>
-        <div data-cc="meanBars" set:html={v.meanBars} />
-        <p class="cc-wait" data-cc="wait" set:html={v.wait} />
-        <div class="cc-how"><h3>How we worked this out</h3><ol>
-          <li>College and after is every cost from age 18 onwards. We raise each one by the price rise you picked (6% if you are on today's prices) for every year until you pay it, then add them up.</li>
-          <li>Monthly saving is the same as in step 11. You save it every month until your child is 18, and we assume it earns 10% a year. Money you haven't spent yet keeps earning the same assumed rate while the bills are paid.</li>
-          <li>What you put in is the monthly saving × months until 18 (216 from birth, 120 from age 8, 72 from age 12). Gains are the bill minus what you put in.</li>
-          <li>This is an illustration to show what time does. Mutual funds can and do lose money, and this is not a promise of returns or advice to buy any scheme.</li>
-        </ol></div>
+        <div class="cc-bars" data-cc="bars" aria-hidden="true" set:html={v.bars} />
+        <div class="cc-axis" aria-hidden="true">{Array.from({ length: 23 }, (_, a) => <span>{a < 22 ? a : 'PG'}</span>)}</div>
+        <p class="cc-plan__caption">How your bill is spread over your child's life, by age. PG is the degree after college. The amounts are in your plan.</p>
       </div>
     </section>
   </div>
@@ -317,7 +301,7 @@ const jsonLd = [
         <li class="tile"><h3>See it all in one place</h3><p>Track everything you have saved for your child in the {BRAND} app.</p></li>
       </ul>
       <a class="nb-btn nb-btn--primary nb-btn--lg" href="#waitlist">Join the waitlist<Icon name="arrow-right" /></a>
-      <p class="cc-small">{RISK_DISCLAIMER} The 10% a year used on this page is an assumption to show the effect of time, not a promise of returns. {BRAND} is a brand of {COMPANY.legalName}, an AMFI-registered mutual fund distributor (ARN {COMPANY.arn}).</p>
+      <p class="cc-small">{RISK_DISCLAIMER} The 10% a year used for saving figures on this page and in the PDF is an assumption to show the effect of time, not a promise of returns. {BRAND} is a brand of {COMPANY.legalName}, an AMFI-registered mutual fund distributor (ARN {COMPANY.arn}).</p>
     </div>
   </section>
 
@@ -417,4 +401,59 @@ const jsonLd = [
   }, { rootMargin: '0px 0px -40% 0px' })
   for (const d of dots) watcher.observe(document.getElementById(d.dataset.dot!)!)
   watcher.observe(document.getElementById('report')!)
+
+  // "Email me my plan": sends the choices, not the figures. The function at
+  // /api/child-cost-report works the numbers out again, makes the PDF and emails
+  // it. On previews it emails nobody and hands the PDF back to open here.
+  const form = document.getElementById('plan-form') as HTMLFormElement
+  const status = root.querySelector<HTMLElement>('[data-plan-status]')!
+  const email = form.elements.namedItem('email') as HTMLInputElement
+  const say = (text: string, kind: string) => { status.textContent = text; status.dataset.state = kind }
+  email.addEventListener('input', () => say('', ''))
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const to = email.value.trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)) { say('Enter a valid email address.', 'error'); email.focus(); return }
+    const button = form.querySelector('button')!
+    const idle = button.textContent
+    button.disabled = true
+    button.setAttribute('aria-busy', 'true')
+    button.textContent = 'Making your plan'
+    say('', '')
+    try {
+      const res = await fetch('/api/child-cost-report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: to,
+          updates: (form.elements.namedItem('updates') as HTMLInputElement).checked,
+          website: (form.elements.namedItem('website') as HTMLInputElement).value,
+          state,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.status === 429) say(data.error || 'Too many tries. Please wait a few minutes and try again.', 'error')
+      else if (!res.ok) say(data.error || 'Something went wrong. Please try again.', 'error')
+      else {
+        (window as any).nbTrackLead?.('report:child-cost')
+        say(data.pdf
+          ? 'This is a preview, so no email was sent. '
+          : `Your plan is on its way to ${to}. If it isn't there in a few minutes, check your spam folder. Changed a choice? You can send it again.`, 'ok')
+        if (data.pdf) {
+          const bytes = Uint8Array.from(atob(data.pdf), (c) => c.charCodeAt(0))
+          const link = document.createElement('a')
+          link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
+          link.target = '_blank'
+          link.textContent = 'Open the PDF'
+          status.append(link)
+        }
+      }
+    } catch {
+      say('Could not connect. Please try again.', 'error')
+    } finally {
+      button.disabled = false
+      button.removeAttribute('aria-busy')
+      button.textContent = idle
+    }
+  })
 </script>

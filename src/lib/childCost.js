@@ -1,7 +1,8 @@
 // The cost of raising a child: all the maths and wording that depends on what
-// the parent picks. Used twice: at build time by
+// the parent picks. Used at build time by
 // src/pages/cost-of-raising-a-child.astro, so the page ships real numbers in
-// its HTML, and in the browser when a choice changes. Prices per city live in
+// its HTML, and in the browser when a choice changes. The emailed PDF
+// (src/lib/childCostPdf.js) uses plan() below, so it always matches. Prices per city live in
 // src/data/childCost.json. Everything assumes a child born today.
 import D from '../data/childCost.json'
 
@@ -100,8 +101,7 @@ export function view({ way, city, rise, picks }) {
   const same = KEYS.every((key) => picks[key] === PRESETS[way][key])
   const mix = same ? `${way === 'Government' ? 'Government only' : way} way` : `Your own mix, started from ${way === 'Government' ? 'Government only' : way}`
   const place = city === AVG ? 'average of eight cities' : city
-  const shown = rise ? raise(y, rise) : y
-  const yearly = rows(shown)
+  const yearly = rows(rise ? raise(y, rise) : y)
   const max = Math.max(...yearly)
   const out = {}
 
@@ -117,33 +117,55 @@ export function view({ way, city, rise, picks }) {
     `<tr class="cc-total"><th scope="row" colspan="2">Total if prices rise ${pct}% a year</th><td>${money(t.rising)}</td></tr>`
   for (const [id, names] of Object.entries(SUBTOTALS)) out[`sub-${id}`] = money(pick(k, names))
 
-  out.years = `Here is what your choices cost each year, ${rise ? `with prices rising ${pct}% a year` : "at today's prices"}. The last column shows how much you will have spent by the end of that year.`
-  out.bars = yearly.map((v, a) => `<div title="${a < 22 ? 'Age ' + a : 'After college'}: ${money(v)}" style="height:${Math.max((v / max) * 100, 0.6).toFixed(1)}%"></div>`).join('')
-  const columns = COLUMNS.map((names) => {
-    const part = byYear({ ...ZERO, ...Object.fromEntries(names.map((n) => [n, k[n]])) })
-    return rows(rise ? raise(part, rise) : part)
-  })
-  let run = 0
-  out.yearRows = yearly.map((v, a) => {
-    run += v
-    return `<tr><th scope="row">${a < 22 ? 'Age ' + a : 'After college'}<small>${stage(a)}</small></th>${columns.map((c) => `<td>${c[a] > 0 ? money(c[a]) : '-'}</td>`).join('')}<td><b>${money(v)}</b></td><td>${money(run)}</td></tr>`
-  }).join('') + `<tr class="cc-total"><th scope="row">Total</th>${columns.map((c) => `<td>${money(sum(c))}</td>`).join('')}<td>${money(run)}</td><td></td></tr>`
+  out.bars = yearly.map((v) => `<div style="height:${Math.max((v / max) * 100, 0.6).toFixed(1)}%"></div>`).join('')
 
   const parts = PARTS.map(([name, names]) => [name, pick(k, names)])
   const biggest = parts.reduce((a, b) => (b[1] > a[1] ? b : a))
   out.biggest = `The biggest part of your bill is ${biggest[0].toLowerCase()}, at ${Math.round((biggest[1] / t.today) * 100)}% of the total.`
   out.parts = parts.map(([name, v]) => `<li><span>${name}</span><b>${money(v)}</b><i><i style="width:${((v / biggest[1]) * 100).toFixed(1)}%"></i></i></li>`).join('')
 
-  out.inflation = `If prices rise 6% a year, what costs ₹100 today will cost ₹179 in 10 years and ₹321 in 20. Your bill of ${money(t.today)} at today's prices becomes:`
-  out.inflationCards = [0.04, 0.06, 0.08].map((r) => `<div>Prices rise ${Math.round(r * 100)}% a year<b>${money(sum(raise(y, r)))}</b></div>`).join('')
-  const starts = [[0, 'Start at birth'], [8, 'Start at age 8'], [12, 'Start at age 12']].map(([age, name]) => {
-    const amount = saving(y, rate, age)
-    const put = amount * (18 - age) * 12
-    return { name, amount, put, gains: t.late - put }
-  })
-  out.saveCards = starts.map((s) => `<div>${s.name}<b>${monthly(s.amount)}</b>a month</div>`).join('')
-  out.mean = `For your choices, college and after will cost <b>${money(t.late)}</b> by the time the bills arrive, with prices rising ${pct}% a year. All of it comes after your child turns 18, within a few years.`
-  out.meanBars = starts.map((s) => `<div class="cc-start"><div class="cc-start__top"><b>${s.name}</b><span>save ${monthly(s.amount)} a month</span></div><div class="cc-split" role="img" aria-label="${s.name}: you put in ${money(s.put)}, gains at the assumed rate ${money(s.gains)}"><i style="width:${((s.put / t.late) * 100).toFixed(1)}%"></i></div><div class="cc-start__legs"><span>You put in <b>${money(s.put)}</b></span><span>Gains at the assumed rate <b>${money(s.gains)}</b></span></div></div>`).join('')
-  out.wait = `If you wait until your child is 12, you put in ${money(starts[2].put - starts[0].put)} more of your own money for the same bills.`
+  out.late = `College and after will cost about <b>${money(t.late)}</b> by the time the bills arrive, if prices rise ${pct}% a year. Your plan shows how much to put away each month to be ready for it.`
   return out
+}
+
+// Checks choices that arrive from outside (the report form) and returns a clean
+// state, or null if anything isn't one of the options on the page.
+export function readState(input) {
+  const { way, city, rise, picks } = input ?? {}
+  if (!WAYS.includes(way) || !(city === AVG || CITIES.includes(city)) || ![0, 0.04, 0.06, 0.08].includes(rise)) return null
+  const clean = {}
+  for (const key of KEYS) {
+    if (!LABELS[key].some(([o]) => o === picks?.[key])) return null
+    clean[key] = picks[key]
+  }
+  return { way, city, rise, picks: clean }
+}
+
+// The detailed plan in the emailed PDF: the same figures as the page, plus the
+// year-by-year costs and the monthly saving, as plain data.
+export function plan(state) {
+  const { city, rise, picks } = state
+  const rate = rise || DEFAULT_RISE
+  const t = totals(city, picks, rate)
+  const { k, y } = t
+  const columns = COLUMNS.map((names) => rows(byYear({ ...ZERO, ...Object.fromEntries(names.map((n) => [n, k[n]])) })))
+  const now = rows(y)
+  const later = rows(raise(y, rate))
+  return {
+    name: view(state).name,
+    pct: Math.round(rate * 100),
+    today: t.today,
+    rising: t.rising,
+    late: t.late,
+    choices: KEYS.map((key) => [STEP_NAMES[key], label(key, picks[key]), k[key]]),
+    parts: PARTS.map(([name, names]) => [name, pick(k, names)]),
+    rises: [0.04, 0.06, 0.08].map((r) => [Math.round(r * 100), sum(raise(y, r))]),
+    starts: [[0, 'At birth'], [8, 'At age 8'], [12, 'At age 12']].map(([age, name]) => {
+      const amount = saving(y, rate, age)
+      const put = amount * (18 - age) * 12
+      return { name, amount, put, gains: t.late - put }
+    }),
+    years: now.map((v, a) => ({ age: a < 22 ? String(a) : 'After college', stage: stage(a), columns: columns.map((c) => c[a]), now: v, later: later[a] })),
+    columnTotals: columns.map(sum),
+  }
 }
