@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import WaitlistBand from '../components/WaitlistBand.astro'
 import { SITE_URL, BRAND, COMPANY, RISK_DISCLAIMER, CONTACT_EMAIL, ORG_ID, EDITORIAL_POLICY_PATH } from '../lib/site.js'
-import { CITIES, LABELS, PRESETS, WAYS, AVG, KEYS, initialState, view, money, monthly, optionCost, totals } from '../lib/childCost.js'
+import { CITIES, LABELS, PRESETS, WAYS, AVG, MAIN, MAX_AGE, RISES, NAMES, ageLabel, initialState, view, money, monthly, optionCost, totals } from '../lib/childCost.js'
 import { CHILD_COST_DATES } from '../data/childCostDates.js'
 
 const path = '/cost-of-raising-a-child/'
@@ -17,10 +17,11 @@ const byEssential = cityTotals.slice(0, 8).sort((a, b) => b.cost.Essential - a.c
 const [top] = byEssential
 const low = byEssential[7]
 const mumbai = cityTotals[0].cost
+const eight = totals(AVG, PRESETS.Essential, 0.06, 8)
 const ess = t.Essential.k
 
 const title = 'Cost of Raising a Child in India: 8-City Calculator | Nuberry'
-const description = `Raising a child in India costs ${money(t.Government.today)} to ${money(t.Global.today)} at today's prices. Pick your city and choices, and see the total and the cost year by year.`
+const description = `Raising a child in India costs ${money(t.Government.today)} to ${money(t.Global.today)} at today's prices. Answer five questions for your own number, by age and city.`
 const headline = 'What does it cost to raise a child in India?'
 const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })
 
@@ -31,12 +32,12 @@ const ways = [
   { id: 'Global', text: "For families planning to send their child abroad: a trained nanny, an international (IB or Cambridge) school, a bachelor's in the US and an MBA at a top US school." },
 ]
 const steps = [
-  { id: 'birth', h: '1. Being born', msg: 'A birth can cost a few thousand rupees in a government hospital, or up to about ₹2 lakh in a top private one.', groups: [{ key: 'birth' }], how: [
+  { id: 'birth', h: 'Being born', msg: 'A birth can cost a few thousand rupees in a government hospital, or up to about ₹2 lakh in a top private one.', groups: [{ key: 'birth' }], how: [
     "We took what families in your city paid in 2025 for check-ups before birth, the delivery and the six weeks after (government health survey, NSS 80th round). We then raised it 5.8% to today's prices using the consumer price index.",
     'Typical price is the middle value: half the families paid more and half paid less. At the higher price, only 1 in 4 paid more. At the top price, only 1 in 10 did.',
     'Where a city had fewer than 30 cases, we used the urban figure for its state. Pune uses urban Maharashtra without Mumbai.',
   ] },
-  { id: 'baby', h: '2. The baby years (0 to 5)', msg: 'Unless family looks after the baby, childcare is usually the biggest cost of the baby years.', groups: [
+  { id: 'baby', h: 'The baby years (0 to 5)', msg: 'Unless family looks after the baby, childcare is usually the biggest cost of the baby years.', groups: [
     { h: 'Who looks after the child, 6 months to 3 years', key: 'care' }, { h: 'Vaccines and doctor, birth to 5', key: 'vacdoc' }, { h: 'Diapers, wipes, gear and formula', key: 'baby' },
   ], how: [
     'We count 30 months of childcare, from 6 months to 3 years, when school starts.',
@@ -44,23 +45,23 @@ const steps = [
     'Vaccines are the full Indian Academy of Pediatrics schedule at MRP, or free at government centres. For the doctor, we count about 11 illnesses from birth to 5 at private paediatrician fees in your city.',
     'Baby things are diapers, wipes, toiletries and gear for the first years, at value or premium brands, plus formula as a top-up in year one.',
   ] },
-  { id: 'school', h: '3. School (age 3 to 17)', msg: 'Before college, no choice affects your total more than the kind of school you pick.', groups: [{ key: 'school' }], how: [
+  { id: 'school', h: 'School (age 3 to 17)', msg: 'Before college, no choice affects your total more than the kind of school you pick.', groups: [{ key: 'school' }], how: [
     'We count 15 years, from nursery at 3 to Class XII at 17. That covers fees, school bus, books, uniform and other charges.',
     "For government, low-fee, regular and mid-to-high schools, we took the middle of what families in your city paid in 2025 (government education survey, CMS: Education), × 15, and raised it to today's prices.",
     "For branded schools, we looked at families paying ₹1.5 lakh a year or more. Across urban India they pay ₹1,78,200 a year. There are too few of them in any one city for a city figure, so we adjusted this to your city's school price level.",
     "For international schools, we used the school's own 15-year fee list where it is published. Otherwise we took the Class 1 fee × 16.9, following the fee pattern of a leading Bengaluru IB school.",
   ] },
-  { id: 'extra', h: '4. Tuition and coaching', msg: 'Many families pay for tuition through the school years, then for JEE or NEET coaching in Classes XI and XII.', groups: [
+  { id: 'extra', h: 'Tuition and coaching', msg: 'Many families pay for tuition through the school years, then for JEE or NEET coaching in Classes XI and XII.', groups: [
     { h: 'Tuition, Classes I to X', key: 'tuition' }, { h: 'Entrance coaching, Classes XI and XII', key: 'coach' },
   ], how: [
     'Tuition is what families who pay for it spent in your city in 2025 (CMS: Education), counted for Classes I to X.',
     'In Classes XI and XII, coaching replaces tuition. We used published two-year coaching fees including GST, before any discount.',
   ] },
-  { id: 'hobby', h: '5. Hobby classes (age 4 to 17)', msg: 'Even one hobby class adds up when it runs for 14 years.', groups: [{ key: 'hobby' }], how: [
+  { id: 'hobby', h: 'Hobby classes (age 4 to 17)', msg: 'Even one hobby class adds up when it runs for 14 years.', groups: [{ key: 'hobby' }], how: [
     'One class means two group classes a week for ten months, plus kit. The average of 11 activities (sports, music, dance, art, chess, coding, abacus) is ₹31,106 a year, from UrbanPro rates, × 14 years.',
     'Two classes at higher prices means one class at ages 4 to 6 and 16 to 17, and two at 7 to 15. We used ₹47,150 a year for one and ₹82,550 a year for two.',
   ] },
-  { id: 'life', h: '6. Everyday costs', msg: "Clothes, a phone, pocket money, birthdays and doctor visits don't cost much in any one year, but you pay for them for 18 years.", groups: [
+  { id: 'life', h: 'Everyday costs', msg: "Clothes, a phone, pocket money, birthdays and doctor visits don't cost much in any one year, but you pay for them for 18 years.", groups: [
     { h: 'Clothes, phone, pocket money and birthdays (to 17)', key: 'living' }, { h: 'Doctor and dentist (6 to 22)', key: 'health' },
   ], how: [
     "Clothes, footwear and personal care are what city families spend per person, by state (government spending survey 2023-24), raised 9.5% to today's prices.",
@@ -68,17 +69,25 @@ const steps = [
     'For the top 5%, we multiplied everything by 2.9, which is how much more the top 5% of city families spend than the average. Lean means half the usual pocket money, birthdays and phone.',
     'Doctor costs come from illness costs in the government health survey. Dentist costs are check-ups every six months to 17 (₹28,100).',
   ] },
-  { id: 'college', h: '7. College', msg: 'College is one of the biggest bills, and how big depends on the seat your child gets.', groups: [{ key: 'college' }], how: [
+  { id: 'college', h: 'College', msg: 'College is one of the biggest bills, and how big depends on the seat your child gets.', groups: [{ key: 'college' }], how: [
     'This is the whole course with hostel and food, from published 2026-27 fees. It is the same for every city, because a child can study anywhere.',
     "MBBS is five and a half years including internship. The US bachelor's is four years at a public university for an out-of-state student, using the official budget at ₹92.37 a dollar.",
   ] },
-  { id: 'after', h: '8. After college', msg: "An MBA or master's can cost anything from a few lakh to over ₹2 crore.", groups: [{ key: 'after' }], how: [
+  { id: 'after', h: 'After college', msg: "An MBA or master's can cost anything from a few lakh to over ₹2 crore.", groups: [{ key: 'after' }], how: [
     "These are whole-course costs from published 2026-27 fees. The local MBA uses the state fee regulator's list, with your child living at home. The top Indian MBA sits between a top government institute (₹27.5 lakh) and a top private one (₹32.2 to ₹36.2 lakh).",
     "MD or MS is three years' tuition. Trainee doctors also earn a stipend, which we have not counted. The US MS is two years at a large public university. The US MBA is the average official budget of five top schools for two years.",
   ] },
 ]
-const tagsFor = (key: string, option: string) =>
-  WAYS.filter((w) => PRESETS[w][key] === option && !(key === 'tuition' && w === 'Government')).map((w) => (w === 'Government' ? 'Govt' : w))
+const midRange = (key: string, option: string) => PRESETS.Essential[key] === option
+const questions = [
+  { id: 'age', h: 'How old is your child?', hint: "We only count what's still to come.", options: Array.from({ length: MAX_AGE + 1 }, (_, a) => ({ value: a, text: a ? String(a) : ageLabel(0), aria: ageLabel(a) })) },
+  { id: 'city', h: 'Where do you live?', hint: 'Birth, childcare, school and tuition prices depend on the city.', options: [...CITIES.map((c) => ({ value: c, text: c })), { value: AVG, text: 'Another city', note: "We don't have its prices yet, so we'll use the average of these eight." }] },
+  { id: 'school', h: 'What kind of school?', hint: "The total until Class XII, at today's prices." },
+  { id: 'college', h: 'Which college?', hint: "The whole course with hostel and food, at today's prices. It's fine to guess." },
+  { id: 'after', h: 'And after college?', hint: "The whole course, at today's prices." },
+]
+const short: Record<string, string> = { age: "Your child's age", city: 'City', school: 'School', college: 'College', after: 'After college' }
+const tuning = steps.flatMap((x) => x.groups).filter((g) => !MAIN.includes(g.key))
 
 const sources = [
   { label: 'MoSPI: Consumer Price Index, November 2026', url: 'https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2349348&reg=48&lang=2', note: 'Retail inflation of 6.17% (provisional).' },
@@ -93,8 +102,9 @@ const faqs = [
   { q: 'How much does it cost to raise a child in Mumbai?', a: `In Mumbai, it costs about ${money(mumbai.Essential)} with regular private choices and ${money(mumbai.Premium)} with premium ones, at December 2026 prices. Using only government services, it is about ${money(mumbai.Government)}.` },
   { q: 'Which of the eight cities costs the most?', a: `With regular private choices, ${top.name} costs the most at ${money(top.cost.Essential)} and ${low.name} the least at ${money(low.cost.Essential)}. The gap is small because college and the degree after it, which cost the same wherever you live, are a large part of the bill. The school and college you choose matter much more than the city.` },
   { q: 'What is the biggest cost of raising a child?', a: `Education. With regular private choices, college costs about ${money(ess.college)}, school ${money(ess.school)} and a local MBA ${money(ess.after)}. Everyday costs such as clothes, a phone, pocket money and birthdays come to about ${money(ess.living)} over 18 years.` },
+  { q: 'My child is already 8. How much is left to pay?', a: `With regular private choices, about ${money(eight.today)} at today's prices, from age 8 to the end of a local MBA. If prices rise 6% a year, it is about ${money(eight.rising)}. Our calculator works this out for any age up to ${MAX_AGE}.` },
   { q: 'How much will it cost if prices keep rising?', a: `The ${money(t.Essential.today)} bill with regular private choices becomes about ${money(t.Essential.rising)} for a child born today if prices rise 6% a year. Retail inflation was 6.17% in November 2026, but nobody knows what the next 20 years will look like.` },
-  { q: "How much would I need to save each month for my child's college?", a: `With regular private choices, about ${monthly(t.Essential.saveFromBirth)} a month from birth until 18 would cover college and a local MBA. That assumes prices rise 6% a year and the money earns an assumed 10% a year, before fund costs and tax. It is an illustration, not a promise of returns.` },
+  { q: "How much would I need to save each month for my child's college?", a: `With regular private choices, about ${monthly(t.Essential.saveNow)} a month from birth until 18 would cover college and a local MBA. That assumes prices rise 6% a year and the money earns an assumed 10% a year, before fund costs and tax. It is an illustration, not a promise of returns.` },
   { q: 'Does this include rent and food?', a: "No. Rent, food and household bills are left out, because the child shares them with the family. Health insurance, hospital stays, holidays, weddings and income a parent gives up are not counted either." },
 ]
 
@@ -150,162 +160,150 @@ const jsonLd = [
   <section class="wrap page-head">
     <span class="eyebrow">Tools</span>
     <h1 class="display">{headline}</h1>
-    <p class="lede">Set it up in three quick steps, then go through eight choices and change what you like. The totals update as you go, and under each step you can see how we got the numbers.</p>
+    <p class="lede">In a big Indian city, about <strong>{money(t.Essential.today)}</strong> from birth to the end of studies, with regular private choices at December 2026 prices. Answer five questions to get your own number.</p>
     <nav class="tool-tabs" aria-label="Calculators">
       <a href="/calculator/">Milestone calculator</a>
       <a href="/tax-calculator/">Tax calculator</a>
       <a href={path} aria-current="page">Cost of raising a child</a>
     </nav>
-    <div class="key-facts cc-answer">
-      <b>The short answer</b>
-      <p>In a big Indian city, raising one child from birth to the end of their studies costs about <strong>{money(t.Essential.today)}</strong> with regular private choices, at December 2026 prices. Using only government services it is about {money(t.Government.today)}. With premium choices it is {money(t.Premium.today)}, and with an international school and degrees in the US, {money(t.Global.today)}.</p>
-      <p class="cc-meta">Average of eight cities. By {BRAND}. Updated <time datetime={CHILD_COST_DATES.modified}>{fmt(CHILD_COST_DATES.modified)}</time>. <a href="#sources">Sources</a></p>
-    </div>
   </section>
 
   <div id="cost-tool">
-    <section class="band band--jamun cc-setup" aria-label="Set up">
+    <section class="band band--jamun cc-ask" id="questions" aria-label="Five questions">
       <div class="wrap">
-        <h2 class="h3">Step 1. Pick the way closest to yours</h2>
-        <p class="cc-hint">Each way is a ready-made set of choices. Any family can pick any of them, whatever it earns, and you can change every choice afterwards.</p>
-        <div class="cc-ways" role="group" aria-label="Start from">
-          {ways.map((w) => (
-            <button type="button" data-way={w.id} aria-pressed={String(state.way === w.id)}><b>{wayName(w.id)}</b><span>{w.text}</span></button>
+        <div class="cc-ask__card">
+          <div class="cc-ask__top">
+            <button type="button" class="cc-back" data-back hidden><Icon name="arrow-left" />Back</button>
+            <span class="cc-ask__count" data-count>Question 1 of 5</span>
+          </div>
+          <div class="cc-ask__bar" aria-hidden="true"><i data-bar style="width:20%"></i></div>
+          {questions.map((q, i) => (
+            <div data-q={q.id} hidden={i > 0}>
+              <h2 class="h3" tabindex="-1">{q.h}</h2>
+              <p class="cc-ask__hint">{q.hint}</p>
+              <div class:list={['cc-picks', `cc-picks--${q.id}`]} role="group" aria-label={q.h}>
+                {q.options
+                  ? q.options.map((o: any) => <button type="button" data-pick={q.id} data-value={o.value} aria-pressed="false" aria-label={o.aria}><span>{o.text}{o.note && <small>{o.note}</small>}</span></button>)
+                  : <>
+                    {LABELS[q.id].map(([o, text]) => (
+                      <button type="button" data-pick={q.id} data-value={o} aria-pressed="false"><span>{text}{midRange(q.id, o) && <> <span class="cc-tag">Mid-range</span></>}</span><b data-price={`${q.id}:${o}`}>{money(optionCost(AVG, q.id, o))}</b></button>
+                    ))}
+                    <button type="button" class="cc-unsure" data-pick={q.id} data-value={PRESETS.Essential[q.id]}><span>Not sure yet, use the mid-range one</span></button>
+                  </>}
+              </div>
+            </div>
           ))}
         </div>
-        <h2 class="h3"><label for="cc-city">Step 2. Your city</label></h2>
-        <p class="cc-hint">Birth, childcare, school and tuition prices depend on where you live. College and the degree after it cost the same everywhere. Until you pick a city, you'll see the average of the eight cities. If yours isn't listed, pick "Other city". We don't have prices for other cities yet, so that uses the same average.</p>
-        <select class="nb-input cc-select" id="cc-city" autocomplete="off">
-          <option value={AVG}>Select your city</option>
-          {CITIES.map((c) => <option value={c}>{c}</option>)}
-          <option value="Other">Other city (we use the average of all 8 cities)</option>
-        </select>
-        <h2 class="h3">Step 3. Today's or rising prices</h2>
-        <p class="cc-hint">Things get dearer every year. If prices rise 6% a year, a bill of ₹1 lakh today will be about ₹1.79 lakh in 10 years.</p>
-        <p class="cc-hint"><b>Today's prices:</b> what everything would cost if prices never went up. Use this to compare choices.<br /><b>Rising prices:</b> closer to what you'd really pay, because most of the bills, like college, are years away. Retail prices rose 6.17% in the year to November 2026. Nobody knows what the next 20 years will look like, so you can try 4%, 6% or 8%.</p>
-        <div class="seg" role="group" aria-label="Prices">
-          {[[0, "Today's"], [0.04, 'Rising 4%'], [0.06, 'Rising 6%'], [0.08, 'Rising 8%']].map(([r, l]) => (
-            <button type="button" data-rise={r} aria-pressed={String(state.rise === r)}>{l}</button>
-          ))}
-        </div>
-        <p class="cc-hint cc-next">Now go through the eight steps below and change anything that doesn't fit your family. Your report, with the total, is at the end. <a href="#report">Jump to my report</a></p>
       </div>
     </section>
 
-    <div class="cc-strip" role="region" aria-label="Your total so far">
-      <div class="wrap cc-strip__inner">
-        <p class="cc-strip__name" data-cc="name" set:html={v.name} />
-        <p><span>Total, today's prices</span><b class="cc-strip__main" data-cc="today" set:html={v.today} /></p>
-        <p><span data-cc="risingLabel" set:html={v.risingLabel} /><b data-cc="rising" set:html={v.rising} /></p>
-        <p class="cc-strip__seen"><span class="cc-dots" aria-hidden="true">{steps.map((s) => <i data-dot={s.id} />)}</span><span data-seen>0 of 8 steps seen</span></p>
-      </div>
-    </div>
-
-    {steps.map((s, i) => (
-      <section class:list={['band', 'cc-step', i % 2 === 1 && 'band--mist']} id={s.id}>
+    <div id="result" hidden>
+      <section class="band cc-step">
         <div class="wrap">
-          <h2 class="h2">{s.h}</h2>
-          <p class="cc-msg">{s.msg}</p>
-          {s.groups.map((g) => (
-            <fieldset class="cc-group">
-              <legend class:list={[!g.h && 'nb-sr']}>{g.h ?? s.h.replace(/^\d\. /, '')}</legend>
-              {LABELS[g.key].map(([o, text]) => (
-                <label class="cc-opt">
-                  <input type="radio" name={g.key} value={o} checked={state.picks[g.key] === o} autocomplete="off" />
-                  <span class="cc-opt__text">{text}{tagsFor(g.key, o).map((x) => <> <span class="cc-tag">{x}</span></>)}</span>
-                  <b data-price={`${g.key}:${o}`}>{money(optionCost(AVG, g.key, o))}</b>
-                </label>
+          <h2 class="h2" tabindex="-1" data-result>What it will cost you</h2>
+          <p class="cc-msg" data-cc="who" set:html={v.who} />
+          <p class="cc-small cc-span" data-cc="span" set:html={v.span} />
+          <div class="cc-cards cc-cards--2">
+            <div>At today's prices<b data-cc="today" set:html={v.today} /></div>
+            <div><span data-cc="risingLabel" set:html={v.risingLabel} /><b data-cc="rising" set:html={v.rising} /></div>
+          </div>
+          <div class="cc-rise">
+            <span id="rise-label">Try another price rise</span>
+            <div class="seg" role="group" aria-labelledby="rise-label">
+              {RISES.map((r) => <button type="button" data-rise={r} aria-pressed={String(state.rise === r)}>{Math.round(r * 100)}% a year</button>)}
+            </div>
+          </div>
+
+          <div class="cc-share">
+            <button type="button" class="nb-btn nb-btn--secondary" data-share-number><Icon name="share-2" />Share this as a picture</button>
+            <p data-share-status role="status" aria-live="polite">The picture shows the total, your child's age and your city. Your choices aren't on it.</p>
+          </div>
+
+          <div class="cc-result">
+            <div>
+              <h3 class="h3">Your three biggest costs</h3>
+              <ul class="cc-parts" data-cc="top" set:html={v.top} />
+            </div>
+            <div>
+              <h3 class="h3">Your answers</h3>
+              <ul class="cc-answers">
+                {questions.map((q) => <li><button type="button" data-edit={q.id}><small>{short[q.id]}</small><span data-cc={`a-${q.id}`} set:html={v[`a-${q.id}`]} /><em>Change</em></button></li>)}
+              </ul>
+            </div>
+          </div>
+
+          <p class="cc-mid" data-cc="mid" set:html={v.mid} />
+          <details class="cc-more" id="tune">
+            <summary>Fine-tune your number<Icon name="chevron-down" /></summary>
+            <div class="cc-more__body">
+              <div class="cc-strip" role="region" aria-label="Your total">
+                <p><span>Today's prices</span><b class="cc-strip__main" data-cc="today" set:html={v.today} /></p>
+                <p><span data-cc="risingLabel" set:html={v.risingLabel} /><b data-cc="rising" set:html={v.rising} /></p>
+              </div>
+              {tuning.map((g: any) => (
+                <fieldset class="cc-group" data-group={g.key}>
+                  <legend>{g.h ?? steps.find((x) => x.groups.some((y) => y.key === g.key))!.h}</legend>
+                  {LABELS[g.key].map(([o, text]) => (
+                    <label class="cc-opt">
+                      <input type="radio" name={g.key} value={o} checked={state.picks[g.key] === o} autocomplete="off" />
+                      <span class="cc-opt__text">{text}{midRange(g.key, o) && <> <span class="cc-tag">Mid-range</span></>}</span>
+                      <b data-price={`${g.key}:${o}`}>{money(optionCost(AVG, g.key, o))}</b>
+                    </label>
+                  ))}
+                </fieldset>
               ))}
-            </fieldset>
-          ))}
-          <p class="cc-sub">Your choice here: <b data-cc={`sub-${s.id}`} set:html={v[`sub-${s.id}`]} /></p>
-          {s.id === 'after' && <a class="nb-btn nb-btn--primary" href="#report">See my report<Icon name="arrow-right" /></a>}
-          <div class="cc-how"><h3>How we worked this out</h3><ol>{s.how.map((h) => <li>{h}</li>)}</ol></div>
+            </div>
+          </details>
+          <details class="cc-more">
+            <summary>See everything in your total<Icon name="chevron-down" /></summary>
+            <div class="cc-more__body table-scroll" tabindex="0" role="region" aria-label="Your choices and their cost">
+              <table class="cc-table cc-table--report">
+                <thead><tr><th scope="col">Cost</th><th scope="col" class="cc-l">Your choice</th><th scope="col">Today's prices</th></tr></thead>
+                <tbody data-cc="rows" set:html={v.rows} />
+              </table>
+            </div>
+          </details>
         </div>
       </section>
-    ))}
 
-    <section class="band cc-step" id="report">
-      <div class="wrap">
-        <h2 class="h2">Your report</h2>
-        <p class="cc-msg" data-cc="report" set:html={v.report} />
-        <div class="cc-cards cc-cards--2" data-cc="reportCards" set:html={v.reportCards} />
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Your choices and their cost">
-          <table class="cc-table cc-table--report">
-            <thead><tr><th scope="col">Step</th><th scope="col" class="cc-l">Your choice</th><th scope="col">Cost, today's prices</th></tr></thead>
-            <tbody data-cc="reportRows" set:html={v.reportRows} />
-          </table>
+    <section class="band band--jamun cc-step" id="plan">
+      <div class="wrap cc-plan">
+        <div>
+          <span class="eyebrow">Free PDF</span>
+          <h2 class="h2">Know when each bill arrives, and what to save for it</h2>
+          <p class="lede cc-late" data-cc="late" set:html={v.late} />
+          <ul class="cc-plan__list">
+            <li><Icon name="check" /><span>A map of the years ahead, with the year each big bill arrives</span></li>
+            <li><Icon name="check" /><span>What to save each month if you start now, or if you wait</span></li>
+            <li><Icon name="check" /><span>How much a different school or college would change your number</span></li>
+            <li><Icon name="check" /><span>Five questions to talk through with your partner</span></li>
+          </ul>
         </div>
-        <p class="cc-small">Next, you'll see these choices year by year, where the money goes, and how much to save each month.</p>
-        <div class="cc-how"><h3>How we worked this out</h3><ol>
-          <li>Each line is the price of the option you picked in steps 1 to 8, for your city (or the average of the eight cities), at today's prices.</li>
-          <li>The total is all the lines added up. For the rising-prices total, we raise each year's cost up to the year you pay it, as shown in step 9.</li>
-        </ol></div>
+        <div class="cc-plan__card">
+          <h3>Get your plan by email</h3>
+          <p>It's made from your answers above.</p>
+          <form class="cc-plan__form" id="plan-form" novalidate>
+            <label for="plan-email">Email address</label>
+            <input class="nb-input" id="plan-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+            <input class="cc-plan__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="nb-check">
+              <input class="nb-check__input" type="checkbox" name="updates" autocomplete="off" />
+              <span class="nb-check__box"><Icon name="check" /></span>
+              <span class="nb-check__text"><span class="nb-check__label">Also tell me when {BRAND} opens, and send me new research now and then. I can unsubscribe any time.</span></span>
+            </label>
+            <button type="submit" class="nb-btn nb-btn--primary">Email me my plan</button>
+          </form>
+          <div class="cc-plan__status" role="status" aria-live="polite" data-plan-status></div>
+          <p class="cc-plan__note">We'll use your email to send this plan. See our <a href="/privacy/">privacy policy</a>.</p>
+        </div>
       </div>
-    </section>
-
-    <section class="band band--mist cc-step" id="years">
       <div class="wrap">
-        <h2 class="h2">9. Your money, year by year</h2>
-        <p class="cc-msg" data-cc="years" set:html={v.years} />
         <div class="cc-bars" data-cc="bars" aria-hidden="true" set:html={v.bars} />
-        <div class="cc-axis" aria-hidden="true">{Array.from({ length: 23 }, (_, a) => <span>{a < 22 ? a : 'PG'}</span>)}</div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Cost for each year of age">
-          <table class="cc-table cc-table--years">
-            <thead><tr><th scope="col">Age</th><th scope="col">Birth and baby</th><th scope="col">School</th><th scope="col">Tuition, coaching, hobbies</th><th scope="col">Clothes, phone, pocket money, doctor</th><th scope="col">College and after</th><th scope="col">That year</th><th scope="col">Total so far</th></tr></thead>
-            <tbody data-cc="yearRows" set:html={v.yearRows} />
-          </table>
-        </div>
-        <div class="cc-how"><h3>How we worked this out</h3><ol>
-          <li>We put each cost in the years you pay it. Birth is at 0 and baby costs are spread over 0 to 5. School runs from 3 to 17, with later classes costing more (Class XII is about twice pre-primary, from the government education survey). Tuition is over 6 to 15, coaching at 16 and 17, and hobbies over 4 to 17. Everyday costs are over 0 to 17, doctor and dentist over 6 to 22, and college over 18 to 21.</li>
-          <li>Clothes, phone, pocket money and birthdays are split equally over ages 0 to 17, so you'll see the same amount in each of those years. Doctor and dentist are split equally over 6 to 22.</li>
-          <li>Read each row across: the five columns add up to that year's cost. The bottom row matches the totals in your report.</li>
-          <li>Most people work for a few years before the degree after college, so we show it as one last row.</li>
-          <li>With rising prices, we multiply each year's cost by (1 + rate) for every year from today until you pay it, for a child born today. At 6%, a ₹1 lakh bill at age 10 becomes ₹1.79 lakh.</li>
-        </ol></div>
+        <div class="cc-axis" data-cc="axis" aria-hidden="true" set:html={v.axis} />
+        <p class="cc-plan__caption">How your bill is spread by your child's age, with prices rising. PG is the degree after college. The amounts are in your plan.</p>
       </div>
     </section>
-
-    <section class="band cc-step">
-      <div class="wrap">
-        <h2 class="h2">10. Where your money goes</h2>
-        <p class="cc-msg" data-cc="biggest" set:html={v.biggest} />
-        <ul class="cc-parts" data-cc="parts" set:html={v.parts} />
-        <div class="cc-how"><h3>How we worked this out</h3><ol><li>We grouped your choices from steps 1 to 8 into seven parts and added them up at today's prices.</li></ol></div>
-      </div>
-    </section>
-
-    <section class="band band--mist cc-step">
-      <div class="wrap">
-        <h2 class="h2">11. Prices rise, so start early</h2>
-        <p class="cc-msg" data-cc="inflation" set:html={v.inflation} />
-        <div class="cc-cards" data-cc="inflationCards" set:html={v.inflationCards} />
-        <h3 class="h3">Monthly saving to be ready for college and after</h3>
-        <div class="cc-cards" data-cc="saveCards" set:html={v.saveCards} />
-        <div class="cc-how"><h3>How we worked this out</h3><ol>
-          <li>For rising prices, we take each year's cost × (1 + rate) for every year until you pay it, then add it all up. Retail inflation was 6.17% in November 2026, and nobody knows what it will be over the next 20 years.</li>
-          <li>Saving is the amount you'd put away every month until your child is 18, for a child born today. We assume it earns 10% a year and pays for college and the degree after it as the bills arrive. Costs rise at the rate you picked (6% if you are on today's prices).</li>
-          <li>The 10% is an assumption, before fund costs, exit load and tax, so a real plan would need more. This is only an illustration. It is not a promise of returns.</li>
-        </ol></div>
-      </div>
-    </section>
-
-    <section class="band band--jamun cc-step" id="mean">
-      <div class="wrap">
-        <span class="eyebrow">What this means for you</span>
-        <h2 class="h2">The earlier you start, the less of the bill has to come from your pocket</h2>
-        <p class="lede cc-mean" data-cc="mean" set:html={v.mean} />
-        <p class="cc-key"><span><i class="cc-key__put"></i>You put in</span><span><i class="cc-key__gain"></i>Gains at an assumed 10% a year</span></p>
-        <div data-cc="meanBars" set:html={v.meanBars} />
-        <p class="cc-wait" data-cc="wait" set:html={v.wait} />
-        <div class="cc-how"><h3>How we worked this out</h3><ol>
-          <li>College and after is every cost from age 18 onwards. We raise each one by the price rise you picked (6% if you are on today's prices) for every year until you pay it, then add them up.</li>
-          <li>Monthly saving is the same as in step 11. You save it every month until your child is 18, and we assume it earns 10% a year. Money you haven't spent yet keeps earning the same assumed rate while the bills are paid.</li>
-          <li>What you put in is the monthly saving × months until 18 (216 from birth, 120 from age 8, 72 from age 12). Gains are the bill minus what you put in.</li>
-          <li>This is an illustration to show what time does. Mutual funds can and do lose money, and this is not a promise of returns or advice to buy any scheme.</li>
-        </ol></div>
-      </div>
-    </section>
+    </div>
   </div>
 
   <section class="band cc-step">
@@ -317,13 +315,19 @@ const jsonLd = [
         <li class="tile"><h3>See it all in one place</h3><p>Track everything you have saved for your child in the {BRAND} app.</p></li>
       </ul>
       <a class="nb-btn nb-btn--primary nb-btn--lg" href="#waitlist">Join the waitlist<Icon name="arrow-right" /></a>
-      <p class="cc-small">{RISK_DISCLAIMER} The 10% a year used on this page is an assumption to show the effect of time, not a promise of returns. {BRAND} is a brand of {COMPANY.legalName}, an AMFI-registered mutual fund distributor (ARN {COMPANY.arn}).</p>
+      <p class="cc-small">{RISK_DISCLAIMER} The 10% a year used for saving figures on this page and in the PDF is an assumption to show the effect of time, not a promise of returns. {BRAND} is a brand of {COMPANY.legalName}, an AMFI-registered mutual fund distributor (ARN {COMPANY.arn}).</p>
     </div>
   </section>
 
   <section class="band band--mist cc-step" id="cities">
     <div class="wrap">
       <h2 class="h2">Cost of raising a child by city</h2>
+      <div class="key-facts cc-answer">
+      <b>The short answer</b>
+      <p>In a big Indian city, raising one child from birth to the end of their studies costs about <strong>{money(t.Essential.today)}</strong> with regular private choices, at December 2026 prices. Using only government services it is about {money(t.Government.today)}. With premium choices it is {money(t.Premium.today)}, and with an international school and degrees in the US, {money(t.Global.today)}.</p>
+      <p class="cc-meta">Average of eight cities. By {BRAND}. Updated <time datetime={CHILD_COST_DATES.modified}>{fmt(CHILD_COST_DATES.modified)}</time>. <a href="#sources">Sources</a></p>
+    </div>
+      <dl class="cc-waylist">{ways.map((w) => <div><dt>{wayName(w.id)}</dt><dd>{w.text}</dd></div>)}</dl>
       <p class="cc-msg">With regular private choices, it costs the most in {top.name} ({money(top.cost.Essential)}) and the least in {low.name} ({money(low.cost.Essential)}).</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Cost of raising a child in eight cities">
         <table class="cc-table cc-table--cities">
@@ -340,6 +344,22 @@ const jsonLd = [
       <h2 class="h2">Frequently asked questions</h2>
       <div class="faq cc-faq">{faqs.map((f) => <div><h3 class="cc-q">{f.q}</h3><p>{f.a}</p></div>)}</div>
       <p class="cc-small">Read next: <a href="/blog/education-inflation-india-by-state/">how fast education costs are rising in your state</a>, <a href="/blog/mutual-funds-for-your-child/">our guide to mutual funds for your child</a>, or work out a goal with the <a href="/calculator/">SIP calculator</a>.</p>
+    </div>
+  </section>
+
+  <section class="band cc-step" id="method">
+    <div class="wrap">
+      <h2 class="h2">How we worked this out</h2>
+      <p class="cc-msg">Most prices come from government surveys and published fees. A few are our own estimates, and we say which. Open any part to see how we got it.</p>
+      <div class="cc-method">
+        {steps.map((x) => <details class="cc-more"><summary>{x.h}<Icon name="chevron-down" /></summary><div class="cc-more__body"><p>{x.msg}</p><ul>{x.how.map((h) => <li>{h}</li>)}</ul></div></details>)}
+        <details class="cc-more"><summary>Your child's age, rising prices and saving<Icon name="chevron-down" /></summary><div class="cc-more__body"><ul>
+          <li>We put each cost in the years you pay it. School runs from 3 to 17, with later classes costing more (Class XII is about twice pre-primary, from the government education survey). Tuition is over 6 to 15, coaching at 16 and 17, hobbies over 4 to 17, everyday costs over 0 to 17 and college over 18 to 21.</li>
+          <li>If your child is already born, we leave out the years that have passed and count the year they are in now in full. Childcare then runs from 6 months to 3 years, and baby things over the first three years. For a new baby, we spread both evenly over 0 to 5.</li>
+          <li>With rising prices, we multiply each year's cost by (1 + rate) for every year from today until you pay it. At 6%, a bill of ₹1 lakh today becomes ₹1.79 lakh in 10 years. Retail inflation was 6.17% in November 2026, and nobody knows what it will be over the next 20 years.</li>
+          <li>Monthly saving is what you'd put away until your child is 18 to pay for college and the degree after it as the bills arrive. We assume it earns 10% a year, before fund costs, exit load and tax, so a real plan would need more. It is an illustration, not a promise of returns. Mutual funds can and do lose money.</li>
+        </ul></div></details>
+      </div>
     </div>
   </section>
 
@@ -362,59 +382,197 @@ const jsonLd = [
 </Base>
 
 <script>
-  import { AVG, PRESETS, initialState, view, money, optionCost } from '../lib/childCost.js'
+  import { MAIN, NAMES, initialState, left, view, money, optionCost, who } from '../lib/childCost.js'
 
   const root = document.getElementById('cost-tool')!
   const all = (s: string) => [...root.querySelectorAll<HTMLElement>(s)]
+  const one = (s: string) => root.querySelector<HTMLElement>(s)!
   const state: any = initialState()
-  let used = false
+  const order = ['age', 'city', ...MAIN]
+  const answered = new Set<string>()
+  const track = (name: string) => (window as any).nbTrack?.(name, { calculator: 'child-cost' })
+  const shareWho = (s: any) => who(s).replace(' (average of eight)', '')
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let at = 0
+  let editing = false
+  let finished = false
 
   function render() {
     const v: Record<string, string> = view(state)
     for (const el of all('[data-cc]')) el.innerHTML = v[el.dataset.cc!]
-    for (const b of all('[data-way]')) b.setAttribute('aria-pressed', String(b.dataset.way === state.way))
     for (const b of all('[data-rise]')) b.setAttribute('aria-pressed', String(Number(b.dataset.rise) === state.rise))
+    for (const b of all('[data-pick]:not(.cc-unsure)')) {
+      const key = b.dataset.pick!
+      b.setAttribute('aria-pressed', String(answered.has(key) && b.dataset.value === String(key in NAMES ? state.picks[key] : state[key])))
+    }
     for (const p of all('[data-price]')) {
       const [key, option] = p.dataset.price!.split(':')
-      p.textContent = money(optionCost(state.city, key, option))
+      p.textContent = money(optionCost(state.city, key, option, state.age))
     }
-    for (const i of root.querySelectorAll<HTMLInputElement>('input[type="radio"]')) i.checked = state.picks[i.name] === i.value
-  }
-  function change(update: () => void) {
-    update()
-    render()
-    if (used) return
-    used = true
-    ;(window as any).nbTrack?.('calculator_used', { calculator: 'child-cost' })
+    // Costs the child has grown out of.
+    for (const g of all('[data-group]')) g.hidden = left(g.dataset.group!, state.age) === 0
+    for (const i of root.querySelectorAll<HTMLInputElement>('#tune input[type="radio"]')) i.checked = state.picks[i.name] === i.value
   }
 
-  for (const b of all('[data-way]')) b.addEventListener('click', () => change(() => {
-    state.way = b.dataset.way
-    state.picks = { ...PRESETS[b.dataset.way as keyof typeof PRESETS] }
-  }))
-  for (const b of all('[data-rise]')) b.addEventListener('click', () => change(() => { state.rise = Number(b.dataset.rise) }))
-  root.querySelector<HTMLSelectElement>('#cc-city')!.addEventListener('change', (e) => change(() => {
-    const value = (e.target as HTMLSelectElement).value
-    state.city = value === 'Other' ? AVG : value
-  }))
-  root.addEventListener('change', (e) => {
+  function goTo(el: HTMLElement, focus: HTMLElement, always = false) {
+    focus.focus({ preventScroll: true })
+    // Between questions, only move the page if the card isn't already near the top.
+    const top = el.getBoundingClientRect().top
+    if (always || top < 0 || top > innerHeight / 2) el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+  }
+  function ask(i: number) {
+    at = i
+    one('#questions').hidden = false
+    one('#result').hidden = true
+    for (const q of all('[data-q]')) q.hidden = q.dataset.q !== order[i]
+    one('[data-back]').hidden = i === 0 && !editing
+    one('[data-count]').textContent = editing ? 'Change your answer' : `Question ${i + 1} of ${order.length}`
+    one('[data-bar]').style.width = `${editing ? 100 : ((i + 1) / order.length) * 100}%`
+    goTo(one('#questions'), one(`[data-q="${order[i]}"] h2`))
+  }
+  function showResult() {
+    editing = false
+    one('#questions').hidden = true
+    one('#result').hidden = false
+    goTo(one('#result'), one('[data-result]'), true)
+    if (!finished) track('calculator_result')
+    finished = true
+  }
+
+  for (const b of all('[data-pick]')) b.addEventListener('click', () => {
+    const key = b.dataset.pick!
+    if (!answered.size) track('calculator_used')
+    if (key === 'age') state.age = Number(b.dataset.value)
+    else if (key === 'city') state.city = b.dataset.value
+    else state.picks[key] = b.dataset.value
+    answered.add(key)
+    render()
+    if (editing || at === order.length - 1) showResult()
+    else ask(at + 1)
+  })
+  one('[data-back]').addEventListener('click', () => (editing ? showResult() : ask(at - 1)))
+  for (const b of all('[data-edit]')) b.addEventListener('click', () => { editing = true; ask(order.indexOf(b.dataset.edit!)) })
+  for (const b of all('[data-rise]')) b.addEventListener('click', () => { state.rise = Number(b.dataset.rise); render() })
+  one('#tune').addEventListener('change', (e) => {
     const i = e.target as HTMLInputElement
-    if (i.type === 'radio') change(() => { state.picks[i.name] = i.value })
+    if (i.type === 'radio') { state.picks[i.name] = i.value; render() }
   })
 
-  // "3 of 8 steps seen": a step counts once it, or anything below it, has been on screen.
-  const dots = all('[data-dot]')
-  const label = root.querySelector('[data-seen]')!
-  let seen = 0
-  const watcher = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue
-      const at = e.target.id === 'report' ? dots.length : dots.findIndex((d) => d.dataset.dot === e.target.id) + 1
-      seen = Math.max(seen, at)
+  // A square picture of the total, for WhatsApp. Made on the phone: nothing is sent to us.
+  const shareButton = one('[data-share-number]') as HTMLButtonElement
+  const shareStatus = one('[data-share-status]')
+  async function picture() {
+    const css = getComputedStyle(document.documentElement)
+    const token = (name: string) => css.getPropertyValue(name).trim()
+    const c = document.createElement('canvas')
+    c.width = c.height = 1080
+    const x = c.getContext('2d')!
+    const family = (name: string) => token(name) || 'sans-serif'
+    const write = (text: string, y: number, size: number, weight: number, color: string, font: string) => {
+      do { x.font = `${weight} ${size}px ${font}`; size -= 2 } while (x.measureText(text).width > 920)
+      x.fillStyle = color
+      x.fillText(text, 80, y)
     }
-    dots.forEach((d, i) => d.classList.toggle('is-on', i < seen))
-    label.textContent = `${seen} of ${dots.length} steps seen`
-  }, { rootMargin: '0px 0px -40% 0px' })
-  for (const d of dots) watcher.observe(document.getElementById(d.dataset.dot!)!)
-  watcher.observe(document.getElementById('report')!)
+    const display = family('--font-display')
+    const body = family('--font-body')
+    await Promise.all([document.fonts.load(`800 40px ${display}`, '₹1'), document.fonts.load(`700 40px ${body}`, '₹1'), document.fonts.load(`400 40px ${body}`, '₹1')])
+    const logo = new Image()
+    logo.src = '/brand/nuberry-wordmark-reversed.svg'
+    await logo.decode()
+    const v: Record<string, string> = view(state)
+    const white = '--on-brand', soft = '--on-secondary-muted', sun = '--highlight'
+    x.fillStyle = token('--secondary')
+    x.fillRect(0, 0, 1080, 1080)
+    x.drawImage(logo, 80, 80, 300, 300 * (logo.naturalHeight / logo.naturalWidth))
+    write('What it costs to raise', 282, 74, 800, token(white), display)
+    write(shareWho(state), 366, 74, 800, token(white), display)
+    write(`${state.age ? `From age ${state.age}` : 'From birth'} to the end of studies, at today's prices`, 450, 36, 400, token(soft), body)
+    write(v.today, 590, 150, 800, token(sun), display)
+    write(`${v.rising} if prices rise ${Math.round(state.rise * 100)}% a year`, 668, 44, 700, token(white), body)
+    x.fillStyle = token('--secondary-divider')
+    x.fillRect(80, 738, 920, 3)
+    write("What's your number?", 826, 56, 800, token(white), display)
+    write('nuberry.in/cost-of-raising-a-child', 888, 44, 700, token(sun), body)
+    write('An estimate for one set of choices. Rent and food are not included.', 968, 27, 400, token(soft), body)
+    write('Nuberry is a brand of NextGenOS Financial Services Private Limited, AMFI-registered', 1006, 23, 400, token(soft), body)
+    write('mutual fund distributor (ARN 367667). Mutual funds are subject to market risks.', 1036, 23, 400, token(soft), body)
+    return new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('no picture'))), 'image/png'))
+  }
+  shareButton.addEventListener('click', async () => {
+    shareButton.disabled = true
+    try {
+      const file = new File([await picture()], 'cost-of-raising-a-child.png', { type: 'image/png' })
+      const text = `${view(state).today}. That's what it costs to raise ${shareWho(state)}, to the end of studies. What's your number? https://nuberry.in/cost-of-raising-a-child/?utm_source=share`
+      const native = matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })
+      if (native) await navigator.share({ files: [file], text })
+      else {
+        const link = document.createElement('a')
+        link.href = URL.createObjectURL(file)
+        link.download = file.name
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000)
+        shareStatus.textContent = 'Picture saved. You can send it from your downloads.'
+      }
+      ;(window as any).nbTrack?.('share', { content_type: 'calculator', item_id: 'child-cost', method: native ? 'native' : 'download' })
+    } catch (err) {
+      if ((err as Error).name !== 'AbortError') shareStatus.textContent = "We couldn't make the picture. Please take a screenshot instead."
+    } finally {
+      shareButton.disabled = false
+    }
+  })
+
+  // "Email me my plan": sends the choices, not the figures. The function at
+  // /api/child-cost-report works the numbers out again, makes the PDF and emails
+  // it. On previews it emails nobody and hands the PDF back to open here.
+  const form = document.getElementById('plan-form') as HTMLFormElement
+  const status = root.querySelector<HTMLElement>('[data-plan-status]')!
+  const email = form.elements.namedItem('email') as HTMLInputElement
+  const say = (text: string, kind: string) => { status.textContent = text; status.dataset.state = kind }
+  email.addEventListener('input', () => say('', ''))
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const to = email.value.trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)) { say('Enter a valid email address.', 'error'); email.focus(); return }
+    const button = form.querySelector('button')!
+    const idle = button.textContent
+    button.disabled = true
+    button.setAttribute('aria-busy', 'true')
+    button.textContent = 'Making your plan'
+    say('', '')
+    try {
+      const res = await fetch('/api/child-cost-report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: to,
+          updates: (form.elements.namedItem('updates') as HTMLInputElement).checked,
+          website: (form.elements.namedItem('website') as HTMLInputElement).value,
+          state,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.status === 429) say(data.error || 'Too many tries. Please wait a few minutes and try again.', 'error')
+      else if (!res.ok) say(data.error || 'Something went wrong. Please try again.', 'error')
+      else {
+        (window as any).nbTrackLead?.('report:child-cost')
+        say(data.pdf
+          ? 'This is a preview, so no email was sent. '
+          : `Your plan is on its way to ${to}. If it isn't there in a few minutes, check your spam folder. Changed a choice? You can send it again.`, 'ok')
+        if (data.pdf) {
+          const bytes = Uint8Array.from(atob(data.pdf), (c) => c.charCodeAt(0))
+          const link = document.createElement('a')
+          link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
+          link.target = '_blank'
+          link.textContent = 'Open the PDF'
+          status.append(link)
+        }
+      }
+    } catch {
+      say('Could not connect. Please try again.', 'error')
+    } finally {
+      button.disabled = false
+      button.removeAttribute('aria-busy')
+      button.textContent = idle
+    }
+  })
 </script>
